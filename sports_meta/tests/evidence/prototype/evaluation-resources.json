@@ -1,0 +1,13 @@
+{
+  "command": [
+    "/home/jordan-stovik/Pardon_My_Trade/sports_meta/.venv/bin/python",
+    "-c",
+    "from sports_meta.nfl_evaluation import run_evaluation; from sports_meta.validation import evaluate_bankroll; from tempfile import TemporaryDirectory; from pathlib import Path\nwith TemporaryDirectory(prefix='pmt-eval-profile-') as d:\n p=Path(d);run_evaluation('data/sports-meta-prototype/schedules.parquet',p/'model');evaluate_bankroll(p/'model/predictions.parquet',p/'validation',model_report_path=p/'model/report.json')"
+  ],
+  "exit_code": 0,
+  "peak_rss_bytes": 359387136,
+  "samples": 90,
+  "interval_seconds": 0.05,
+  "stopped": null,
+  "elapsed_seconds": 4.542
+}

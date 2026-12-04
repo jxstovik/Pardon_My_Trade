@@ -21,3 +21,14 @@ __pycache__/
 *.py[cod]
 !artifacts/qb-wr-models/**/*.sqlite
 backups/
+
+# Ephemeral runtime outputs and daily/weekly run artifacts (kept locally, not committed)
+output/football-automation/heartbeat-*/
+output/football-automation/lineup-review-*/
+output/evaluation/2026-lineup-vs-espn/
+output/evaluation/2026-model-performance/live-input.json
+output/pdf/
+artifacts/week*-scout/
+artifacts/basketball/2026-*/
+artifacts/basketball-model-validation/
+

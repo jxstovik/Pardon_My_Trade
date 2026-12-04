@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "nameAliases": [
+    {
+      "fantraxName": "Kameron Taylor",
+      "providerName": "Kam Taylor",
+      "school": "FSU",
+      "teamId": "52",
+      "verification": "Explicit verified FSU roster alias (Kameron Taylor -> Kam Taylor).",
+      "gameChecks": []
+    },
+    {
+      "fantraxName": "Amarri Tice",
+      "providerName": "Amarri Monroe",
+      "school": "Syr",
+      "teamId": "183",
+      "verification": "Explicit verified Syracuse roster alias (Amarri Tice -> Amarri Monroe).",
+      "gameChecks": []
+    }
+  ]
+}

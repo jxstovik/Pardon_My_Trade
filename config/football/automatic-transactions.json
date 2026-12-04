@@ -72,7 +72,7 @@
   "maxClaims": 5,
   "protectTopRank": 100,
   "maxArtifactAgeHours": 20,
-  "simulations": 256,
+  "simulations": 2048,
   "suggestedNearTermLineupGain": 6,
   "suggestedSeasonLineupGain": 20,
   "allowRedundantTightEndReplacement": true,

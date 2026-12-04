@@ -1,0 +1,11 @@
+# Applied addition to the existing basketball heartbeat
+
+Applied November 16, 2026 after the user explicitly renewed the exact Monday owned-player lineup authority and authorized authenticated Fantrax read access. The automation tool confirmed ACTIVE after both the model addition and the concrete public-data/Fantrax workflow addition. The existing schedule, destination, expiry and selected worker are preserved. Claims, drops, trades, settings changes and model promotion still require separate approval.
+
+The scheduled workflow now follows [live-stats.md](live-stats.md): fresh full Fantrax Standard export and honest receipt, public archive plus finalized ESPN updates, identity/count reconciliation, then `model-daily`, `model-data-status` and `model-status`. Unknown identities and stale data remain blockers. Training success and calibration are reported separately from acquisition success.
+
+## Exact addition
+
+
+Read docs/basketball/daily-model.md after refreshing current ownership, schedules and status evidence. Build with the bundled Node 26 runtime, then run `node dist/src/basketball/cli.js model-daily` and `model-status` within this existing daily check. Use a locally configured CBBD_API_KEY and a verified current identity crosswalk, or a freshly imported canonical public-data bundle. A free API key is permitted; do not create an account, buy a feed or expose credentials. Missing keys, crosswalks, exact finalized game logs or fresh inputs are explicit model blockers. Preserve the last successful forecast as stale, never substitute synthetic players or renew timestamps by replay, and continue independent authorized league checks. Describe experimental predictions separately from the approved old board and manual judgment; never automatically promote them or bypass lineup/data gates. The `weekly-forecast --predictions` lane aggregates archived joint samples for an exactly matched weekly capture and does not establish official counted starts or category-win probabilities. Preserve the existing schedule, identity, thread, expiry, selected worker and action permissions. Report material prediction changes, changed blockers and completed evaluation milestones; keep unchanged blocked status concise.
+

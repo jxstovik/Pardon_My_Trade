@@ -1,3 +1,13 @@
+# Monday basketball P3 final review — November 16, 2026
+
+The supplied trigger was **02:31:47.181 EST / 07:31:47.181Z**, 107.181 seconds after the 02:30 target; authenticated Fantrax retrieval completed approximately 02:33–02:36 EST. The existing daily workflow identity and recurrence were not edited. Next intended check: Nov17 at 02:30 EST / 07:30 UTC.
+
+Fresh Fantrax reads confirm Board Man Gets pAId / jxstovik is **5–11–0**, 7th. The Period 2 recap says CatsByAtLeast1 beat us **5–3**, so our P2 category record is **3–5**. It remains within the seven-day stat-correction window. Period 3 (Nov16–22) vs NorseUppers is selected; ownership remains 14 players, 10 active/four reserve. Quion stays in disabled active Flex with N/A and no listed schedule.
+
+Reid's Nov15 ankle GTD was resolved for that game: Fantrax home news now says he was available and starting; the refreshed roster shows 4 GP. That does not establish Nov22 status. Campbell remains 0 GP and the re-read card still says expected return Nov18, game-time decision. Karasinski's Nov13 return is confirmed (23 minutes, 8 points); his card shows 2 GP/2 starts/25.5 MPG and three P3 games. Fisher's fresh roster shows 4 GP; the Nov15 card showed four starts/29.8 MPG. A bounded NorseUppers roster/schedule read found 14 names but no stable-ID join, with N/A-opponent entries; no opponent forecast is supported.
+
+The fresh P3 capture ran through `weekly-forecast` against the exact approved `fd801…` board revision, preserving the Oct27 rate dependency. The engine still withholds a conditional lineup for stale rates and incomplete identity/status/lock coverage. The separate manual [P3 proposal](../../artifacts/basketball/2026-11-16/overnight-check/lineup-proposal.md) is G Burton/Tavari/Reid/Fisher; F/C Evans/Feroah/Hall/Sandfort; Flex Ruffin/Karasinski; reserves Campbell/Quion/James/Leonhardt. It remains **not applied**. Exact lock scope, timezone/instant, activation, counted-game and percentage gates remain unresolved. No league actions, code changes, training, promotion, or tests occurred. The historical doctor/report still shows the stale Oct25 pre-draft zero-player snapshot. [Full run evidence](../../artifacts/basketball/2026-11-16/overnight-check/result.md); notification recommendation **NOTIFY** for Reid's status resolution, P2 result, and the reviewable proposal.
+
 # Sunday basketball P3 lineup review — November 15, 2026
 
 At the 02:29:45.925 EST trigger (14.075 seconds before the 02:30 target), authenticated Fantrax reads confirmed the unchanged 14-player roster and fresh P3 schedule vs NorseUppers. Reid is ankle GTD for Nov 15; Campbell remains 0 GP and is GTD for a possible Nov 18 return; Karasinski played Nov 13 for 23 minutes; Fisher played Nov 14 for 28 minutes and remains reserve. Quion's slot is still disabled with N/A affiliation and no schedule. The [reviewable P3 lineup proposal](../../artifacts/basketball/2026-11-15/overnight-check/lineup-proposal.md) fills 4 G/4 F-C/2 Flex and four reserve spots, with contingencies and open gates.
@@ -393,3 +403,189 @@ After the exact proposal, user said “Submit the moves.” Authenticated Fantra
 - [ ] Resolve lineup lock and acquisition activation rules, N/A game counting, caps/rounding, and refresh the approved rate baseline before qualified advice. Do not replay the stale board or make midweek lineup changes.
 
 [Run evidence](../../artifacts/basketball/2026-11-11/overnight-check/result.md). No live action, code change, test, training or promotion.
+
+## November 16 standing Monday authorization and live lineup saves
+
+User explicitly authorized applying the lineup and future Monday automation owned-player lineup manipulation/submission. Saved Fisher active G/Campbell bench in Fantrax; success toast and readback confirmed. Quion Flex remained disabled in both supported lineup modes; did not bypass. Saved Karasinski active F/C/Evans bench instead (three listed games vs one). Final10active4benchverified. [Receipt](../../artifacts/basketball/2026-11-16/lineup-execution/receipt.md). No acquisitions/drops/trades. Updated same ACTIVE heartbeat prompt, preserving identity/thread/02:30NY daily timing/current07:30UTC/seasonalexpiry/LunaHighworker. Monday-only owned-lineup changes now preauthorized; other weekdays advisory; actionable FA/waiver pairs require attention/separateapproval. Updated weekly-policy.json and authoritative authorization section in weekly-operations.md. Persisted prompt/status/recurrence and policyJSONvalidated. No code/modelchange or tests; future scheduled write remains unobserved.
+
+## November 16 — daily probabilistic player-model implementation
+
+Added exact game-log contracts, immutable input imports, bounded CBBD acquisition
+and mapped public CSV/Parquet imports; isolated PyMC hierarchical minutes/rate/
+shooting/opponent/pace fitting; coherent game/weekly simulation; archived model
+and joint-sample predictions; daily refresh/status commands; and chronological
+benchmark/ablation/sampling-reference evaluation. See [runbook](daily-model.md)
+and [engineering evidence](../../artifacts/basketball-model-validation/2026-11-16/README.md).
+Synthetic fits are engineering evidence only, never current league predictions.
+No CBBD key or current exact model-input bundle was configured, and no model was
+promoted. Automatic approval review rejected the existing-heartbeat update
+because the preserved prompt contains recurring Monday lineup submissions whose
+standing authorization it could not verify. The automation remains unchanged;
+the [addition](daily-model-heartbeat-addition.md) was reviewable at that point.
+
+## November 16 — heartbeat applied and real logs verified
+
+The user renewed the exact Monday owned-player lineup authority and authorized
+authenticated Fantrax reads. The existing heartbeat update then succeeded and
+remains ACTIVE, preserving schedule, destination, expiry and worker. It now
+includes fresh full-pool Fantrax export receipts, automatic public source
+acquisition, experimental fitting and separate data/model status checks.
+
+Implemented SportsDataverse/ESPN archive acquisition and recent final-summary
+updates, immutable raw receipts, exact schemas, multi-anchor school/name
+mapping, duplicate-identity quarantine and exact Fantrax correction provenance.
+The real import covers 223,400 player-game rows and matches 5,341/5,602 pool
+identities. All 13 owned players with current schools reconcile counting stats;
+Quion remains excluded. Fifteen exact profile rows verify five provider
+differences. These results supersede the earlier no-live-input and blocked
+heartbeat status, without implying training accuracy or promotion. See
+[runbook](live-stats.md) and [verification](../../artifacts/basketball/2026-11-16/live-stats/README.md).
+
+## November 17 — Tuesday read-only heartbeat
+
+Refreshed authenticated P3 roster/schedules and current matchup: NorseUppers
+5–1–2 away, our team 1–5–2 home. Confirmed Campbell remains 0 GP / GTD Nov18,
+Reid's Nov16 actual, Karasinski's Monday result and the current Quion identity
+blocker. Imported a newly downloaded 5,602-ID All/Standard Fantrax CSV with its
+byte hash and actual retrieval time. `model-daily` then failed at public-source
+acquisition because DNS resolution was unavailable; the Nov16 archive and last
+successful experimental run remain stale. No model promotion or platform
+action occurred. [Run evidence](../../artifacts/basketball/2026-11-17/overnight-check/result.md).
+
+## November 18 — Wednesday read-only heartbeat
+
+Refreshed authenticated roster, P3 own/opponent schedules, matchup, current
+All/Standard full-pool export and bounded Anderson/Leonhardt waiver research.
+The CSV contained 5,604 unique IDs with all 14 owned IDs reconciled and was
+imported using its actual 07:36:35Z observation time and byte hash. The
+configured `model-daily` run then failed once during public-source acquisition
+because DNS resolution remained unavailable. Fantrax data is fresh; the
+Nov 17 public archive and last successful experimental fit remain stale, with
+no model change or promotion. The separate doctor/report still reads the
+immutable Oct 25 pre-draft snapshot with zero observed players. No lineup or
+transaction action occurred. **DONT_NOTIFY.** See
+[run evidence](../../artifacts/basketball/2026-11-18/overnight-check/result.md).
+
+## November 19 — Thursday read-only heartbeat
+
+Triggered at 02:31:51.384 EST / 07:31:51.384Z. Fresh authenticated roster
+readback confirmed 14 owned players, 10 active/four bench; current matchup
+panel showed provisional 2–6–0 vs NorseUppers' 6–2–0. Refreshed P4/P5 owned
+schedules and the full current-season All/Standard Fantrax CSV. The 5,604-row
+export has 5,604 unique IDs and matches all 14 owned IDs and schools. Its CSV
+`Status` label is PlankGPT; the receipt maps that label to the roster-verified
+team ID, while the displayed team name is Board Man Gets pAId. The file was
+imported with its real 07:35:24Z timestamp and SHA-256. Fantrax Nov18 home news now says
+Campbell (foot) is “set to return in 3-4 weeks”; his roster remains 0 GP/bench.
+Anderson (FA, G, ULM, 8 GP/8 GS, 33.1 MPG) and Leonhardt each have two listed
+games in both P4 and P5; the exact Anderson-for-Leonhardt pair is prepared for
+human review with a lower-FG% caveat. The single configured `model-daily`
+attempt failed on public-source DNS; the Nov17 public archive and experimental
+run remain stale. Historical doctor/report remains the separate partial Oct25
+pre-draft zero-player capture. No lineup/transaction/settings action or model
+promotion. **NOTIFY** for Campbell’s new return estimate and the reviewable
+exact FA pair. [Run evidence](../../artifacts/basketball/2026-11-19/overnight-check/result.md).
+
+## November 20 — Friday read-only heartbeat
+
+Triggered at 02:32:53.087 EST / 07:32:53.087Z. Fresh authenticated reads
+confirmed the current 14-player roster, active/bench slots, P3 matchup, and P4/P5
+owned schedules (Perks, then JakeMess). Keyshawn Hall's Nov19 game line is
+fresh; Campbell remains 0 GP/bench with a 3-4 week return estimate. The fresh
+All/Standard CSV has 5,604 unique IDs and all 14 roster name/school tuples
+reconciled; it was imported at 07:35:13Z with SHA-256
+`b3baa624766f3cb8bbb3fcf3f4917c4edca61c0340277ae31df0cdd494332b1d`.
+Anderson remains FA with 8/8 starts and a fresh 2+2 upcoming schedule; bench
+Leonhardt now has 1+2 displayed games. This material schedule update supports
+the exact Anderson/Leonhardt pair for attention, with the FG% and stale-model
+caveats; no claim/drop was queued. The one `model-daily` attempt failed on
+public-source DNS. The prior model remains experimental/stale; the historical
+doctor/report still reads the separate Oct25 zero-player capture. No lineup or
+transaction action, settings change, model promotion, code change or test.
+**NOTIFY** for the actionable refreshed FA pair; the provisional P3 score flip
+alone is routine. [Run evidence](../../artifacts/basketball/2026-11-20/overnight-check/result.md).
+
+## November 21 — Friday read-only heartbeat
+
+Triggered at 02:33:24.906 EST / 07:33:24.906Z. Authenticated Fantrax
+readback reconfirmed Board Man Gets pAId / jxstovik (`wwc1n3o4mvn1c6hk`),
+14 owned players and 10 active/four bench. Refreshed the P4 (Nov23–29) own
+schedule versus Perks and its 14-player roster schedule. No material schedule or
+status change from Nov20; Campbell's estimate remains 3–4 weeks, Quion remains
+N/A/0 GP with no P4 game. A fresh current-season All/Standard CSV has 5,604
+unique IDs and reconciles all 14 owned players by ID/name/school. The `PlankGPT`
+CSV label is mapped to the verified team ID. Import used its real 07:35:59.885Z
+retrieval time and hash `2c6227854521ef03ad8b837b56f7dacbca63c8c1a3f6952233a18f55b330dc8f`.
+Node26 build passed; the single `model-daily` attempt again failed at public
+source acquisition with DNS Errno -3. The current experimental model remains
+stale at Nov17 cutoff, not promoted. Separate historical doctor/report still
+shows the immutable Oct25 pre-draft capture as partial with zero players. No
+lineup/transaction/settings action, code change or test. **DONT_NOTIFY**; same
+DNS blocker and no material roster, status or schedule change. Sunday should
+refresh sources and prepare P4 only if exact model inputs are fresh. [Run evidence](../../artifacts/basketball/2026-11-21/overnight-check/result.md).
+
+
+## November 22 — Sunday P4 research and proposal
+
+Triggered at 02:30:56.601 EST / 07:30:56.601Z; the existing automation was
+left unchanged. Fresh authenticated reads confirmed Board Man Gets pAId /
+jxstovik, 14 owned players and P4 Nov23–29 vs Perks. Refreshed P4 and P5
+roster schedules, current player news, and Dayjaun Anderson’s FA card. Prepared
+a manual P4 10+4 proposal for Monday: Burton/Fisher/Johnson/Reid at G;
+Feroah/Hall/Sandfort/Evans at F/C; James/Ruffin at Flex. The schedule-led
+change is Evans for Karasinski (two listed games vs one, trading Karasinski’s
+3PTM strength for Evans’s rebounds/blocks) and James for Quion only if Monday’s
+Flex control is enabled. Campbell remains 0 GP with the Nov18 3–4 week return
+estimate; Quion remains N/A/0 GP without P4/P5 games. The 18 listed lineup
+events include Fisher’s one N/A-opponent entry; counting rules and lock scope
+remain unverified.
+
+Downloaded and imported the current All/Standard full-pool export at its actual
+07:34:02.409Z observation time: 5,604 unique IDs and all 14 owned names/schools
+under CSV status `PlankGPT`, mapped to the roster-verified team ID. Current live
+profile verification corrected Pryce Sandfort’s Fantrax ID to `*06g7r*` from
+the Nov21 receipt typo `*06g7x*`. Anderson remains FA with 8/8 starts, 33.1
+MPG and the same 2+2 schedule; Leonhardt remains 1+2. The Nov20–21 exact pair
+is unchanged, so it was not re-queued or re-notified; processing and priority
+remain unknown.
+
+Node26 build and CSV import passed. One `model-daily` attempt failed at public
+source acquisition with DNS `Errno -3`; it was not retried. Current public
+archive remains stale at Nov16 coverage. The last successful experimental fit
+remains stale at Nov17 cutoff and uncalibrated. Historical doctor/report remains
+separate, partial and based on the immutable Oct25 zero-player pre-draft
+capture. No Sunday lineup, transaction, settings or model-promotion action;
+no code change or tests. **DONT_NOTIFY** for unchanged status/pair and repeated
+DNS blocker; deliver the reviewable P4 proposal to Monday’s authorized run.
+[Run evidence](../../artifacts/basketball/2026-11-22/overnight-check/result.md).
+
+## November 23 — Monday P4 execution
+
+The scheduled trigger was 02:29:28.102 EST / 07:29:28.102Z. Fresh authenticated
+Fantrax reads confirmed the target 14-player roster, P4 Nov23–29 vs Perks, P5
+Nov30–Dec6 vs JakeMess, opponent roster/schedule, current roster YTD lines and
+player-news view. Under the standing Monday authorization, Classic staged
+Evans for Karasinski at F/C and James for Quion at Flex. Fantrax confirmed
+“Changes successfully saved”; settled readback is legal at 4 G / 4 F-C / 2
+Flex / four bench. In this P4 session Classic offered Quion an enabled Flex
+bench choice, unlike the disabled control observed Nov16. This does not resolve
+lock scope, exact lock instant, counting semantics or future-period behavior.
+Campbell stayed benched under the visible Nov18 estimate of 3–4 weeks to
+return.
+
+Downloaded/imported the fresh All/Standard 2026–27 export using its actual
+mtime **2026-11-23T07:35:48.310057Z** and SHA-256
+`d20e54551d9d9ef65562b6449ca7fae28e9568d3e286c9023e57ef46e201bb00`.
+5,604 unique player IDs, no duplicates; all 14 owned names/IDs/schools and
+`PlankGPT` labels reconciled to the current roster. Anderson (`*06h5f*`) remains
+FA with 8/8 starts and two P4 / two P5 / one P6 listed games. The existing
+Anderson-for-Leonhardt research pair remains unqueued; FG% downside and
+unknown waiver effective timing remain. Leonhardt P6 schedule not re-read.
+
+Node26 build and import passed. A single `model-daily` attempt failed again on
+public-source DNS; no retry. Fantrax export is fresh, but the public archive
+and retained experimental uncalibrated Nov17 model remain stale. Separate
+historical doctor/report still uses immutable Oct25 pre-draft evidence and
+zero players. No acquisition, settings change, model promotion, code change or
+test. **NOTIFY** for the saved lineup changes; unchanged pair and DNS blocker
+are not a new notification. [Run evidence](../../artifacts/basketball/2026-11-23/overnight-check/result.md), [execution receipt](../../artifacts/basketball/2026-11-23/lineup-execution/receipt.md).

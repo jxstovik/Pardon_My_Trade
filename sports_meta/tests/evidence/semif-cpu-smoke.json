@@ -1,0 +1,99 @@
+{
+  "article_id": "cpu-smoke",
+  "source": "synthetic-fixture",
+  "source_available_at": "2026-11-17T15:14:40.026221+00:00",
+  "generated_at": "2026-11-17T15:15:29.495211+00:00",
+  "available_at": "2026-11-17T15:15:29.495211+00:00",
+  "probability_status": "uncalibrated_conditional_option_scores",
+  "runtime": {
+    "peak_process_tree_rss_bytes": 5240029184,
+    "elapsed_seconds": 49.45511925104074,
+    "rss_poll_seconds": 0.05,
+    "limits": "5GiB sampled RSS, 8GiB address space, 300 CPU seconds, 8MiB output/log"
+  },
+  "semif_commit": "23cf1f39fc9534fe81437200959b6dfc7106e45a",
+  "assessments": [
+    {
+      "player_name": "Alex Example",
+      "availability_probabilities": {
+        "active": 0.013048984142818265,
+        "limited": 0.005758082901141064,
+        "out": 0.9811929329560407
+      },
+      "prompt_sha256": "fc09a4369ddad1f090038e7a259a43239c5d5d01862a9110ae0da62df7fa72f2",
+      "model": {
+        "source": "Qwen/Qwen3.5-4B",
+        "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+        "backend": "llamacpp",
+        "dtype": "gguf-quantized",
+        "gguf": {
+          "file": "Qwen3.5-4B-Q4_K_M.gguf",
+          "bytes": 3032091584,
+          "sha256": "217002fa8008ef4fc6d548353a3aebef055a96e6ff8e0e2c0953ef8254a89c14"
+        },
+        "vocab_size": 248320,
+        "threads": 2,
+        "n_gpu_layers": 0,
+        "max_prompt_tokens": 2048,
+        "context_tokens": 2304,
+        "decode_chunk": 512,
+        "llama_cpp_python_version": "0.3.35",
+        "transformers_version": "5.17.0",
+        "serving_config": "llamacpp-state-restore-shared-v1"
+      },
+      "shared_timing": {
+        "total_seconds": 31.1855466630077,
+        "encode_seconds": 0.010404998029116541,
+        "prefix_tokens": 57,
+        "prefill_seconds": 8.610035480989609,
+        "replicate_seconds": 0.02254159899894148,
+        "suffix_forward_seconds": 22.540625912952237,
+        "batch_size": 2,
+        "branch_state_bytes": 54560672,
+        "true_suffix_tokens": 170,
+        "padded_suffix_tokens": 170
+      }
+    },
+    {
+      "player_name": "Sam Example",
+      "availability_probabilities": {
+        "active": 0.9931984706952983,
+        "limited": 0.0066492158755733525,
+        "out": 0.00015231342912831185
+      },
+      "prompt_sha256": "2215469d870e5e28d85f6cf32fc5f1d47a1111bd223df8a77547ad2b5d2310da",
+      "model": {
+        "source": "Qwen/Qwen3.5-4B",
+        "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+        "backend": "llamacpp",
+        "dtype": "gguf-quantized",
+        "gguf": {
+          "file": "Qwen3.5-4B-Q4_K_M.gguf",
+          "bytes": 3032091584,
+          "sha256": "217002fa8008ef4fc6d548353a3aebef055a96e6ff8e0e2c0953ef8254a89c14"
+        },
+        "vocab_size": 248320,
+        "threads": 2,
+        "n_gpu_layers": 0,
+        "max_prompt_tokens": 2048,
+        "context_tokens": 2304,
+        "decode_chunk": 512,
+        "llama_cpp_python_version": "0.3.35",
+        "transformers_version": "5.17.0",
+        "serving_config": "llamacpp-state-restore-shared-v1"
+      },
+      "shared_timing": {
+        "total_seconds": 31.1855466630077,
+        "encode_seconds": 0.010404998029116541,
+        "prefix_tokens": 57,
+        "prefill_seconds": 8.610035480989609,
+        "replicate_seconds": 0.02254159899894148,
+        "suffix_forward_seconds": 22.540625912952237,
+        "batch_size": 2,
+        "branch_state_bytes": 54560672,
+        "true_suffix_tokens": 170,
+        "padded_suffix_tokens": 170
+      }
+    }
+  ]
+}

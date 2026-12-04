@@ -18,6 +18,8 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
+from calibration import conformal_offset, finalize_quantiles
+from causal_features import FEATURES, SCHEMA_VERSION, make_offense_features, forecast_features
 from waiver_horizon import forecast_horizon
 from dst_scoring import canonical_targets
 import lightgbm as lgb
@@ -32,15 +34,6 @@ DATA = Path(os.environ.get('PMT_NFLVERSE_DATA_DIR', '/tmp/pmt-nflverse-2026'))
 STATS26 = DATA / 'stats_player_week_2026.csv'
 GAMES = DATA / 'games.csv'
 Q_LEVELS = [0.05, 0.10, 0.25, 0.50, 0.75, 0.90, 0.95]
-FEATURES = [
-    'week', 'season', 'games_prev', 'prev_points', 'roll4_points', 'roll4_points_sd',
-    'season_points_avg', 'career_points_avg', 'career_points_sd',
-    'prev_touches', 'roll4_touches', 'season_touches_avg',
-    'prev_targets', 'roll4_targets', 'season_targets_avg',
-    'prev_pass_attempts', 'roll4_pass_attempts', 'season_pass_attempts_avg',
-    'prev_yards', 'roll4_yards', 'season_yards_avg',
-    'opp_allow_roll4', 'opp_allow_season',
-]
 DEF_FEATURES = [
     'week', 'season', 'games_prev', 'prev_points', 'roll4_points', 'season_points_avg',
     'prev_sacks', 'roll4_sacks', 'prev_takeaways', 'roll4_takeaways',
@@ -152,61 +145,6 @@ def load_weekly():
     return d
 
 
-def make_offense_features(d: pd.DataFrame):
-    d=d.sort_values(['player_id','season','week','game_id']).copy()
-    vals=['points','touches','targets','attempts','yards']
-    g=d.groupby('player_id',sort=False,group_keys=False)
-    for c in vals:
-        d['prev_'+c]=g[c].shift(1)
-        d['career_'+c+'_avg']=g[c].transform(lambda s:s.shift(1).expanding(min_periods=1).mean())
-        d['career_'+c+'_sd']=g[c].transform(lambda s:s.shift(1).expanding(min_periods=2).std()) if c=='points' else 0
-        sg=d.groupby(['player_id','season'],sort=False)[c]
-        d['season_'+c+'_avg']=sg.transform(lambda s:s.shift(1).expanding(min_periods=1).mean())
-        d['roll4_'+c]=g[c].transform(lambda s:s.shift(1).rolling(4,min_periods=1).mean())
-        if c=='points': d['roll4_points_sd']=g[c].transform(lambda s:s.shift(1).rolling(4,min_periods=2).std())
-    d['games_prev']=d.groupby('player_id').cumcount()
-    d['roll4_points_sd']=d['roll4_points_sd'].fillna(d['career_points_sd']).fillna(0)
-    # Defense points conceded by position, lagged within season and opponent.
-    allowed=(d.groupby(['season','week','opponent_team','position'],as_index=False).points.sum()
-             .rename(columns={'opponent_team':'def_team','points':'allowed'}))
-    allowed=allowed.sort_values(['season','def_team','position','week'])
-    ag=allowed.groupby(['season','def_team','position'],sort=False).allowed
-    allowed['allow_roll4']=ag.transform(lambda s:s.shift(1).rolling(4,min_periods=1).mean())
-    allowed['allow_season']=ag.transform(lambda s:s.shift(1).expanding(min_periods=1).mean())
-    allowed['allow_roll4']=allowed['allow_roll4'].fillna(allowed.groupby('position').allowed.transform('mean'))
-    allowed['allow_season']=allowed['allow_season'].fillna(allowed.groupby('position').allowed.transform('mean'))
-    d=d.merge(allowed[['season','week','def_team','position','allow_roll4','allow_season']],
-              left_on=['season','week','opponent_team','position'],right_on=['season','week','def_team','position'],how='left')
-    pos_avg=d.groupby('position').points.transform('mean')
-    d['allow_roll4']=d['allow_roll4'].fillna(pos_avg)
-    d['allow_season']=d['allow_season'].fillna(pos_avg)
-    d=d.rename(columns={
-      'prev_points':'prev_points','roll4_points':'roll4_points','career_points_avg':'career_points_avg',
-      'career_points_sd':'career_points_sd','prev_touches':'prev_touches','roll4_touches':'roll4_touches',
-      'season_touches_avg':'season_touches_avg','prev_targets':'prev_targets','roll4_targets':'roll4_targets',
-      'season_targets_avg':'season_targets_avg','prev_attempts':'prev_pass_attempts',
-      'roll4_attempts':'roll4_pass_attempts','season_attempts_avg':'season_pass_attempts_avg',
-      'prev_yards':'prev_yards','roll4_yards':'roll4_yards','season_yards_avg':'season_yards_avg',
-      'allow_roll4':'opp_allow_roll4','allow_season':'opp_allow_season'
-    })
-    # Generic week-one fallback is a career prior, while usage features stay at zero.
-    fillcols=FEATURES
-    for c in fillcols:
-        if c not in d: d[c]=0
-        d[c]=pd.to_numeric(d[c],errors='coerce')
-    d['prev_points']=d['prev_points'].fillna(d['career_points_avg']).fillna(0)
-    d['roll4_points']=d['roll4_points'].fillna(d['career_points_avg']).fillna(0)
-    d['season_points_avg']=d['season_points_avg'].fillna(d['career_points_avg']).fillna(0)
-    d['prev_touches']=d['prev_touches'].fillna(d['season_touches_avg']).fillna(0)
-    d['roll4_touches']=d['roll4_touches'].fillna(d['season_touches_avg']).fillna(0)
-    d['season_touches_avg']=d['season_touches_avg'].fillna(0)
-    for c in ['prev_targets','roll4_targets','season_targets_avg','prev_pass_attempts','roll4_pass_attempts','season_pass_attempts_avg','prev_yards','roll4_yards','season_yards_avg']:
-        d[c]=d[c].fillna(0)
-    d['career_points_avg']=d['career_points_avg'].fillna(d.groupby('position').points.transform('mean'))
-    d['career_points_sd']=d['career_points_sd'].fillna(d.groupby('position').points.transform('std')).fillna(5)
-    return d
-
-
 def dst_team_games(player_stats: pd.DataFrame, games: pd.DataFrame):
     player_stats=completed_rows(player_stats)
     # NFLverse def_fumbles counts a defender fumbling, not recovered takeaways.
@@ -301,7 +239,7 @@ def dst_team_games(player_stats: pd.DataFrame, games: pd.DataFrame):
     for c in DEF_FEATURES:
         if c not in t:t[c]=0
         t[c]=pd.to_numeric(t[c],errors='coerce')
-        t[c]=t[c].fillna(t[c].median() if t[c].notna().any() else 0)
+        t[c]=t[c].fillna(0)  # No full-frame medians: those include future games.
     return t
 
 
@@ -348,6 +286,17 @@ def fit_pack(d, features, target, artifact_prefix, cutoff_season=2024, fit=True)
         metrics['q10_q90_nominal']=0.80
         metrics['mean_score_actual']=float(yva.mean()); metrics['mean_score_predicted']=float(np.mean(pred))
         metrics['mean_score_baseline']=float(np.mean(baseline))
+        pos_label = 'DST' if artifact_prefix == 'dst' else artifact_prefix.upper()
+        qcal_raw = np.column_stack([models[f'q{int(q*100):02d}'].predict(xva) for q in Q_LEVELS])
+        qcal_served = finalize_quantiles(pred, qcal_raw, pos_label, offset=None)
+        cal_rows = [{'actual': float(y), 'quantiles': {'10': float(q[1]), '90': float(q[5])}}
+                    for y, q in zip(yva, qcal_served)]
+        cal_offset = conformal_offset(cal_rows)
+        models['conformal_offset'] = cal_offset
+        metrics['conformal_offset_80'] = cal_offset
+        if cal_offset is not None:
+            qcal_exp = finalize_quantiles(pred, qcal_raw, pos_label, offset=cal_offset)
+            metrics['q10_q90_calibrated_coverage'] = float(np.mean((yva >= qcal_exp[:, 1]) & (yva <= qcal_exp[:, 5])))
     if fit:
         xf=d[(d.season>=2015)&((d.season<2026)|((d.season==2026)&(d.week<=CUTOFF_WEEK)))].copy()
         # For 2026, include through week 4 only, and use historical rows through 2025.
@@ -357,7 +306,9 @@ def fit_pack(d, features, target, artifact_prefix, cutoff_season=2024, fit=True)
         for q in Q_LEVELS:
             m=train(xx,yy,objective='quantile',alpha=q,rounds=110,seed=SEED+round(q*100),leaves=13,min_leaf=100)
             models[f'final_q{int(q*100):02d}']=m
-        for key,m in models.items(): m.save_model(str(OUT/f'{artifact_prefix}_{key}.txt'))
+        for key,m in models.items():
+            if hasattr(m, 'save_model'):
+                m.save_model(str(OUT/f'{artifact_prefix}_{key}.txt'))
         metrics['final_training_rows']=int(len(xf)); metrics['final_training_start']=int(xf.season.min()); metrics['final_training_end']=int(xf.season.max())
     return models,metrics
 
@@ -372,6 +323,61 @@ def quantile_draw(qvals,n,seed):
 
 
 def norm(s): return re.sub(r'[^a-z0-9]+','',str(s).lower())
+
+
+_SUFFIX_RE = re.compile(r'(?:,?\s+(?:jr\.?|sr\.?|ii|iii|iv))+\s*$', re.IGNORECASE)
+
+
+def strip_suffix(s):
+    return _SUFFIX_RE.sub('', str(s).strip())
+
+
+def norm_match(s):
+    return norm(strip_suffix(s))
+
+
+ESPN_PRO_TEAM_ID = {
+    1: 'ATL', 2: 'BUF', 3: 'CHI', 4: 'CIN', 5: 'CLE', 6: 'DAL', 7: 'DEN', 8: 'DET',
+    9: 'GB', 10: 'TEN', 11: 'IND', 12: 'KC', 13: 'LV', 14: 'LA', 15: 'MIA', 16: 'MIN',
+    17: 'NE', 18: 'NO', 19: 'NYG', 20: 'NYJ', 21: 'PHI', 22: 'ARI', 23: 'PIT', 24: 'LAC',
+    25: 'SF', 26: 'SEA', 27: 'TB', 28: 'WAS', 29: 'CAR', 30: 'JAX', 33: 'BAL', 34: 'HOU',
+}
+TEAM_ABBREV_ALIASES = {'LAR': 'LA', 'JAC': 'JAX', 'WSH': 'WAS', 'OAK': 'LV', 'SD': 'LAC', 'STL': 'LA'}
+
+
+def resolve_espn_team(pro_team_id, fallback_team=None):
+    if pro_team_id is None:
+        return fallback_team
+    s = str(pro_team_id).strip()
+    if not s or s.upper() in ('FA', 'NONE', 'NULL', '0'):
+        return fallback_team
+    if s.isdigit():
+        return ESPN_PRO_TEAM_ID.get(int(s), fallback_team)
+    upper = s.upper()
+    canonical = TEAM_ABBREV_ALIASES.get(upper, upper)
+    return canonical if canonical in TEAM_NAMES else fallback_team
+
+
+def build_forecast_identities(stats, season, season_map):
+    cur = (stats[stats.season.eq(season)].sort_values(['week', 'game_id'])
+           .drop_duplicates('player_id', keep='last'))
+    prior = (stats[stats.season.eq(season - 1) & ~stats.player_id.isin(cur.player_id)]
+             .sort_values(['week', 'game_id'])
+             .drop_duplicates('player_id', keep='last'))
+    identities = pd.concat([cur, prior], ignore_index=True)
+    identities['opponent_team'] = identities.team.map(season_map).fillna('BYE')
+    return identities
+
+
+def match_player_identity(name, pos, off_latest):
+    query = ALIASES.get(name, name)
+    pos_rows = off_latest[off_latest.position == pos]
+    target = norm(query)
+    rows = pos_rows[pos_rows.player_display_name.map(norm) == target]
+    if rows.empty:
+        target_stripped = norm_match(query)
+        rows = pos_rows[pos_rows.player_display_name.map(norm_match) == target_stripped]
+    return rows
 
 
 def resolve_player(name,position,players):
@@ -417,11 +423,7 @@ def player_forecast(p,position,team,opponent,off_models,off_latest,dst_models,ds
         models=off_models[position]
     mean=float(models['final_mean'].predict(xx)[0])
     qvals=[float(models[f'final_q{int(q*100):02d}'].predict(xx)[0]) for q in Q_LEVELS]
-    qvals=np.maximum.accumulate(np.array(qvals))
-    # Reconcile the quantile distribution to the expected-value model head so
-    # Monte Carlo team means equal the sum of model projection outputs.
-    quantile_weights=np.array([.075,.10,.20,.25,.20,.10,.075])
-    qvals=qvals+(mean-float(np.dot(qvals,quantile_weights)))
+    qvals=finalize_quantiles(mean, qvals, position, offset=models.get('conformal_offset'))
     qpoints={str(int(q*100)):float(v) for q,v in zip(Q_LEVELS,qvals)}
     player_name=roster_name or p
     status='—'
@@ -456,8 +458,8 @@ def summarize_distribution(arr):
 
 
 def unavailable_forecast(item):
-    """An authenticated OUT/IR roster entry is unavailable, not a modeled zero."""
-    if item.get('status') not in ['O', 'IR'] or item.get('teamId') is None:
+    """An authenticated DOUBTFUL/OUT/IR roster entry is unavailable, not a modeled zero."""
+    if item.get('status') not in ['D', 'O', 'IR'] or item.get('teamId') is None:
         return None
     return {**item, 'player': None, 'team': None, 'opponent': 'UNKNOWN',
             'mean': 0.0, 'q10': 0.0, 'q25': 0.0, 'median': 0.0, 'q75': 0.0, 'q90': 0.0,
@@ -515,28 +517,10 @@ def main():
         row['opp_roll4_points']=float(og.opponent_points.tail(4).mean()) if len(og) else 21
         row['opp_season_points']=float(og.opponent_points.mean()) if len(og) else 21
         dst_latest=pd.concat([dst_latest,row.to_frame().T],ignore_index=True)
-    # Build an as-of Week 5 offensive feature row from every actual 2026 game
-    # through Week 4; the source rows' own features predict those past games and
-    # therefore must not be reused unchanged for a Week 5 forecast.
-    off_latest=off[off.season.eq(2026)&off.week.le(CUTOFF_WEEK)].copy()
-    current_rows=[]
-    for pid,g in off_latest.sort_values(['week','game_id']).groupby('player_id',sort=False):
-        g=g.sort_values('week')
-        r=g.iloc[-1].copy()
-        hist=off[(off.player_id==pid)&((off.season<2026)|((off.season==2026)&(off.week<=CUTOFF_WEEK)))].sort_values(['season','week','game_id'])
-        r['week']=TARGET_WEEK; r['season']=2026; r['games_prev']=len(hist)
-        for target,source in [('points','points'),('touches','touches'),('targets','targets'),('attempts','attempts'),('yards','yards')]:
-            vals=pd.to_numeric(g[source],errors='coerce').fillna(0)
-            hv=pd.to_numeric(hist[source],errors='coerce').fillna(0)
-            r['prev_'+target]=float(vals.iloc[-1])
-            r['roll4_'+target]=float(vals.tail(4).mean())
-            r['season_'+target+'_avg']=float(vals.mean())
-            r['career_'+target+'_avg']=float(hv.mean()) if len(hv) else float(vals.mean())
-            if target=='points':
-                r['career_points_sd']=float(hv.std()) if len(hv)>1 else 5.0
-                r['roll4_points_sd']=float(vals.tail(4).std()) if len(vals.tail(4))>1 else r['career_points_sd']
-        current_rows.append(r)
-    off_latest=pd.DataFrame(current_rows)
+    # Use the same strict-cutoff builder as historical training/replay, falling back
+    # to prior-season (SEASON - 1) identities for players with 0 rows in SEASON.
+    identities = build_forecast_identities(stats, SEASON, season_map)
+    off_latest = forecast_features(stats, identities, SEASON, TARGET_WEEK)
     source_input=json.loads((ROOT/f'output/pdf/week{TARGET_WEEK}-scout/league-input.json').read_text())
     news_input=json.loads((ROOT/f'output/pdf/week{TARGET_WEEK}-scout/news-input.json').read_text())
     output=ROOT/f'output/pdf/week{TARGET_WEEK}-scout'
@@ -546,10 +530,14 @@ def main():
     statuses={'ACTIVE':'—','QUESTIONABLE':'Q','DOUBTFUL':'D','OUT':'O','INJURY_RESERVE':'IR','active':'—','questionable':'Q','doubtful':'D','out':'O','injured_reserve':'IR'}
     inventory=[]
     for team in source_input['teams']:
-        for e in team['entries']: inventory.append({'name':e['player']['name'],'position':position_map[e['player']['position']],'espnId':str(e['player']['id']),'status':statuses.get(e['player'].get('status'),'—'),'slotId':e['slot'],'club':team['name'],'teamId':team['id']})
+        for e in team['entries']:
+            pro_team = e['player'].get('proTeamId') if e['player'].get('proTeamId') is not None else e['player'].get('team')
+            inventory.append({'name':e['player']['name'],'position':position_map[e['player']['position']],'espnId':str(e['player']['id']),'status':statuses.get(e['player'].get('status'),'—'),'slotId':e['slot'],'club':team['name'],'teamId':team['id'],'proTeamId':pro_team})
     for p in source_input['freeAgents']:
         pos=next((v for v in p['positions'] if v in ['QB','RB','WR','TE','K','DST']),None)
-        if pos:inventory.append({'name':p['full_name'],'position':pos,'espnId':p['external_id'],'status':statuses.get(p['status'],'—'),'slotId':None,'club':'available','teamId':None})
+        if pos:
+            pro_team = p.get('proTeamId') if p.get('proTeamId') is not None else p.get('team')
+            inventory.append({'name':p['full_name'],'position':pos,'espnId':p['external_id'],'status':statuses.get(p['status'],'—'),'slotId':None,'club':'available','teamId':None,'proTeamId':pro_team})
     forecasts=[];unmatched=[];rosters=[]
     dst_alias={v+' D/ST':k for k,v in TEAM_NAMES.items()}
     for item in inventory:
@@ -557,9 +545,7 @@ def main():
         if pos=='DST':
             team=dst_alias.get(name);pid=team
         else:
-            # Resolve only unique normalized exact identities (suffix aliases are explicit).
-            target=norm(ALIASES.get(name,name));rows=off_latest[(off_latest.position==pos)&(off_latest.player_display_name.map(norm)==target)]
-            if rows.empty and name.endswith(' Jr.'):rows=off_latest[(off_latest.position==pos)&(off_latest.player_display_name.map(norm)==norm(name[:-4]))]
+            rows = match_player_identity(name, pos, off_latest)
             if rows.empty:
                 unavailable=unavailable_forecast(item)
                 if unavailable is not None:
@@ -567,13 +553,15 @@ def main():
                     continue
             if rows.empty or rows.player_id.nunique()!=1:
                 unmatched.append({'name':name,'position':pos,'rostered':item['teamId'] is not None});continue
-            rr=rows.iloc[-1];pid=rr.player_id;team=rr.team
+            rr=rows.iloc[-1];pid=rr.player_id;team=resolve_espn_team(item.get('proTeamId'), fallback_team=rr.team)
         if not team:unmatched.append({'name':name,'position':pos,'rostered':item['teamId'] is not None});continue
         f=player_forecast(pid,pos,team,season_map.get(team),models,off_latest,dst_models,dst_latest,roster_name=name)
         if f is None:unmatched.append({'name':name,'position':pos,'rostered':item['teamId'] is not None});continue
         f.update(item);f['group']='available' if item['teamId'] is None else 'bench' if item['slotId']==20 else 'IR' if item['slotId']==21 else 'starter';f['available']=item['teamId'] is None;f['bye']=f['opponent']=='BYE';f['slot']=slots.get(item['slotId'],'');f['active_lineup']=f['group']=='starter';f['locked']=False
-        if f['bye'] or f['status'] in ['O','IR']:
-            f['activeMean']=f['mean'];f['mean']=0;f['quantiles']={k:0 for k in f['quantiles']}
+        if f['bye'] or f['status'] in ['D','O','IR']:
+            f['activeMean']=f['mean'];f['mean']=0.0
+            for qk in ['q10','q25','median','q75','q90']: f[qk]=0.0
+            f['quantiles']={k:0.0 for k in f['quantiles']}
         forecasts.append(f)
     missing=[p for p in unmatched if p['rostered']]
     if missing:raise ValueError('Unmatched roster identities: '+json.dumps(missing))
@@ -597,7 +585,7 @@ def main():
     data={'meta':meta,'teams':rosters,'freeAgents':[f for f in forecasts if f['available']]}
     (ROOT/'public/scout-data.json').write_text(json.dumps(data,indent=2))
     (OUT/'player-forecasts.json').write_text(json.dumps(forecasts,indent=2));(OUT/'unmatched.json').write_text(json.dumps(unmatched,indent=2));(OUT/'validation.json').write_text(json.dumps(metrics,indent=2))
-    manifest={'status':'candidate_not_promoted','modelVersion':f'weekly-2026-W{TARGET_WEEK}-{sha(STATS26)[:12]}-{sha(Path(__file__))[:12]}-{sha(ROOT / "python/scout/dst_scoring.py")[:12]}','modelCodeSha256':sha(Path(__file__)),'scoringCodeSha256':sha(ROOT/'python/scout/dst_scoring.py'),'dstTargetSourceSha256':DST_CANONICAL_SHA,'season':2026,'targetWeek':TARGET_WEEK,'cutoffWeek':CUTOFF_WEEK,'builtAt':meta['asOf'],'sourceSha256':{'stats':sha(STATS26),'games':sha(GAMES)},'features':{'offense':FEATURES,'DST':DEF_FEATURES},'validation':metrics,'scoring':source_input['settings']['scoringSettings'],'sourceUrls':['https://github.com/nflverse/nflverse-data/releases/tag/stats_player','https://github.com/nflverse/nfldata/blob/master/data/games.csv'],'matching':'Unique exact normalized name / explicit suffix alias; ambiguous identities excluded','limitations':['Independent team draws','Q forecasts conditional on playing','One-point safety absent from source','Historical 2015-2025 D/ST component parity incomplete; captured 2026 ESPN targets rescored independently','No model promotion']}
+    manifest={'status':'candidate_not_promoted','modelVersion':f'weekly-2026-W{TARGET_WEEK}-{sha(STATS26)[:12]}-{sha(Path(__file__))[:12]}-{sha(ROOT / "python/scout/dst_scoring.py")[:12]}-{sha(Path(__file__).with_name("causal_features.py"))[:12]}','modelCodeSha256':sha(Path(__file__)),'featureCodeSha256':sha(Path(__file__).with_name('causal_features.py')),'scoringCodeSha256':sha(ROOT/'python/scout/dst_scoring.py'),'dstTargetSourceSha256':DST_CANONICAL_SHA,'season':2026,'targetWeek':TARGET_WEEK,'cutoffWeek':CUTOFF_WEEK,'builtAt':meta['asOf'],'sourceSha256':{'stats':sha(STATS26),'games':sha(GAMES)},'featureSchema':SCHEMA_VERSION,'identitySource':'Latest completed statistical identity; historical roster/transaction snapshots unavailable','features':{'offense':FEATURES,'DST':DEF_FEATURES},'validation':metrics,'scoring':source_input['settings']['scoringSettings'],'sourceUrls':['https://github.com/nflverse/nflverse-data/releases/tag/stats_player','https://github.com/nflverse/nfldata/blob/master/data/games.csv'],'matching':'Unique exact normalized name / explicit suffix alias; ambiguous identities excluded','limitations':['Independent team draws','Q forecasts conditional on playing','Latest completed statistical team identity may miss trades; no inferred inactive labels','One-point safety absent from source','Historical 2015-2025 D/ST component parity incomplete; captured 2026 ESPN targets rescored independently','No model promotion']}
     full_schedule = games[(games.season == 2026) & (games.game_type == 'REG')]
     team_counts = pd.concat([full_schedule.home_team, full_schedule.away_team]).value_counts()
     if len(full_schedule) != 272 or len(team_counts) != 32 or not team_counts.eq(17).all() or full_schedule.game_id.nunique() != 272:

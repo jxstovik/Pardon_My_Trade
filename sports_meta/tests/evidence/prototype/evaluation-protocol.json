@@ -1,0 +1,43 @@
+{
+  "created_at": "2026-11-17T15:59:44.690545+00:00",
+  "target": "NFL designated-home win, conditional on non-tie; ties push in bankroll",
+  "training_seasons": [
+    2010,
+    2021
+  ],
+  "calibration_season": 2022,
+  "meta_training_validation_season": 2023,
+  "untouched_test_seasons": [
+    2024,
+    2025
+  ],
+  "primary_model": "frozen market/fundamental logistic meta-learner",
+  "diagnostics": [
+    "home-rate baseline",
+    "Elo",
+    "calibrated linear fundamentals",
+    "calibrated LightGBM",
+    "devig market"
+  ],
+  "feature_availability_assumption": "past results available 48h after kickoff; current archived revisions assumed unchanged; not verified PIT",
+  "market_availability_assumption": "archived moneylines assumed available at kickoff minus5minutes; quote publication timestamps unknown",
+  "bankroll_initial_units": 1000,
+  "strategies": [
+    "cash",
+    "flat1pct",
+    "cappedfull",
+    "cappedhalf",
+    "cappedquarter"
+  ],
+  "max_stake_fraction": 0.02,
+  "max_outstanding_fraction": 0.2,
+  "payout_cost_scenarios": [
+    0,
+    0.01,
+    0.02
+  ],
+  "edge_threshold": 0,
+  "probability_shrinkage_stress": 0.25,
+  "promotion": "No real wagering promotion from retrospective assumptions; forward observation required",
+  "snapshot_sha256": "f3f54aafa3d94bb07f8b5c1feb37274951a0dc1bcc5ac5fa921b9b4cb807ad59"
+}

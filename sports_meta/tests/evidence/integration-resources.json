@@ -1,0 +1,16 @@
+{
+  "command": [
+    "/home/jordan-stovik/Pardon_My_Trade/sports_meta/.venv/bin/python",
+    "-m",
+    "sports_meta",
+    "demo",
+    "--output",
+    "data/sports-meta-demo"
+  ],
+  "exit_code": 0,
+  "peak_rss_bytes": 347684864,
+  "samples": 38,
+  "interval_seconds": 0.05,
+  "stopped": null,
+  "elapsed_seconds": 1.924
+}

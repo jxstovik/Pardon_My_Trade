@@ -40,3 +40,38 @@ test("preserves an already optimal lineup on tied projections", () => {
   const roster: RosterSlotInput[]=[{playerId:"a",slot:"RB",currentSlot:"RB",eligiblePositions:["RB","FLEX"]},{playerId:"b",slot:"RB",currentSlot:"FLEX",eligiblePositions:["RB","FLEX"]}];
   assert.deepEqual(planWeeklyLineup(roster,[{slot:"RB",count:1},{slot:"FLEX",count:1}],new Map([["a",10],["b",10]])).changes,[]);
 });
+
+test("win_probability mode picks high-variance upside as underdog and safe floor as favorite", () => {
+  const roster: RosterSlotInput[] = [
+    { playerId: "qb", slot: "QB", currentSlot: "QB", eligiblePositions: ["QB"] },
+    { playerId: "floor", slot: "WR", currentSlot: "WR", eligiblePositions: ["WR", "FLEX"] },
+    { playerId: "boom", slot: "WR", currentSlot: "BN", eligiblePositions: ["WR", "FLEX"] }
+  ];
+  const counts = [{ slot: "QB" as const, count: 1 }, { slot: "WR" as const, count: 1 }];
+  const points = new Map([["qb", 20], ["floor", 12.2], ["boom", 11.8]]);
+  const distributions = new Map([
+    ["qb", { mean: 20, sd: 2 }],
+    ["floor", { mean: 12.2, quantiles: { "10": 10.5, "50": 12.2, "90": 13.9 } }],
+    ["boom", { mean: 11.8, quantiles: { "10": 1, "50": 11.8, "90": 24 } }]
+  ]);
+
+  const meanDefault = planWeeklyLineup(roster, counts, points);
+  assert.equal(meanDefault.starters.find(p => p.slot === "WR")?.playerId, "floor");
+
+  // Heavy underdog vs 42-pt opponent -> high-variance boom player maximizes win probability.
+  const underdog = planWeeklyLineup(roster, counts, points, {
+    mode: "win_probability",
+    distributions,
+    opponent: { mean: 42, sd: 3 }
+  });
+  assert.equal(underdog.starters.find(p => p.slot === "WR")?.playerId, "boom");
+  assert.ok((underdog.winProbability ?? 0) > (underdog.currentWinProbability ?? 0));
+
+  // Heavy favorite vs 22-pt opponent -> safe floor player maximizes win probability.
+  const favorite = planWeeklyLineup(roster, counts, points, {
+    mode: "win_probability",
+    distributions,
+    opponent: { mean: 22, sd: 2 }
+  });
+  assert.equal(favorite.starters.find(p => p.slot === "WR")?.playerId, "floor");
+});

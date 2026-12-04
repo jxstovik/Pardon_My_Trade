@@ -1,0 +1,354 @@
+{
+  "audit_date": "2026-11-15",
+  "git_commit": "0ab044ce8bf8262ca8984b46a27d75a4b611b11f",
+  "scope": "Local saved artifacts only; no new source fetch, training, or promotion. CSV evidence labels inherited from prior archive audit, not independently revalidated here.",
+  "sources": {
+    "output/evaluation/2026-lineup-vs-espn/starter-comparison.csv": "6346531d64b73922e09f3fe26faf6eb5c2e8ca99eb181c7da9a992c7beff6d10",
+    "output/evaluation/2026-lineup-vs-espn/weekly-comparison.csv": "b8a365b46235146df3bc6d704a0f1529e0a820f0b9df4abe2d2bcceaf1410b35",
+    "output/evaluation/2026-lineup-vs-espn/probability-comparison.json": "9731541ef1a0c1c3688d4834a0ba3641a98a1b2c6b04526021e5c7617a353f50",
+    "artifacts/week10-2026-scout/manifest.json": "0891773aa79e390ece61248ed9fc86f9340b4cf8e30a0195c79725b0e9a86a4d",
+    "python/scout/weekly_scout.py": "368dedd8bda24e7029b9824e45c83aad6b37b70ea8be28eed57e1aacdcf662e6",
+    "python/scout/evaluate_season.py": "4e6ab66a2410f221be102197734927715b4e5d89ad93aa413d52c413b2155f34",
+    "laptop/run_training.py": "fa8e7a938154e503cdb11614331f77e2f8bf9fb34eccaaad5a101a39771294cd"
+  },
+  "source_portability": "output/evaluation/2026-lineup-vs-espn was pre-existing untracked input; this aggregate snapshot is self-contained, original source files remain untouched.",
+  "verified_weeks": [
+    6,
+    7,
+    8,
+    9
+  ],
+  "starter": {
+    "pmt": {
+      "n": 36,
+      "mae": 5.2415906646001895,
+      "rmse": 7.320665372620094,
+      "bias_forecast_minus_actual": -0.3171693390859648
+    },
+    "espn": {
+      "n": 36,
+      "mae": 5.780438491388889,
+      "rmse": 7.292308465363909,
+      "bias_forecast_minus_actual": 0.45961905527777763
+    }
+  },
+  "lineup": {
+    "pmt": {
+      "n": 4,
+      "mae": 26.81741823721855,
+      "rmse": 30.182311075923238,
+      "bias_forecast_minus_actual": -2.8545240517736765
+    },
+    "espn": {
+      "n": 4,
+      "mae": 26.936350562500003,
+      "rmse": 30.34823258135646,
+      "bias_forecast_minus_actual": 4.136571497500007
+    }
+  },
+  "position": {
+    "DST": {
+      "pmt": {
+        "n": 4,
+        "mae": 4.7652537515187365,
+        "rmse": 5.201854090503948,
+        "bias_forecast_minus_actual": 1.9441704570061433
+      },
+      "espn": {
+        "n": 4,
+        "mae": 4.0897201,
+        "rmse": 5.147931718196475,
+        "bias_forecast_minus_actual": 0.51867726
+      },
+      "pmt_squared_error_share": 0.0561012724432195
+    },
+    "K": {
+      "pmt": {
+        "n": 4,
+        "mae": 2.8164103945414247,
+        "rmse": 3.366878719829541,
+        "bias_forecast_minus_actual": 2.8164103945414247
+      },
+      "espn": {
+        "n": 4,
+        "mae": 3.9336455150000003,
+        "rmse": 4.602583293015085,
+        "bias_forecast_minus_actual": 3.9336455150000003
+      },
+      "pmt_squared_error_share": 0.02350235189382439
+    },
+    "QB": {
+      "pmt": {
+        "n": 4,
+        "mae": 4.128743071074249,
+        "rmse": 4.788613330364628,
+        "bias_forecast_minus_actual": 2.4487881800880107
+      },
+      "espn": {
+        "n": 4,
+        "mae": 5.792531534999998,
+        "rmse": 6.039407207437608,
+        "bias_forecast_minus_actual": 4.36062308
+      },
+      "pmt_squared_error_share": 0.0475418327033252
+    },
+    "RB": {
+      "pmt": {
+        "n": 10,
+        "mae": 6.4931884594129485,
+        "rmse": 10.201008338705211,
+        "bias_forecast_minus_actual": -3.624637251273773
+      },
+      "espn": {
+        "n": 10,
+        "mae": 7.244224421,
+        "rmse": 9.482616423594571,
+        "bias_forecast_minus_actual": -2.3724547590000005
+      },
+      "pmt_squared_error_share": 0.5393647910655573
+    },
+    "TE": {
+      "pmt": {
+        "n": 5,
+        "mae": 3.95396019061308,
+        "rmse": 4.479692247464308,
+        "bias_forecast_minus_actual": 0.1554983387888104
+      },
+      "espn": {
+        "n": 5,
+        "mae": 4.478248132,
+        "rmse": 5.049454374706176,
+        "bias_forecast_minus_actual": 2.0411251040000007
+      },
+      "pmt_squared_error_share": 0.05200711354083424
+    },
+    "WR": {
+      "pmt": {
+        "n": 9,
+        "mae": 6.350438834430477,
+        "rmse": 7.767948862813935,
+        "bias_forecast_minus_actual": -0.5318546127603746
+      },
+      "espn": {
+        "n": 9,
+        "mae": 6.444301357777778,
+        "rmse": 7.8250077452342515,
+        "bias_forecast_minus_actual": -0.5762861511111119
+      },
+      "pmt_squared_error_share": 0.28148263835323933
+    }
+  },
+  "largest_errors": [
+    {
+      "week": "7",
+      "name": "Tony Pollard",
+      "position": "RB",
+      "actual": 36.5,
+      "pmt": 10.381543444930491,
+      "error": -26.118456555069507
+    },
+    {
+      "week": "8",
+      "name": "Tony Pollard",
+      "position": "RB",
+      "actual": 28.7,
+      "pmt": 13.114190869400428,
+      "error": -15.585809130599571
+    },
+    {
+      "week": "8",
+      "name": "Michael Wilson",
+      "position": "WR",
+      "actual": 26.8,
+      "pmt": 12.041411260081563,
+      "error": -14.758588739918437
+    },
+    {
+      "week": "9",
+      "name": "Malik Nabers",
+      "position": "WR",
+      "actual": 9.3,
+      "pmt": 19.668392710308943,
+      "error": 10.368392710308942
+    },
+    {
+      "week": "6",
+      "name": "Malik Nabers",
+      "position": "WR",
+      "actual": 28.5,
+      "pmt": 18.21227289774572,
+      "error": -10.28772710225428
+    },
+    {
+      "week": "9",
+      "name": "Josh Allen",
+      "position": "QB",
+      "actual": 12.86,
+      "pmt": 21.13916515444716,
+      "error": 8.27916515444716
+    }
+  ],
+  "two_largest_squared_error_share": 0.4794915371807451,
+  "individual_80_coverage": 0.8888888888888888,
+  "candidate_manifest": {
+    "version": "weekly-2026-W10-19789406c2bc-368dedd8bda2-d1284c4271e7",
+    "status": "candidate_not_promoted",
+    "target_week": 10,
+    "outcome_cutoff_week": 9,
+    "built_at": "2026-11-15T06:03:44.163457+00:00",
+    "features": {
+      "offense": [
+        "week",
+        "season",
+        "games_prev",
+        "prev_points",
+        "roll4_points",
+        "roll4_points_sd",
+        "season_points_avg",
+        "career_points_avg",
+        "career_points_sd",
+        "prev_touches",
+        "roll4_touches",
+        "season_touches_avg",
+        "prev_targets",
+        "roll4_targets",
+        "season_targets_avg",
+        "prev_pass_attempts",
+        "roll4_pass_attempts",
+        "season_pass_attempts_avg",
+        "prev_yards",
+        "roll4_yards",
+        "season_yards_avg",
+        "opp_allow_roll4",
+        "opp_allow_season"
+      ],
+      "DST": [
+        "week",
+        "season",
+        "games_prev",
+        "prev_points",
+        "roll4_points",
+        "season_points_avg",
+        "prev_sacks",
+        "roll4_sacks",
+        "prev_takeaways",
+        "roll4_takeaways",
+        "roll4_pa",
+        "season_pa",
+        "prev_yards_allowed",
+        "roll4_yards_allowed",
+        "season_yards_allowed",
+        "opp_roll4_points",
+        "opp_season_points"
+      ]
+    },
+    "source_hashes": {
+      "stats": "19789406c2bc142b17890632d745ad3a8228077f0a01fda18a76b6e99fd97c2d",
+      "games": "c1dc3c240f10aaa8a51bdfdb8c1209d8621090b9b3ac579fc7105d17a283d68b"
+    },
+    "validation_2025": {
+      "QB": {
+        "n": 664,
+        "model_mae": 6.305523356044045,
+        "model_rmse": 7.899620701842621,
+        "baseline_mae": 6.840054400101094,
+        "baseline_rmse": 8.745470772773915,
+        "model_bias": 0.17666730977480924,
+        "baseline_bias": 0.15712808376524584,
+        "q10_q90_coverage": 0.7454819277108434,
+        "q10_q90_nominal": 0.8,
+        "mean_score_actual": 13.356144578313252,
+        "mean_score_predicted": 13.532811888088062,
+        "mean_score_baseline": 13.513272662078498,
+        "final_training_rows": 7199,
+        "final_training_start": 2015,
+        "final_training_end": 2026
+      },
+      "RB": {
+        "n": 1575,
+        "model_mae": 4.418761786359458,
+        "model_rmse": 6.140907935424215,
+        "baseline_mae": 4.372439877023188,
+        "baseline_rmse": 6.445443654194985,
+        "model_bias": 0.07276808047945124,
+        "baseline_bias": -0.4014324451363098,
+        "q10_q90_coverage": 0.8171428571428572,
+        "q10_q90_nominal": 0.8,
+        "mean_score_actual": 7.585625396825397,
+        "mean_score_predicted": 7.658393477304847,
+        "mean_score_baseline": 7.184192951689086,
+        "final_training_rows": 17154,
+        "final_training_start": 2015,
+        "final_training_end": 2026
+      },
+      "WR": {
+        "n": 2511,
+        "model_mae": 4.259189622872146,
+        "model_rmse": 5.774551183060853,
+        "baseline_mae": 4.375647282891668,
+        "baseline_rmse": 6.165648953351186,
+        "model_bias": 0.2976952157338492,
+        "baseline_bias": 0.06455432508463911,
+        "q10_q90_coverage": 0.8470728793309439,
+        "q10_q90_nominal": 0.8,
+        "mean_score_actual": 6.667630426125049,
+        "mean_score_predicted": 6.965325641858899,
+        "mean_score_baseline": 6.732184751209689,
+        "final_training_rows": 27078,
+        "final_training_start": 2015,
+        "final_training_end": 2026
+      },
+      "TE": {
+        "n": 1287,
+        "model_mae": 3.5747511648766768,
+        "model_rmse": 5.0402821845432735,
+        "baseline_mae": 3.5879436816528147,
+        "baseline_rmse": 5.216754707331339,
+        "model_bias": 0.04387440368947951,
+        "baseline_bias": -0.2819333923872812,
+        "q10_q90_coverage": 0.8515928515928516,
+        "q10_q90_nominal": 0.8,
+        "mean_score_actual": 5.603092463092463,
+        "mean_score_predicted": 5.646966866781943,
+        "mean_score_baseline": 5.321159070705182,
+        "final_training_rows": 13585,
+        "final_training_start": 2015,
+        "final_training_end": 2026
+      },
+      "K": {
+        "n": 543,
+        "model_mae": 3.8503008860763783,
+        "model_rmse": 4.822400900820652,
+        "baseline_mae": 4.1096639985277195,
+        "baseline_rmse": 5.1657144255106,
+        "model_bias": -0.28383236083811486,
+        "baseline_bias": 0.002417213116182175,
+        "q10_q90_coverage": 0.7845303867403315,
+        "q10_q90_nominal": 0.8,
+        "mean_score_actual": 8.149171270718233,
+        "mean_score_predicted": 7.865338909880117,
+        "mean_score_baseline": 8.151588483834415,
+        "final_training_rows": 6072,
+        "final_training_start": 2015,
+        "final_training_end": 2026
+      },
+      "DST": {
+        "n": 544,
+        "model_mae": 4.83131445658407,
+        "model_rmse": 6.194070446197261,
+        "baseline_mae": 5.321245377886003,
+        "baseline_rmse": 6.822716177999133,
+        "model_bias": -0.4599421745855512,
+        "baseline_bias": -0.11565156402013017,
+        "q10_q90_coverage": 0.7886029411764706,
+        "q10_q90_nominal": 0.8,
+        "mean_score_actual": 5.801470588235294,
+        "mean_score_predicted": 5.341528413649742,
+        "mean_score_baseline": 5.685819024215164,
+        "final_training_rows": 6062,
+        "final_training_start": 2015,
+        "final_training_end": 2026
+      }
+    }
+  }
+}

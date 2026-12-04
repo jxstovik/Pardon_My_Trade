@@ -1,0 +1,11 @@
+{
+  "sports_meta/nfl_evaluation.py": "06ed82b5060584372737b634c14f80dd7e0e2b27b6042177a0c359e161ad326f",
+  "sports_meta/bankroll.py": "0019f530f4126fac1dd42587ac678dc59800d855397aae7d9ec2d798492961c5",
+  "sports_meta/validation.py": "c7263e75dd88c6b44a46cbfc8700ca4496096e17aa2ed78e1f1cea62f157211e",
+  "data/sports-meta-prototype/evaluation/predictions.parquet": "9a1ccef348dc75f4b8724d7a4ce98f059fb43a50bd26e4f80d65ef8bb12ff5cd",
+  "data/sports-meta-prototype/evaluation/models.joblib": "b68defed6ff926e280e36a18113b8bc166e0c29aa906101d2c314da5d7a37299",
+  "sports_meta/tests/evidence/prototype/evaluation-protocol.json": "851a093d3c5ee8ae51b53d07fb20e3a9cd7b1abcdaa6c11a77660abea2b7941d",
+  "sports_meta/prototype.py": "1330dda54e7b0c27499c76ba047a4002d92ea877e036c4f2c8e289c6b14635ae",
+  "sports_meta/paper.py": "ad9f678897886df78332d404c62d46175294c1200d267b217f5137ef4ec3d182",
+  "sports_meta/__main__.py": "804f2321dafaf1081395e9fbac72f0dfb59e126269a6658f4a9088595e9aef67"
+}

@@ -1,0 +1,56 @@
+{
+  "date": "2026-11-17",
+  "counts": {
+    "nba_api:player-event-stats": 9,
+    "nflreadpy:player-event-stats": 56949,
+    "pybaseball:player-event-stats": 1
+  },
+  "compaction": {
+    "rows": 56959,
+    "old_partitions": 59,
+    "new_partitions": 1
+  },
+  "source_audits": [
+    {
+      "ingestion_run_id": "78152f9140934f4b85626b3da289b254",
+      "observed_at": "2026-11-17T15:09:20.167458+00:00",
+      "request": {
+        "end": "2024-01-07",
+        "player_id": 2544,
+        "start": "2024-01-01"
+      },
+      "rows": 9,
+      "snapshot_sha256": "fa1ff1cbaffca04d106d6d6b9534556310d9201d0dda901b2d9ba733691cd011",
+      "source_version": "1.12.0"
+    },
+    {
+      "ingestion_run_id": "b63fbed9cf8547a988ab277ff8d10875",
+      "observed_at": "2026-11-17T15:13:20.743804+00:00",
+      "request": {
+        "end": "2024-06-01",
+        "player_id": 592450,
+        "start": "2024-06-01"
+      },
+      "rows": 1,
+      "snapshot_sha256": "5739654f83f9be2b58100b8c059fb2e7d9abf72c5279cc51dd5e327fad010e16",
+      "source_version": "2.2.7"
+    },
+    {
+      "source_version": "0.1.5",
+      "observed_at": "2026-11-17T15:03:40.969780+00:00",
+      "ingestion_run_id": "f8d0ed76492e405eab21451b004ac339",
+      "request": {
+        "season": 2024
+      },
+      "rows": 56949,
+      "snapshot_sha256": "8f677b3548c16680d49e64234583086d497cfc42d5e977d268b08904379deca3"
+    }
+  ],
+  "note": "Live public data observed now; unsuitable for historical point-in-time backtests. Retained Arrow is normalized acquisition output, not the complete provider payload.",
+  "source_sha256": {
+    "sports_meta/providers.py": "074661b8a7ff0db455ac5e2ac3dbb32535faa4dd70669d41602740be35f0c376",
+    "sports_meta/provider_worker.py": "a4d8578cdcd64f7d860ce63ad45b80baf23cfe22362bb3a4a856b0cf752ec586",
+    "sports_meta/lakehouse.py": "167246ca7ac18bcd23228ff3c9c5613a8b3ccabe606dd12957c7dfb53016794f",
+    "sports_meta/schema.py": "723c32c4c33c3d3efeb0d190adbcb92ff6ca3919941215d5674341994e6e308c"
+  }
+}

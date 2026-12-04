@@ -1,0 +1,133 @@
+{
+  "attempted_events": 29,
+  "proposals_created": 16,
+  "status": {
+    "starting_equity": "1000.00",
+    "equity": "1000.00",
+    "reserved": "95.03",
+    "cash": "904.97",
+    "pending_exposure": "95.03",
+    "pending_event_count": 16,
+    "settled_count": 0,
+    "created_at": "2026-11-17T20:53:55.518581Z"
+  },
+  "results": [
+    {
+      "event_id": "2026_11_IND_HOU",
+      "proposal_id": "2f0819938e7077899a83ee0f95eb041562da76aa31ab91a26cf64a942a3d694d"
+    },
+    {
+      "event_id": "2026_11_ARI_KC",
+      "proposal_id": "93fb8a68bdf80cee75fe437405b14c65ecefdac1c2f4e7d5494bfb124bef0251"
+    },
+    {
+      "event_id": "2026_11_BAL_CAR",
+      "proposal_id": null
+    },
+    {
+      "event_id": "2026_11_JAX_NYG",
+      "proposal_id": "dee4d2fdd0638f2ca4888c87d7dec7246c85cb36043bb510d964314f17f003e0"
+    },
+    {
+      "event_id": "2026_11_MIA_BUF",
+      "proposal_id": "6da7581228e71a96e1b20ae5a3d8c852f3b07ea78593a72553831adcfc28a3f8"
+    },
+    {
+      "event_id": "2026_11_NO_CHI",
+      "proposal_id": "5b6a22895cb3982fdac15536bf121f2050297b0068499c5ddfa9e1f673614cc3"
+    },
+    {
+      "event_id": "2026_11_TB_DET",
+      "proposal_id": null
+    },
+    {
+      "event_id": "2026_11_TEN_DAL",
+      "proposal_id": "9185a312b69ff2212b6facfeff6b24176308159e18497f579d2b3ef56d9cf2e9"
+    },
+    {
+      "event_id": "2026_11_NYJ_LAC",
+      "proposal_id": "3521a2e66cfce87c855c7c00a923e2d14c3645f9faa0349ed1dc81917e54eab4"
+    },
+    {
+      "event_id": "2026_11_LV_DEN",
+      "proposal_id": null
+    },
+    {
+      "event_id": "2026_11_PIT_PHI",
+      "proposal_id": "a98e8f5c988a6ad6584ca8eea7a0eaf0eb45e70ea25971be68d4ec42a7bdd180"
+    },
+    {
+      "event_id": "2026_11_MIN_SF",
+      "proposal_id": "5a219ed5c3f6eb39a4f9ea5192e9e29a79a60474c4d84a47e439bb66aa0f2569"
+    },
+    {
+      "event_id": "2026_11_CIN_WAS",
+      "proposal_id": "a5b5a234271e1766757b4c9bf2748339ca664aa080ec99e4be7a336c344e535a"
+    },
+    {
+      "event_id": "2026_12_GB_LA",
+      "proposal_id": "fc8c9e2c11bf43023bbd9fbb5caabad464259c2e32719663c644077c118ba296"
+    },
+    {
+      "event_id": "2026_12_CHI_DET",
+      "proposal_id": "e13822735a2da5cd72f439658b328af2f4d00049fb3e846cfb328e3fbd7a55da"
+    },
+    {
+      "event_id": "2026_12_PHI_DAL",
+      "proposal_id": null
+    },
+    {
+      "event_id": "2026_12_KC_BUF",
+      "proposal_id": null
+    },
+    {
+      "event_id": "2026_12_DEN_PIT",
+      "proposal_id": "193959b15a82eb7d9d9bfa154ebf1862e85224f7ed37013e4547f814e685458f"
+    },
+    {
+      "event_id": "2026_12_ATL_MIN",
+      "proposal_id": null
+    },
+    {
+      "event_id": "2026_12_BAL_HOU",
+      "proposal_id": "25e900717fa1bfb59e1b1e9ce19e70b0c39b6a41063ad9061b59d026882ebb51"
+    },
+    {
+      "event_id": "2026_12_NO_CIN",
+      "proposal_id": null
+    },
+    {
+      "event_id": "2026_12_NYG_IND",
+      "proposal_id": null
+    },
+    {
+      "event_id": "2026_12_NYJ_MIA",
+      "proposal_id": "ee3a1b82d4a042a48f3074c690ec5a65e4ff79c24cfe456a35346625e1797d09"
+    },
+    {
+      "event_id": "2026_12_TEN_JAX",
+      "proposal_id": null
+    },
+    {
+      "event_id": "2026_12_NE_LAC",
+      "proposal_id": null
+    },
+    {
+      "event_id": "2026_12_SEA_SF",
+      "proposal_id": null
+    },
+    {
+      "event_id": "2026_12_WAS_ARI",
+      "proposal_id": "4856df6b9a961bf21984884284a2256e5d7f1b3887a24f34722ed65993ace2e1"
+    },
+    {
+      "event_id": "2026_12_LV_CLE",
+      "proposal_id": null
+    },
+    {
+      "event_id": "2026_12_CAR_TB",
+      "proposal_id": null
+    }
+  ],
+  "scope": "forward paper only; no settlements yet"
+}

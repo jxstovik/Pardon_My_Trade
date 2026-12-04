@@ -4,7 +4,7 @@
   "teamId": "wwc1n3o4mvn1c6hk",
   "season": "2026-27",
   "profile": "balanced",
-  "mode": "advisory-only",
+  "mode": "monday-owned-lineup-auto",
   "morningCheckLocalTime": "02:30",
   "operatorTimezone": "America/New_York",
   "cadence": {
@@ -12,17 +12,34 @@
     "thursday": "upcoming-lineup and two-period waiver review",
     "friday": "verify actual waiver clearance/results and rerank",
     "sunday": "main coming-period lineup proposal",
-    "monday": "final pre-lock review only when exact deadline is verified"
+    "monday": "refresh and submit legal owned-player lineup; verify effective period and saved readback; notify changes/blockers and applicable FA/waiver proposals requiring attention"
   },
   "lineupCadence": "weekly-monday",
   "lockOffsetMinutes": 0,
   "lockScope": null,
   "activationRule": null,
   "verifiedLockInstant": null,
-  "automaticRosterChanges": false,
+  "automaticRosterChanges": true,
   "automaticClaimsDropsTrades": false,
   "automaticModelPromotion": false,
-  "minimumWeeklyLineupQuality": "full owned identity/forecast/schedule coverage; fresh role/status evidence; verified counting and lock rules",
+  "minimumWeeklyLineupQuality": "fresh owned identity, eligibility, status/role and schedule review; legal slots; supported enabled Fantrax controls and effective-period validation; label stale-model/manual-judgment limits; skip blocked slots without bypass",
   "deadlineRelativeMonitoring": "not configured; resolve actual instants first",
-  "documentation": "docs/basketball/weekly-operations.md"
+  "documentation": "docs/basketball/weekly-operations.md",
+  "automaticRosterChangeScope": {
+    "authorizedAt": "2026-11-16",
+    "authorization": "User: Apply those changes and give permissions to always manipulate/set lineups during this Monday automation.",
+    "localWeekdays": [
+      "monday"
+    ],
+    "leagueId": "mmioj1mvmvgsc3io",
+    "teamId": "wwc1n3o4mvn1c6hk",
+    "actions": [
+      "owned-player-start-bench-position"
+    ],
+    "transport": "supported authenticated Fantrax browser controls with effective-period and saved readback validation",
+    "allowClaimsDropsTrades": false,
+    "allowLeagueSettingsChanges": false,
+    "allowDisabledControlBypass": false
+  },
+  "acquisitionRecommendations": "prepare exact FA/waiver add/drop recommendations and notify actionable attention; require separate exact human approval before submission"
 }

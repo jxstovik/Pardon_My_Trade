@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "provider": "sportsdataverse-espn",
+  "seasonEndingYears": [2026, 2027],
+  "maxPublicationAgeHours": 36,
+  "maxFantraxAgeHours": 24,
+  "liveLookbackDays": 2,
+  "liveConcurrency": 3,
+  "liveMaximumGames": 150,
+  "schoolOverrides": {
+    "OhSt": {"teamId":"194","teamName":"Ohio State Buckeyes","fantraxLogo":"ohio-state-buckeyes"},
+    "FSU": {"teamId":"52","teamName":"Florida State Seminoles","fantraxLogo":"florida-state-seminoles"},
+    "SoFL": {"teamId":"58","teamName":"South Florida Bulls","fantraxLogo":"south-florida-bulls"},
+    "UTEP": {"teamId":"2638","teamName":"UTEP Miners","fantraxLogo":"utep-miners"},
+    "MOSt": {"teamId":"2623","teamName":"Missouri State Bears","fantraxLogo":"missouri-state-bears"},
+    "Tuls": {"teamId":"202","teamName":"Tulsa Golden Hurricane","fantraxLogo":"tulsa-hurricane"},
+    "Ark": {"teamId":"8","teamName":"Arkansas Razorbacks","fantraxLogo":"arkansas-razorbacks"},
+    "WichSt": {"teamId":"2724","teamName":"Wichita State Shockers","fantraxLogo":"wichita-state-shockers"}
+  },
+  "nameAliases": [{
+    "fantraxId":"0729c", "fantraxName":"Michael James", "providerId":"5314773", "providerName":"Mike James", "teamId":"2011",
+    "evidenceUrls":["https://www.fantrax.com/player/0729c/mmioj1mvmvgsc3io/michael-james/wwc1n3o4mvn1c6hk","https://bamastatesports.com/sports/mens-basketball/roster/mike-james/9636"],
+    "verification":"Current Alabama State #10; prior Mississippi Valley State biography; all four 2026-27 game counting lines match. Nov3 minutes differ 36 Fantrax vs35 ESPN; retained in audit.",
+    "gameChecks":[
+      {"date":"2026-11-15","PTS":6,"FGM":3,"FGA":8,"3PTM":0,"threeAttempted":3,"FTM":0,"FTA":0,"REB":2,"AST":4,"ST":1,"BLK":0,"fantraxMinutes":31},
+      {"date":"2026-11-11","PTS":13,"FGM":5,"FGA":15,"3PTM":2,"threeAttempted":7,"FTM":1,"FTA":2,"REB":3,"AST":1,"ST":4,"BLK":0,"fantraxMinutes":34},
+      {"date":"2026-11-09","PTS":3,"FGM":1,"FGA":12,"3PTM":0,"threeAttempted":6,"FTM":1,"FTA":2,"REB":2,"AST":3,"ST":2,"BLK":0,"fantraxMinutes":26},
+      {"date":"2026-11-03","PTS":16,"FGM":5,"FGA":11,"3PTM":3,"threeAttempted":5,"FTM":3,"FTA":3,"REB":2,"AST":2,"ST":0,"BLK":0,"fantraxMinutes":36}
+    ]
+  }],
+  "documentation": "docs/basketball/live-stats.md"
+}

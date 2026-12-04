@@ -131,6 +131,16 @@ test("schedule groups equal timestamps once and uses correct Eastern DST offset;
   const prompt = kickoffPrompt(input); assert.ok(!prompt.includes("scoped-news-workflow.md")); assert.match(prompt, /pmt_finalize_kickoff_report/); assert.match(prompt, /verbatim/);
 });
 
+test("kickoffSchedule uses gpt-6.1-sol and low reasoning_effort", async () => {
+  const { kickoffSchedule } = await import("../src/mcp/kickoff-review.js");
+  const source: KickoffSource = { schedule: async () => [game], injuries: async () => [], playerNews: async () => [] };
+  const plan = await kickoffSchedule("2026", 6, at, source);
+  assert.equal(plan.groups.length, 1);
+  assert.equal(plan.groups[0]!.model, "gpt-6.1-sol");
+  assert.equal(plan.groups[0]!.reasoning_effort, "low");
+  assert.equal(plan.groups[0]!.provider, "openai-codex");
+});
+
 test("source parsers retain timestamps and provenance and reject malformed/mismatched coverage", () => {
   const rows = parsePlayerKickoffNews({ news: [], rotowire: { headline: "Player is questionable", story: "Current report", published: "Sun Oct 18 05:09:31 PDT 2026" } }, "1", at);
   assert.equal(rows[0]!.publishedAt, "2026-10-18T12:09:31.000Z"); assert.match(rows[0]!.sourceUrl, /\/1$/);

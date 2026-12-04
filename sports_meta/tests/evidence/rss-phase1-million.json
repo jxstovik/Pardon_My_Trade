@@ -1,0 +1,11 @@
+{
+  "date": "2026-11-17",
+  "workload": "Sequential incremental synthetic feature ingestion and full bounded scan, batch size 1000; DuckDB 2GiB, two threads. Not a live provider benchmark.",
+  "measurement": "50ms sampled sum of process-tree RSS; native allocations included, shared pages can be double-counted and short peaks missed. Ceiling terminates the observed process tree, not a hard OS cap. Spill measured only at end, not peak.",
+  "versions": {"duckdb": "1.5.6", "polars": "1.44.2", "pyarrow": "23.0.1", "psutil": "7.2.2"},
+  "source_sha256": {"sports_meta/lakehouse.py": "167246ca7ac18bcd23228ff3c9c5613a8b3ccabe606dd12957c7dfb53016794f", "sports_meta/schema.py": "723c32c4c33c3d3efeb0d190adbcb92ff6ca3919941215d5674341994e6e308c", "sports_meta/tests/stress_worker.py": "02f8f12b5b7e4359e9fe12574833c36cc8bbffba714c4ac1d525b1c908ddbb2c", "sports_meta/providers.py": "37ab1f2d909f6e83144f168eeb38067397ac8687cca1209af9621bef21336dd1"},
+  "results": [
+    {"rows": 100000, "verified": 100000, "peak_rss_bytes": 335667200, "elapsed_seconds": 11.006, "samples": 218, "parquet_bytes": 1923971, "total_bytes": 16272783, "spill_bytes_at_end": 0, "exit_code": 0},
+    {"rows": 1000000, "verified": 1000000, "peak_rss_bytes": 933371904, "elapsed_seconds": 153.74, "samples": 3043, "parquet_bytes": 19134040, "total_bytes": 214464203, "spill_bytes_at_end": 0, "exit_code": 0}
+  ]
+}

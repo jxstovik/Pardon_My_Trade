@@ -1,0 +1,45 @@
+{
+  "date": "2026-11-17",
+  "python_tests": {
+    "passed": 46,
+    "command": "sports_meta/.venv/bin/python -m pytest sports_meta/tests -q"
+  },
+  "node": {
+    "version": "26.13.1",
+    "npm": "11.20.0",
+    "lint": "pass",
+    "build": "pass",
+    "tests_passed": 464,
+    "tests_failed": 1,
+    "failure": "Unrelated existing Hermes scheduler model pin mismatch: Sol in script, Luna in test."
+  },
+  "source_sha256": {
+    "sports_meta/calibration.py": "35cfd33baeaecc342bbd73c857107c408853b3467a9fc94054a6e6280b3a72e8",
+    "sports_meta/demo.py": "947f82e2401fa54952b5100fdcbb21798485e7633a459b4ef9ec504bbf910dc6",
+    "sports_meta/training.py": "8c6a6d9151303f7f27bd33aa31b44dd0aac5138fbb61ed4509259718da1c8e23",
+    "sports_meta/arrow_demo.py": "2d3d4241081686378a4e491d88eaaa01b557bc59d17b28dec8bbe74a79916356",
+    "sports_meta/nfl_adapter.py": "ad4a06422c0033debfece9be3de1227fa34186dc9c82b65f1f1cc6ab7cdf8d92",
+    "sports_meta/markets.py": "3c4e5bb6385d722d5ce166a9fa69a37267e655662ae93cfe3e653dbee2b8ec5f",
+    "sports_meta/schema.py": "723c32c4c33c3d3efeb0d190adbcb92ff6ca3919941215d5674341994e6e308c",
+    "sports_meta/__main__.py": "a6c0647054150cf21ffab15be7cf465723ae6203c3c81ceefad76659f9ae05e0",
+    "sports_meta/lakehouse.py": "167246ca7ac18bcd23228ff3c9c5613a8b3ccabe606dd12957c7dfb53016794f",
+    "sports_meta/news.py": "650b6e224850ed0bb4e811ebbdc52baef8b4e69e22cd214ab8c9a58a913d3367",
+    "sports_meta/providers.py": "074661b8a7ff0db455ac5e2ac3dbb32535faa4dd70669d41602740be35f0c376",
+    "sports_meta/optimization.py": "6feed97b8e5426d1054cf75c8eb72aa2b5f94820f49ecb8b6dd3fb776c33c9f6",
+    "sports_meta/semif_worker.py": "b943a29cb03acb5fa6cdd2a59061e9ca75b5571bba8c78987f9c5498fa7907d4",
+    "sports_meta/__init__.py": "3b938840de3c25e9a94da156f763cd9a86d30bce6137a79dbd8a4fc0c24130e6",
+    "sports_meta/semif.py": "b30ac92653c46fd11a676cc6167942b860f0860c181c6ce29292354124dd30d5",
+    "sports_meta/provider_worker.py": "a4d8578cdcd64f7d860ce63ad45b80baf23cfe22362bb3a4a856b0cf752ec586",
+    "sports_meta/tests/stress_worker.py": "02f8f12b5b7e4359e9fe12574833c36cc8bbffba714c4ac1d525b1c908ddbb2c",
+    "sports_meta/tests/test_optimization.py": "c27618d5c613a7d2919a1d193c8255d62f1a9b7029a4ce9eca177a07ab5c81dc",
+    "sports_meta/tests/test_calibration.py": "2a8ca9c4d3f39c063b753f2bdbcd176b051ca220e92eb62df6ef3ea02305a9d9",
+    "sports_meta/tests/test_training.py": "04102259b1778efd265cd39001aa3de803e63c36ce3a278a560f0ed6a5128dc7",
+    "sports_meta/tests/test_markets.py": "1e7e2f91e4ec688d8a627678928c47123a76e2e94c3edd83929fe088dfb354ec",
+    "sports_meta/tests/test_providers.py": "36bf01a4571040efe9fe7dfd3db9ace3228cd77a131bc4574cb5e1adb029bc05",
+    "sports_meta/tests/rss_monitor.py": "415072ff64ebafa368debd1e21f2505b57e48f7f4a1cfb8ec4c179bcd3ff6b78",
+    "sports_meta/tests/test_lakehouse.py": "161e9a045764f82efa0b7189e46864749e8d78c1ad09d4348b8b85403ddb2860",
+    "sports_meta/tests/test_news.py": "0cd3a888f85593035b7a4b8049f907aefe18ba38edcdd9e90e282fa419875ec5",
+    "sports_meta/tests/test_demo.py": "b3b592a5e272a63ddc7acb477361b2199e95eb1ec78bd10c827d4a4b4c0bb4eb",
+    "sports_meta/tests/test_memory.py": "5901a2f988425400d59790b71509de5e7d17ebec06c18a5b39a6000ab38512e2"
+  }
+}

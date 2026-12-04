@@ -63,7 +63,26 @@ def main() -> int:
     ap.add_argument("--skip-download", action="store_true")
     ap.add_argument("--skip-joint-nn", action="store_true")
     ap.add_argument("--run-id")
+    ap.add_argument("--protocol", choices=["legacy", "accuracy"], default="legacy")
+    ap.add_argument("--data-dir", type=Path, default=ROOT / "data" / "nflverse")
+    ap.add_argument("--folds", default="2021,2022,2023,2024,2025,2026")
+    ap.add_argument("--positions", default="QB,RB,WR,TE")
+    ap.add_argument("--last-week", type=int, default=9)
     args = ap.parse_args()
+    if args.threads < 1:
+        ap.error("threads must be positive")
+    if args.protocol == "accuracy":
+        run_id = args.run_id or datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ") + "__plan28"
+        if Path(run_id).name != run_id or run_id in [".", ".."]:
+            ap.error("run-id must be a single directory name")
+        cmd = [sys.executable, str(ROOT / "python/scout/accuracy_experiments.py"),
+               "--data-dir", str(args.data_dir), "--output", str(ROOT / "artifacts/plan28" / run_id),
+               "--folds", args.folds, "--positions", args.positions,
+               "--last-week", str(args.last_week), "--threads", str(args.threads),
+               "--scoring", "ppr" if args.scoring_format == "fp_ppr" else "half_ppr"]
+        return subprocess.run(cmd, cwd=ROOT, check=False).returncode
+    if args.scoring_format != "fp_ppr":
+        ap.error("legacy scripts hard-code PPR; use --protocol accuracy for half-PPR")
     run_id = args.run_id or datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ") + f"__{args.scoring_format}__plan27"
     run_dir = ROOT / "artifacts" / "plan26" / "runs" / run_id
     run_dir.mkdir(parents=True, exist_ok=False)
@@ -73,9 +92,9 @@ def main() -> int:
     commands = []
     if not args.skip_download:
         commands += [["plan26_ingest.py"], ["plan26_k_dst.py"], ["plan26_backfill_2025.py"]]
-    commands += [["plan26_context.py"], ["plan26_models.py"], ["plan26_bayes.py"], ["plan26_metamodel.py"], ["plan26_metamodel_aware.py"]]
+    commands += [["plan26_context.py"], ["plan26_models.py"], ["plan26_bayes.py"], ["plan26_metamodel.py"]]
     if not args.skip_joint_nn:
-        commands += [["plan26_joint_nn_v2.py"]]
+        commands += [["plan26_metamodel_aware.py"], ["plan26_joint_nn_v2.py"]]
 
     tracker = ProgressTracker(run_dir, len(commands))
     tracker.publish("started", message=f"starting {len(commands)} stages")

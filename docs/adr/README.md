@@ -10,6 +10,8 @@ This directory contains architecture decisions for Pardon My Trade.
 - [ADR-0004: Use Immutable Recommendation Snapshots](0004-immutable-recommendation-snapshots.md)
 - [ADR-0005: Start With Read-Only Platform Adapters](0005-read-only-platform-adapters.md)
 
+- [ADR-0006: Isolated Daily Basketball Game Distributions](0006-basketball-game-distributions.md)
+
 ## ADR Template
 
 Each ADR should include:

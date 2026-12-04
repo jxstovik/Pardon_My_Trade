@@ -39,8 +39,8 @@ class SchedulerTests(unittest.TestCase):
         result = module.reconcile(self.plan, self.jobs, self.api, NOW, True)
         self.assertEqual(result[0]["status"], "created")
         child = self.jobs[-1]
-        self.assertEqual(child["model"], "gpt-6-luna")
-        self.assertEqual(child["reasoning_effort"], "xhigh")
+        self.assertEqual(child["model"], "gpt-6.1-sol")
+        self.assertEqual(child["reasoning_effort"], "low")
         self.assertEqual(child["provider"], "openai-codex")
         self.assertEqual(child["deliver"], self.parent["deliver"])
         self.assertEqual(module.reconcile(self.plan, self.jobs, self.api, NOW, True)[0]["status"], "updated")

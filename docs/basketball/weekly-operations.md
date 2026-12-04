@@ -2,6 +2,14 @@
 
 League `mmioj1mvmvgsc3io`; team `wwc1n3o4mvn1c6hk`, **Board Man Gets pAId**. Balanced remains selected. Last manual implementation run: October 28, 2026, evening Eastern time. Draft is complete for our 14-player team; the full roster was freshly re-read after the draft.
 
+## Standing Monday lineup authorization — November 16, 2026
+
+The user explicitly authorized automatic manipulation/submission of **owned-player lineups on local Monday automation runs** for this league/team. This supersedes older advisory-only/disabled-lineup-writer prose below for that narrow scope. No repeat permission is required for starting, benching or repositioning owned players. Supported authenticated Fantrax browser controls are the validated manual execution path; this does not enable an undocumented API writer. Validate fresh ownership, eligibility, selected period and legal slots; respect disabled controls; Submit and verify success plus final readback. Never retry an unknown result without reconciliation. Use current schedule/role-informed judgment where historical rates are stale, clearly labeled; never claim model accuracy or freshness not earned.
+
+Free-agent/waiver acquisitions, drops and trades remain **recommendations requiring attention and separate exact approval**. The Monday run must surface useful exact pairs, category fit, current availability and processing/effective-period constraints. Other scheduled weekdays remain advisory. No league-settings change or model promotion is authorized. This is permission within the task, not a change to security settings or a guarantee that a future scheduled run will succeed.
+
+Nov16 live validation: Fisher active G / Campbell bench saved successfully; Karasinski active F/C / Evans bench saved successfully for P3 Nov16–22. Quion's Flex remained disabled in both Easy Click and Classic, so the originally proposed Quion-to-bench swap could not be made. No bypass, drop or claim was attempted. This validates these concrete saves, not universal lock or future-period propagation semantics. See the [receipt](../../artifacts/basketball/2026-11-16/lineup-execution/receipt.md).
+
 ## Verified cadence and implications
 
 Fresh official [rules](https://www.fantrax.com/fantasy/league/mmioj1mvmvgsc3io/rules) still say managers enter changes, executed **weekly every Monday**, locked **0:00 before scheduled game start**. Four G, four F/C and two Flex are active; four reserves; no IR. There is no turnover category: PTS, REB, AST, ST, BLK, 3PTM, FG%, FT% each earn a W/L/T. We optimize categories, not a fantasy-points sum.
@@ -20,7 +28,7 @@ Use the **existing daily 02:30 America/New_York check**, preserving its identity
 | Thursday | Compare waiver candidates for the upcoming lineup, priority cost, clearance and next-two-period value; prepare reviewable proposals. |
 | Friday | Check actual waiver results/clearance and ownership; remove acquired-by-others candidates and rerank. |
 | Sunday | Produce the main coming-period lineup proposal, four reserves, sensitivity cases, alternatives and blockers. |
-| Monday | Re-read schedules and status; final recommendation before any independently verified lock. If the lock passed or is unknown, flag it and withhold execution. |
+| Monday | Refresh ownership/schedules/status, submit legal owned-player lineup under standing permission using enabled UI controls and effective-period validation, verify saved readback, and notify changes/blockers plus actionable acquisition recommendations. |
 | Following completed period | Archive the original forecast against frozen fantasy outcomes; distinguish corrections inside/outside the seven-day freeze. |
 
 This cadence is a configured overnight check-in, not continuous injury monitoring or a guaranteed pre-lock service. Extra deadline-relative checks should only be scheduled after actual lock instants are verified. Keep the computer on and app running for local scheduled work, as described in [official OpenAI documentation](https://learn.chatgpt.com/docs/automations). Configuration and past successful firings do not prove future delivery. Preserve the explicit UTC-hour/DST adjustment procedure in the existing automation.
@@ -71,3 +79,14 @@ This reproduces analysis of saved evidence and does not refresh Fantrax. Never u
 ## Validation record
 
 Node 26 build passed before compiled testing. **67/67 compiled basketball tests passed**, including eight new weekly tests. The first sandboxed broad run failed only because existing copilot-server tests could not bind 127.0.0.1 (`EPERM`); rerun with permitted loopback access passed all 67. Weekly checks cover schedule volume, exact DP versus exhaustive subsets, weighted percentages, missing-vs-zero schedules, cancelled/out handling, identity/hash/scope, period boundaries, stale/future observations, started games and protected replacements. These tests establish arithmetic and control behavior, not forecast accuracy.
+
+## Daily probabilistic player-model pipeline
+
+The [daily model runbook](daily-model.md) documents exact game-log imports,
+CBBD/public archive adapters, `model-daily`, immutable posterior/prediction
+archives, chronological evaluation and the optional `weekly-forecast
+--predictions` lane. Run it within the existing 02:30 check after fresh evidence
+acquisition. Missing/stale exact inputs are a model blocker; they do not renew
+the old board or make synthetic outputs usable for the league. The model remains
+experimental until separate evaluation/promotion review. Preserve the existing
+Monday owned-lineup authority and all acquisition approval requirements.
