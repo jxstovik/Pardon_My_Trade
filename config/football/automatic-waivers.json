@@ -15,6 +15,6 @@
   "authority": "User standing authorization on 2026-11-05: automatically submit prioritized substantial near-term and season-value ESPN waiver claims for team 7. No trades, free-agent pickups, standalone drops or lineup writes. User clarification: six/twenty points are soft suggestions; prioritize probability of starting-lineup improvement, evidenced RB handcuffs and QB-WR combinations, and D/ST/K streaming.",
   "suggestedNearTermLineupGain": 6,
   "suggestedSeasonLineupGain": 20,
-  "simulations": 256,
+  "simulations": 2048,
   "decisionBasis": "Probability and expected value of improving pregame-selected legal starting lineups; RB insurance and evidenced QB-WR covariance; D/ST and K use next-week streaming value. Point benchmarks are soft suggestions."
 }

@@ -108,3 +108,30 @@ test("five-transaction preview may select more than two disjoint improvements wi
  assert.equal(selectAutomaticWaivers(options).length,2);
  assert.throws(()=>selectAutomaticWaivers({...options,policy:{...policy,maxClaims:6}}),/policy/);
 });
+
+test("specialist DST/K ranks by blended nextWeek + nearTerm expected gain and non-specialists rank by expectedGain over sign-test",()=>{
+ const dropDst={...player('dropDst',5),position:'DST' as const};
+ const addMyopic={...player('addMyopic',1),position:'DST' as const};
+ addMyopic.weeks[0]={...player('addMyopic',8).weeks[0]};
+ const addBlended={...player('addBlended',12),position:'DST' as const};
+ addBlended.weeks[0]={...player('addBlended',8).weeks[0]};
+ const dstRes=selectAutomaticWaivers({
+  policy:{...policy,maxClaims:1},targetWeek:8,
+  roster:[{playerId:'dropDst',slot:'DST'}],starterCounts:[{slot:'DST',count:1}],
+  forecasts:[dropDst,addMyopic,addBlended],waiverPlayerIds:['addMyopic','addBlended']
+ });
+ assert.equal(dstRes.length,1);
+ assert.equal(dstRes[0].action.addPlayerId,'addBlended');
+
+ const x=input();
+ const weak={...player('weak',10.2),position:'QB' as const};
+ const big={...player('big',18),position:'QB' as const};
+ big.weeks=big.weeks.map(w=>({...w,quantiles:{'5':5,'10':7,'25':12,'50':18,'75':24,'90':29,'95':32}}));
+ const qbRes=selectAutomaticWaivers({
+  ...x,policy:{...policy,maxClaims:1},
+  forecasts:[player('drop',10),weak,big,...x.forecasts.filter(p=>p.playerId.startsWith('protected'))],
+  waiverPlayerIds:['weak','big']
+ });
+ assert.equal(qbRes.length,1);
+ assert.equal(qbRes[0].action.addPlayerId,'big');
+});

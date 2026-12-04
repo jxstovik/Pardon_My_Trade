@@ -13,7 +13,7 @@ parts=[pd.read_csv(ROOT/f'data/nflverse/stats_player_week_{y}.csv.gz',low_memory
 games=pd.read_csv(games_path,low_memory=False);games['season']=pd.to_numeric(games.season).astype(int);games['week']=pd.to_numeric(games.week).astype(int)
 actual_map={(m.norm(p['name']),p['week']):float(p['actual']) for p in live.get('leagueActuals',[]) if p.get('actual') is not None}
 own_actual={(p['name'],s['week']):float(s['actual']) for p in live['roster'] for s in p['stats'] if s.get('actual') is not None}
-known=current[current.position.isin(['QB','RB','WR','TE','K'])].sort_values('week').drop_duplicates('player_id',keep='last')[['player_id','player_display_name','position','team']]
+
 all_rows=[];training_rows=[];training_diagnostics=[];missing=[];scoring_audit=[]
 rng=np.random.default_rng(642026)
 def offense_base(source):
@@ -44,22 +44,22 @@ for week in range(1,last+1):
  packs={pos:fit(off[off.position.eq(pos)],m.FEATURES,pos,week) for pos in ['QB','RB','WR','TE','K']};packs['DST']=fit(dst,m.DEF_FEATURES,'DST',week)
  weekgames=games[(games.season==2026)&(games.week==week)&games.game_type.eq('REG')];schedule={}
  for _,g in weekgames.iterrows():schedule[g.home_team]=g.away_team;schedule[g.away_team]=g.home_team
- actualrows=offense_base(current[current.week==week]);pool=known.copy();rows_this=[]
- for _,p in pool.iterrows():
-  pid=str(p.player_id);pos=p.position;name=str(p.player_display_name);actualrow=actualrows[actualrows.player_id.eq(pid)];hist=base[base.player_id.eq(pid)].sort_values(['season','week']);cur=hist[hist.season.eq(2026)];g=cur if len(cur) else hist[hist.season.eq(hist.season.max())] if len(hist) else hist
-  target_team=str(actualrow.iloc[-1].team) if len(actualrow) else str(cur.iloc[-1].team) if len(cur) else str(p.team);opp=schedule.get(target_team)
-  prev=off[off.player_id.eq(pid)];row=prev.iloc[-1].to_dict() if len(prev) else {};row.update({'week':week,'season':2026,'games_prev':len(hist)})
-  for target,source_col in [('points','points'),('touches','touches'),('targets','targets'),('pass_attempts','attempts'),('yards','yards')]:
-   vals=g[source_col] if len(g) else pd.Series(dtype=float);career=hist[source_col] if len(hist) else pd.Series(dtype=float)
-   row['prev_'+target]=float(vals.iloc[-1]) if len(vals) else 0;row['roll4_'+target]=float(vals.tail(4).mean()) if len(vals) else 0;row['season_'+target+'_avg']=float(vals.mean()) if len(vals) else 0
-   if target=='points':row['career_points_avg']=float(career.mean()) if len(career) else float(base[base.position.eq(pos)].points.mean());row['career_points_sd']=float(career.std()) if len(career)>1 else 5;row['roll4_points_sd']=float(vals.tail(4).std()) if len(vals)>1 else row['career_points_sd']
+ actualrows=offense_base(current[current.week==week]);rows_this=[]
+ # Eligibility/team identity is known from earlier observations, never target
+ # outcomes. Historical roster snapshots are unavailable: record this exclusion.
+ pool=base.sort_values(['season','week']).drop_duplicates('player_id',keep='last').copy()
+ pool=pool[pool.season.ge(2025)]
+ pool['opponent_team']=pool.team.map(schedule).fillna('BYE')
+ features=m.forecast_features(base,pool,2026,week)
+ for _,row in features.iterrows():
+  pid=str(row.player_id);pos=row.position;name=str(row.player_display_name);target_team=str(row.team);opp=schedule.get(target_team)
+  actualrow=actualrows[actualrows.player_id.eq(pid)]
   mean,qs,var=predict(packs[pos],m.FEATURES,row)
   if not opp:mean=0;qs={k:0 for k in qs};var=0
   actual=float(actualrow.points.iloc[-1]) if len(actualrow) else None;source_actual='NFLverse league-compatible target' if actual is not None else 'not recorded'
   if (m.norm(name),week) in actual_map:actual=actual_map[(m.norm(name),week)];source_actual='ESPN league-scored actual'
   if actual is not None and len(actualrow) and (m.norm(name),week) in actual_map:scoring_audit.append({'name':name,'week':week,'position':pos,'nflverse':float(actualrow.points.iloc[-1]),'espn':actual,'difference':actual-float(actualrow.points.iloc[-1])})
-  rowout={'week':week,'name':name,'playerId':pid,'position':pos,'team':target_team,'opponent':opp or 'BYE','predicted':mean,'quantiles':qs,'variance':var,'actual':actual,'actualSource':source_actual,'historyGames':len(hist),'coldStart':len(hist)==0,'forecastType':'causal_replay','rostered':pid in model_ids.values(),'rankingEligible':bool(opp),'observedGame':len(actualrow)>0}
-  rows_this.append(rowout)
+  rows_this.append({'week':week,'name':name,'playerId':pid,'position':pos,'team':target_team,'opponent':opp or 'BYE','predicted':mean,'quantiles':qs,'variance':var,'actual':actual,'actualSource':source_actual,'historyGames':int(row.games_prev),'coldStart':bool(row.cold_start),'forecastType':'causal_replay','rostered':pid in model_ids.values(),'rankingEligible':bool(opp),'observedGame':len(actualrow)>0})
  for team,opp in schedule.items():
   hist=dst[dst.team.eq(team)].sort_values(['season','week']);cur=hist[hist.season.eq(2026)];g=cur if len(cur) else hist[hist.season.eq(hist.season.max())];row=hist.iloc[-1].to_dict();row.update({'week':week,'season':2026,'games_prev':len(g)})
   for field,source_col in [('points','points'),('sacks','def_sacks'),('pa','points_allowed'),('yards_allowed','yards_allowed')]:
@@ -110,5 +110,5 @@ for week in range(1,last+1):
  for size in [50,150]:
   f=training_df[(training_df.evaluationWeek==week)&training_df['rank'].le(size)];err=f['mean']-f.actual
   training_summary.append({'week':week,'cohort':size,'n':len(f),'mae':float(abs(err).mean()),'rmse':float(np.sqrt((err**2).mean())),'residualSD':float(err.std()),'coverage80':float(((f.actual>=f.q10)&(f.actual<=f.q90)).mean())})
-payload={'season':2026,'completedWeeks':list(range(1,last+1)),'roster':[{'name':p['name'],'position':p['position']} for p in roster],'replay':all_rows,'rosterRows':roster_rows,'archived':archived,'training':training_summary,'trainingByPosition':training_diagnostics,'scoringAudit':scoring_audit,'missing':missing,'provenance':{'sourceSha256':m.sha(source),'sourceGamesSha256':m.sha(games_path),'rosterReadAt':live['readAt'],'archiveBuiltAt':archive_manifest['built_at'],'rankDefinition':'Pregame model mean, all eligible observed-season identities; no outcome-based ranking','rankUniverse':'Current-season observed identities, not an archived pregame roster/inactive universe. Conditional participation models lack historical injury/role inputs. Missing actuals remain counted, never silently set to zero.','cutoffRule':'2015–2025 plus 2026 weeks strictly before each target; features built only from that past dataset.','replayNote':'Reconstructed weekly forecasts, not forecasts issued at the time. Week 1 uses prior-season usage; zero-history rookies use position priors. Week 5 saved forecasts are evaluated separately.','modelStatus':'Isolated evaluation; production artifacts and approved model state unchanged','dstTargetRepair':'Recovered opponent fumbles credited; opponent fumble-loss penalty removed; recovered-fumble TDs and defensive-score exclusions corrected. Captured 2026 ESPN stat counts independently rescored; 2015-2025 historical component parity is incomplete.','dstTargetSourceSha256':m.sha(ROOT/'data/scout/espn-dst-targets.json'),'modelCodeSha256':m.sha(ROOT/'python/scout/weekly_scout.py'),'featureLimit':'Inherited matchup-feature conventions; replay is an audit of the weekly model family, not a reconstruction of historical betting lines, roles or injury decisions.'}}
+payload={'season':2026,'completedWeeks':list(range(1,last+1)),'roster':[{'name':p['name'],'position':p['position']} for p in roster],'replay':all_rows,'rosterRows':roster_rows,'archived':archived,'training':training_summary,'trainingByPosition':training_diagnostics,'scoringAudit':scoring_audit,'missing':missing,'provenance':{'sourceSha256':m.sha(source),'sourceGamesSha256':m.sha(games_path),'rosterReadAt':live['readAt'],'archiveBuiltAt':archive_manifest['built_at'],'rankDefinition':'Pregame model mean, prior-observed identities; no outcome-based ranking','rankUniverse':'Prior-observed identities only; rookies and trades without as-of roster snapshots are excluded/degraded. Not an archived pregame roster/inactive universe. Conditional participation models lack historical injury/role inputs. Missing actuals remain counted, never silently set to zero.','cutoffRule':'2015–2025 plus 2026 weeks strictly before each target; features built only from that past dataset.','replayNote':'Reconstructed weekly forecasts, not forecasts issued at the time. Week 1 uses prior-season usage; unobserved rookies are excluded without as-of roster snapshots. Week 5 saved forecasts are evaluated separately.','modelStatus':'Isolated evaluation; production artifacts and approved model state unchanged','dstTargetRepair':'Recovered opponent fumbles credited; opponent fumble-loss penalty removed; recovered-fumble TDs and defensive-score exclusions corrected. Captured 2026 ESPN stat counts independently rescored; 2015-2025 historical component parity is incomplete.','dstTargetSourceSha256':m.sha(ROOT/'data/scout/espn-dst-targets.json'),'modelCodeSha256':m.sha(ROOT/'python/scout/weekly_scout.py'),'featureSchema':m.SCHEMA_VERSION,'featureCodeSha256':m.sha(ROOT/'python/scout/causal_features.py'),'featureLimit':'Shared causal offensive features; prior-observed team identities remain degraded without transaction snapshots. No historical betting lines, roles or injury decisions.'}}
 (OUT/'evaluation-data.json').write_text(json.dumps(payload,indent=2));print('Evaluation data saved',flush=True)

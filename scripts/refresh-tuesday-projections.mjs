@@ -177,12 +177,23 @@ export async function refreshThroughReadMcp({ root, dataDir, args, env = process
   client ??= new Client({ name: 'tuesday-projection-persistence', version: '1' });
   transportFactory ??= options => new StdioClientTransport(options);
   const childEnv = Object.fromEntries(Object.entries(env).filter(([, value]) => typeof value === 'string'));
+  const transport = transportFactory({ command: process.execPath, args: [resolve(root, 'dist/src/mcp/stdio.js')], cwd: root, env: { ...childEnv, PMT_DATA_DIR: dataDir, PMT_MCP_ROLE: 'read', PMT_EXECUTION_ENABLED: 'false' }, stderr: 'pipe' });
+  let stderr = '';
+  if (typeof transport?.stderr?.on === 'function') {
+    transport.stderr.on('data', chunk => { stderr = (stderr + String(chunk)).slice(-4000); });
+  }
   try {
-    await client.connect(transportFactory({ command: process.execPath, args: [resolve(root, 'dist/src/mcp/stdio.js')], cwd: root, env: { ...childEnv, PMT_DATA_DIR: dataDir, PMT_MCP_ROLE: 'read', PMT_EXECUTION_ENABLED: 'false' }, stderr: 'pipe' }));
+    await client.connect(transport);
     const result = await client.callTool({ name: 'pmt_refresh_projections', arguments: args }, undefined, { timeout: 300000 });
     const envelope = JSON.parse(result.content.find(c => c.type === 'text').text);
     if (result.isError || !envelope.ok || !envelope.data?.refresh) throw Error(`pmt_refresh_projections failed: ${envelope.error?.message ?? 'missing refresh result'}`);
     return envelope.data.refresh;
+  } catch (error) {
+    const trimmed = stderr.trim();
+    if (trimmed && error instanceof Error && !error.message.includes(trimmed)) {
+      error.message = `${error.message} (child stderr: ${trimmed})`;
+    }
+    throw error;
   } finally { await client.close(); }
 }
 

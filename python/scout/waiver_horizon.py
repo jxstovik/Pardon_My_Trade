@@ -6,6 +6,7 @@ health designation is carried conservatively through this scenario horizon.
 """
 import pandas as pd
 import numpy as np
+from calibration import finalize_quantiles
 
 QUANTILES = [5, 10, 25, 50, 75, 90, 95]
 QUANTILE_WEIGHTS = np.array([.075, .10, .20, .25, .20, .10, .075])
@@ -33,7 +34,12 @@ def forecast_horizon(forecasts, games, off_latest, dst_latest, off_history, dst_
             point = {'week': week, 'mean': 0.0, 'playing': False, 'quantiles': {str(q): 0.0 for q in QUANTILES}}
             out['weeks'].append(point)
             opponent = opponents.get((week, f.get('team')))
-            if opponent is None or f.get('statisticalForecast') is False or f.get('status') not in ['—', 'Q']:
+            status = f.get('status')
+            if opponent is None or f.get('statisticalForecast') is False:
+                continue
+            if status in ['D', 'O'] and week == target_week:
+                continue
+            if status == 'IR' and week < target_week + 4:
                 continue
             point['playing'] = True
             pos = f['position']
@@ -69,13 +75,14 @@ def forecast_horizon(forecasts, games, off_latest, dst_latest, off_history, dst_
             row['week'] = week
             row['season'] = 2026
             vector = {c: float(pd.to_numeric(pd.Series([row[c]]), errors='coerce').fillna(0).iloc[0]) for c in features}
-            batches.setdefault(pos, []).append((vector, point, .5 if f.get('status') == 'Q' else 1.0))
+            health_factor = 0.5 if (status == 'Q' and week == target_week) else 1.0
+            batches.setdefault(pos, []).append((vector, point, health_factor))
     for pos, items in batches.items():
         pack = dst_models if pos == 'DST' else off_models[pos]
         frame = pd.DataFrame([i[0] for i in items]).replace([np.inf, -np.inf], np.nan).fillna(0)
         predictions = pack['final_mean'].predict(frame)
-        quantiles = np.maximum.accumulate(np.column_stack([pack[f'final_q{q:02d}'].predict(frame) for q in QUANTILES]), axis=1)
-        quantiles += (predictions - quantiles.dot(QUANTILE_WEIGHTS))[:, None]
+        raw_qs = np.column_stack([pack[f'final_q{q:02d}'].predict(frame) for q in QUANTILES])
+        quantiles = finalize_quantiles(predictions, raw_qs, pos, offset=pack.get('conformal_offset'))
         for (_, point, health_factor), mean, qs in zip(items, predictions, quantiles):
             if not np.isfinite(mean) or not np.isfinite(qs).all(): raise ValueError('Nonfinite horizon estimate')
             point['mean'] = float(mean) * health_factor
@@ -84,9 +91,9 @@ def forecast_horizon(forecasts, games, off_latest, dst_latest, off_history, dst_
     return {'schemaVersion': 2, 'season': 2026, 'targetWeek': target_week, 'cutoffWeek': cutoff_week,
             'method': 'frozen_completed_outcome_models_with_published_schedule_and_opponent_context',
             'limitations': ['Unvalidated season scenario estimates; no future outcome inputs',
-                           'Current health carried forward conservatively; Q values halved as a planning haircut, not a calibrated active probability',
+                           'Current health applied to target week (Q=0.5x, D/O=0x) and 4-week IR window (0x); not a calibrated active probability',
                            'Empirical backfield-absence frequencies and conditional scores are scenarios, not calibrated future injury probabilities',
-                           'QB-WR residual correlations require paired completed games; no same-team points bonus',
+                           'QB-WR/TE residual correlations require paired completed games; no same-team points bonus',
                            'No unobserved role changes or future injury recovery'], 'players': outputs, 'handcuffs': handcuffs, 'correlations': correlations}
 
 
@@ -126,12 +133,12 @@ def roster_relationships(forecasts, games, latest, history, opponents, target_we
                                  'quantiles': {str(q): float(v) if (w, backup['team']) in opponents else 0. for q, v in zip(QUANTILES, qs)}} for w in range(target_week, 19)]})
     for qb in [f for f in forecasts if f['position'] == 'QB' and f.get('player')]:
         a = current[(current.player_id == qb['player']) & (current.team == qb['team'])][['game_id', 'residual']].dropna()
-        for wr in [f for f in forecasts if f['position'] == 'WR' and f.get('player') and f.get('team') == qb.get('team')]:
-            b = current[(current.player_id == wr['player']) & (current.team == wr['team'])][['game_id', 'residual']].dropna()
+        for receiver in [f for f in forecasts if f['position'] in ['WR', 'TE'] and f.get('player') and f.get('team') == qb.get('team')]:
+            b = current[(current.player_id == receiver['player']) & (current.team == receiver['team'])][['game_id', 'residual']].dropna()
             paired = a.merge(b, on='game_id', validate='one_to_one')
             if len(paired) < 4 or paired.residual_x.std() == 0 or paired.residual_y.std() == 0: continue
             rho = float(paired.residual_x.corr(paired.residual_y))
-            if np.isfinite(rho): correlations.append({'qbPlayerId': str(qb['espnId']), 'receiverPlayerId': str(wr['espnId']),
+            if np.isfinite(rho): correlations.append({'qbPlayerId': str(qb['espnId']), 'receiverPlayerId': str(receiver['espnId']),
                 'rho': float(np.clip(rho, -.95, .95)), 'sampleGames': len(paired), 'gameIds': sorted(paired.game_id.astype(str)),
                 'method': 'same-team completed-game residuals versus pregame season-average baseline; exploratory covariance, not calibrated'})
     return handcuffs, correlations

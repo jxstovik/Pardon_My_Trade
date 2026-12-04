@@ -1,4 +1,7 @@
 import assert from "node:assert/strict";
+import { rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import test from "node:test";
 import {
   createModel,
@@ -115,12 +118,16 @@ test("evaluateTrade computes net value and win probability", () => {
 });
 
 test("JsonModelStore persists and reloads", async () => {
-  const path = `./data/test-models-${Date.now()}.json`;
-  const store = new JsonModelStore(path);
-  await store.save(createModel(prior({ playerId: "x" })));
-  await store.save(createModel(prior({ playerId: "y", historyMean: 5 })));
-  const reloaded = new JsonModelStore(path);
-  const list = await reloaded.list();
-  assert.equal(list.length, 2);
-  assert.ok(await reloaded.get("x"));
+  const path = join(tmpdir(), `pmt-test-models-${Date.now()}-${process.pid}.json`);
+  try {
+    const store = new JsonModelStore(path);
+    await store.save(createModel(prior({ playerId: "x" })));
+    await store.save(createModel(prior({ playerId: "y", historyMean: 5 })));
+    const reloaded = new JsonModelStore(path);
+    const list = await reloaded.list();
+    assert.equal(list.length, 2);
+    assert.ok(await reloaded.get("x"));
+  } finally {
+    rmSync(path, { force: true });
+  }
 });

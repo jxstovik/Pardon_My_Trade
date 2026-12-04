@@ -121,7 +121,8 @@ export function selectAutomaticWaivers(input: AutomaticWaiverInput): AutomaticWa
       }
     }
     const objective=(c:AutomaticWaiverChoice)=>c.strategy.startsWith("stream_")?c.probability.nextWeek:c.probability.nearTerm.expectedGain>0?c.probability.nearTerm:c.probability.season;
-    alternatives.sort((a,b)=>(objective(b).improves-objective(b).worsens)-(objective(a).improves-objective(a).worsens) || (b.probability.matchupWinProbabilityChange??0)-(a.probability.matchupWinProbabilityChange??0) || objective(b).expectedGain-objective(a).expectedGain || Number(b.suggestions.nearTermMet)+Number(b.suggestions.seasonMet)-Number(a.suggestions.nearTermMet)-Number(a.suggestions.seasonMet) || a.action.addPlayerId.localeCompare(b.action.addPlayerId) || a.action.dropPlayerId!.localeCompare(b.action.dropPlayerId!));
+    const expectedValue=(c:AutomaticWaiverChoice)=>c.strategy.startsWith("stream_")?0.6*c.probability.nextWeek.expectedGain+0.4*(c.probability.nearTerm.expectedGain/Math.max(1,policy.nearTermWeeks)):objective(c).expectedGain;
+    alternatives.sort((a,b)=>expectedValue(b)-expectedValue(a) || (b.probability.matchupWinProbabilityChange??0)-(a.probability.matchupWinProbabilityChange??0) || (objective(b).improves-objective(b).worsens)-(objective(a).improves-objective(a).worsens) || Number(b.suggestions.nearTermMet)+Number(b.suggestions.seasonMet)-Number(a.suggestions.nearTermMet)-Number(a.suggestions.seasonMet) || a.action.addPlayerId.localeCompare(b.action.addPlayerId) || a.action.dropPlayerId!.localeCompare(b.action.dropPlayerId!));
     if (!alternatives.length) break;
     const best=alternatives[0]!;chosen.push(best);usedAdds.add(best.action.addPlayerId);
     const add=forecasts.get(best.action.addPlayerId)!;

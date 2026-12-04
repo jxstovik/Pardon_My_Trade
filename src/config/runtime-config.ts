@@ -1,6 +1,7 @@
 import { resolve } from "node:path";
 import { mkdir, rm } from "node:fs/promises";
-import { existsSync, openSync, closeSync } from "node:fs";
+import { existsSync, openSync, closeSync, writeSync, readFileSync, statSync, renameSync } from "node:fs";
+import { hostname } from "node:os";
 import { dirname, join } from "node:path";
 import Database from "better-sqlite3";
 
@@ -56,14 +57,12 @@ export async function prepareRuntimeStorage(config: RuntimeConfig): Promise<void
     { path: join(config.dataDir, "pmt.db"), marker: "legacy-pmt-db-v1" },
     { path: join(config.dataDir, "pmt-v1.db"), marker: "legacy-pmt-v1-db-v1" }
   ].filter((source) => source.path !== config.databasePath && existsSync(source.path));
-  if (!legacySources.length) return;
+  // Already-migrated legacy files are inert: never take the exclusive lock or open
+  // the canonical database read-write on every process start for them.
+  const pending = legacySources.filter((source) => !hasMigrationReadonly(config.databasePath, source.marker));
+  if (!pending.length) return;
   const lockPath = `${config.databasePath}.migration.lock`;
-  let lockFd: number;
-  try {
-    lockFd = openSync(lockPath, "wx", 0o600);
-  } catch {
-    throw new Error(`Storage migration is already running or lock ${lockPath} is stale. Resolve the lock before starting PMT.`);
-  }
+  const lockFd = acquireMigrationLock(lockPath);
   try {
     for (const source of legacySources) {
       if (hasMigration(config.databasePath, source.marker)) continue;
@@ -82,6 +81,49 @@ export async function prepareRuntimeStorage(config: RuntimeConfig): Promise<void
     closeSync(lockFd);
     await rm(lockPath, { force: true });
   }
+}
+
+/** Read-only probe; a missing or unreadable target means the migration is still pending. */
+export function hasMigrationReadonly(targetPath: string, marker: string): boolean {
+  if (!existsSync(targetPath)) return false;
+  let db: Database.Database | undefined;
+  try {
+    db = new Database(targetPath, { readonly: true, fileMustExist: true });
+    const table = db.prepare("SELECT 1 FROM sqlite_master WHERE type='table' AND name='pmt_runtime_migrations'").get();
+    return Boolean(table && db.prepare("SELECT 1 FROM pmt_runtime_migrations WHERE migration_name=?").get(marker));
+  } catch {
+    return false;
+  } finally { db?.close(); }
+}
+
+function pidAlive(pid: number): boolean {
+  try { process.kill(pid, 0); return true; }
+  catch (error) { return (error as NodeJS.ErrnoException).code === "EPERM"; }
+}
+
+/**
+ * Exclusive lock with owner metadata. A lock is reclaimed only when it provably
+ * belongs to a dead process on this host; empty legacy locks are reclaimed only
+ * once they are older than the stale threshold. Anything else fails closed.
+ */
+export function acquireMigrationLock(lockPath: string, staleAfterMs = 15 * 60_000): number {
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      const fd = openSync(lockPath, "wx", 0o600);
+      writeSync(fd, JSON.stringify({ pid: process.pid, host: hostname(), startedAt: new Date().toISOString() }));
+      return fd;
+    } catch (error) {
+      if ((error as NodeJS.ErrnoException).code !== "EEXIST" || attempt > 0) break;
+      let owner: { pid?: number; host?: string } = {};
+      try { owner = JSON.parse(readFileSync(lockPath, "utf8") || "{}"); } catch { owner = {}; }
+      const ageMs = Date.now() - statSync(lockPath).mtimeMs;
+      const deadOwner = typeof owner.pid === "number" && owner.host === hostname() && !pidAlive(owner.pid);
+      const abandonedEmpty = owner.pid === undefined && ageMs > staleAfterMs;
+      if (!deadOwner && !abandonedEmpty) break;
+      renameSync(lockPath, `${lockPath}.stale-${new Date().toISOString().replace(/[:.]/g, "")}`);
+    }
+  }
+  throw new Error(`Storage migration is already running or lock ${lockPath} is held by a live process. Resolve the lock before starting PMT.`);
 }
 
 function nonEmpty(value: string | undefined): string | undefined {

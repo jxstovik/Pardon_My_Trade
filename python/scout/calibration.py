@@ -19,6 +19,27 @@ def expand_quantiles(quantiles, offset):
     # outer quantiles expand proportionally, avoiding crossing at the tails.
     return {p:float(v+offset*(float(p)/100-.5)/.4) for p,v in quantiles.items()}
 
+
+DEFAULT_Q_LEVELS = np.array([0.05, 0.10, 0.25, 0.50, 0.75, 0.90, 0.95])
+DEFAULT_Q_WEIGHTS = np.array([0.075, 0.10, 0.20, 0.25, 0.20, 0.10, 0.075])
+
+
+def finalize_quantiles(mean, raw_quantiles, position, offset=None, levels=DEFAULT_Q_LEVELS, weights=DEFAULT_Q_WEIGHTS):
+    """Reconcile quantiles to mean, apply conformal expansion, and clamp non-DST >= 0."""
+    q = np.asarray(raw_quantiles, dtype=float)
+    squeeze = q.ndim == 1
+    if squeeze:
+        q = q[None, :]
+    m = np.atleast_1d(np.asarray(mean, dtype=float))
+    q = np.maximum.accumulate(q, axis=1)
+    q = q + (m - q.dot(weights))[:, None]
+    if offset is not None and offset > 0:
+        q = q + float(offset) * (np.asarray(levels, dtype=float) - 0.5)[None, :] / 0.4
+    if position != 'DST':
+        q = np.maximum(q, 0.0)
+    q = np.maximum.accumulate(q, axis=1)
+    return q[0] if squeeze else q
+
 def chronological_calibration(rows):
     output=[];fits=[]
     for week in sorted({r['week'] for r in rows}):

@@ -138,6 +138,27 @@ test('read-MCP child forces read role, disabled execution, exact target and clos
   assert.equal(calls[2], 'closed');
 });
 
+test('refreshThroughReadMcp surfaces child stderr when MCP subprocess fails', async () => {
+  const { refreshThroughReadMcp } = await api();
+  const { EventEmitter } = await import('node:events');
+  const stderr = new EventEmitter();
+  const client = {
+    connect: async () => {
+      stderr.emit('data', Buffer.from('fatal: sqlite busy'));
+      throw new Error('Connection closed');
+    },
+    callTool: async () => ({}),
+    close: async () => {}
+  };
+  await assert.rejects(
+    refreshThroughReadMcp({
+      root: '/repo', dataDir: '/repo/data', args: { season: '2026', week: 7 },
+      client, transportFactory: () => ({ stderr })
+    }),
+    /Connection closed \(child stderr: fatal: sqlite busy\)/
+  );
+});
+
 test('CLI help and invalid week do not start any network work', () => {
   const path = resolve(import.meta.dirname, '../../scripts/refresh-tuesday-projections.mjs');
   const help = execFileSync(process.execPath, [path, '--help'], {encoding: 'utf8'});

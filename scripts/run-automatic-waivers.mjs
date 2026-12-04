@@ -154,9 +154,13 @@ async function main() {
   const horizonIds=new Set(horizon.players.map(p=>p.playerId));
   if(opponentId!==undefined) {
     const r=await reader.getRoster(policy.leagueId,String(opponentId));
-    const slots=[...r.starters,...r.bench].filter(s=>s.player_id);
-    if(slots.length&&slots.every(s=>horizonIds.has(s.player_id)&&byId.has(s.player_id))) {
-      opponentRoster=slots.map(s=>({playerId:s.player_id,slot:byId.get(s.player_id).positions[0],eligiblePositions:byId.get(s.player_id).positions,currentSlot:s.slot_type,locked:s.locked}));
+    const starters=r.starters.filter(s=>s.player_id);
+    const allSlots=[...starters,...r.bench.filter(s=>s.player_id)];
+    const chosenSlots=allSlots.length&&allSlots.every(s=>horizonIds.has(s.player_id)&&byId.has(s.player_id))
+      ? allSlots
+      : starters.filter(s=>horizonIds.has(s.player_id)&&byId.has(s.player_id));
+    if(chosenSlots.length) {
+      opponentRoster=chosenSlots.map(s=>({playerId:s.player_id,slot:byId.get(s.player_id).positions[0],eligiblePositions:byId.get(s.player_id).positions,currentSlot:s.slot_type,locked:s.locked}));
       opponentHash=rosterFingerprint(r);
     }
   }

@@ -58,7 +58,8 @@ try {
  const expected=action.type==='waiver_claim'?'WAIVERS':'FREEAGENT';
  if(!add||await reader.getAcquisitionStatus(policy.leagueId,addId)!==expected)throw Error('Player acquisition status changed.');
  const additionReview=(evidence.additionReviews??[]).find(p=>p.playerId===addId);
- if(!additionReview||additionReview.availableThisWeek!==true||additionReview.hasOffensiveRole!==true||!/^https:\/\//.test(additionReview.sourceUrl)||!additionReview.quote?.trim()||!Number.isFinite(Date.parse(additionReview.publishedAt))||Date.parse(additionReview.publishedAt)>Date.now()||!Number.isFinite(Date.parse(additionReview.retrievedAt))||Date.now()-Date.parse(additionReview.retrievedAt)>3600000||Date.parse(additionReview.retrievedAt)>Date.now())throw Error('A fresh sourced availability and role review is required for the addition; a roster Active label is insufficient.');
+ const isDstAdd=(add.positions??[]).includes('DST');
+ if(!additionReview||additionReview.availableThisWeek!==true||(!isDstAdd&&additionReview.hasOffensiveRole!==true)||!/^https:\/\//.test(additionReview.sourceUrl)||!additionReview.quote?.trim()||!Number.isFinite(Date.parse(additionReview.publishedAt))||Date.parse(additionReview.publishedAt)>Date.now()||!Number.isFinite(Date.parse(additionReview.retrievedAt))||Date.now()-Date.parse(additionReview.retrievedAt)>3600000||Date.parse(additionReview.retrievedAt)>Date.now())throw Error('A fresh sourced availability and role review is required for the addition; a roster Active label is insufficient.');
  const slots=[...roster.starters,...roster.bench,...roster.injured_reserve,...roster.taxi].filter(s=>s.player_id);
  if(slots.some(s=>s.player_id===addId)||!slots.some(s=>s.player_id===dropId&&!s.locked))throw Error('Add/drop ownership or lock state invalid.');
  const dropSlot=slots.find(s=>s.player_id===dropId);
@@ -88,7 +89,27 @@ try {
  const noStat=new Set((manifest.unavailableWithoutStatisticalIdentity??[]).map(p=>p.espnId));
  if(missing.has(addId)||missing.has(dropId)||noStat.has(addId)||noStat.has(dropId))throw Error('Healthy-return model coverage missing for this injury-dependent transaction.');
  const settings=await reader.getRosterSettings(policy.leagueId);
+ const proTeams=await reader.getProTeamSchedule(String(policy.season));
+ const nflAlias=value=>({LA:'LAR',JAC:'JAX',WSH:'WAS',OAK:'LV',SD:'LAC',STL:'LAR'}[value]??value);
+ const clubs=new Map(proTeams.map(t=>[String(t.id),nflAlias(t.abbrev??t.abbreviation)]));
+ const predicted=new Map(forecasts.map(p=>[p.playerId,p]));
+ const verifiedClub=id=>{const team=clubs.get(byId.get(id)?.team);return team&&team===nflAlias(predicted.get(id)?.team)?team:undefined;};
+ const handcuffs=(horizon.handcuffs??[]).filter(h=>verifiedClub(h.leaderPlayerId)&&verifiedClub(h.leaderPlayerId)===verifiedClub(h.backupPlayerId));
+ const correlations=(horizon.correlations??[]).filter(c=>verifiedClub(c.qbPlayerId)&&verifiedClub(c.qbPlayerId)===verifiedClub(c.receiverPlayerId));
+ const matchupPeriod=Object.entries(fresh.settings?.scheduleSettings?.matchupPeriods??{}).find(([,periods])=>periods.includes(week))?.[0]??String(week);
+ const matchup=fresh.schedule?.find(m=>String(m.matchupPeriodId)===String(matchupPeriod)&&[m.home?.teamId,m.away?.teamId].includes(Number(policy.teamId)));
+ const opponentId=[matchup?.home?.teamId,matchup?.away?.teamId].find(id=>id!==undefined&&String(id)!==policy.teamId);
+ let opponentRoster;
+ const horizonIds=new Set(forecasts.map(p=>p.playerId));
+ if(opponentId!==undefined){
+  const opp=await reader.getRoster(policy.leagueId,String(opponentId));
+  const oppStarters=opp.starters.filter(s=>s.player_id);
+  const oppAll=[...oppStarters,...opp.bench.filter(s=>s.player_id)];
+  const oppChosen=oppAll.length&&oppAll.every(s=>horizonIds.has(s.player_id)&&byId.has(s.player_id))?oppAll:oppStarters.filter(s=>horizonIds.has(s.player_id)&&byId.has(s.player_id));
+  if(oppChosen.length)opponentRoster=oppChosen.map(s=>({playerId:s.player_id,slot:byId.get(s.player_id).positions[0],eligiblePositions:byId.get(s.player_id).positions,currentSlot:s.slot_type,locked:s.locked}));
+ }
  const choices=selectAutomaticWaivers({policy:{...policy,maxClaims:1},targetWeek:week,seasonEndWeek,forecasts,allowRedundantTightEndReplacement:policy.allowRedundantTightEndReplacement===true,
+  handcuffs,correlations,opponentRoster,
   roster:slots.map(s=>({playerId:s.player_id,slot:byId.get(s.player_id)?.positions[0]??s.slot_type,eligiblePositions:byId.get(s.player_id)?.positions,currentSlot:s.slot_type,locked:s.locked})),
   starterCounts:settings.slots.filter(s=>!['BN','IR','TAXI'].includes(s.slot)&&s.count>0).map(s=>({slot:s.slot,count:s.count})),
   waiverPlayerIds:[addId],protectedPlayerIds:[...missing,...noStat,...slots.filter(s=>!byId.has(s.player_id)).map(s=>s.player_id)]});
