@@ -1,3 +1,5 @@
+import { loadEnv } from "../config/load-env.js";
+import { modelCommand, probabilisticWeekly, probabilisticWeeklyOptimize } from "./model-cli.js";
 import { readFile, mkdir, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { z } from "zod";
@@ -54,9 +56,10 @@ function mergeProviderEvidence(baseInput:unknown,evidence:z.infer<typeof Reconci
 }
 
 async function main(): Promise<void> {
+  loadEnv();
   const command = args[0] ?? "help";
   if (command === "help" || command === "--help") {
-    console.log("Basketball read-only CLI (build first). Commands:\n  weekly-forecast --board <approved-board.json> --input <weekly-capture.json> --out <directory>\n  import --bundle <capture.json>\n  pool-import --csv <official.csv> --metadata <source.json>\n  pool-report\n  history-import --csv <standard.csv> --metadata <source.json>\n  history-report\n  draft-forecast --out <directory> [--supplement <provider.json>]\n  draft-reconcile --board <frozen-board.json> --evidence <manifest.json> --out <directory> --as-of <offset instant>\n  draft-recommend --board <board.json> --state <local-session.json>\n  copilot --board <board.json> --state <session.json> [--mode mock|coach] [--copilot-data <dir>] [--port N]\n  doctor | report | refresh\n  strategies\n  strategy-set --profile balanced|bigs|guards [--overlay schedule-pressure|must-win|playoff-runway --period N]\n  probe --endpoint getLeagueInfo|getTeamRosters|getStandings|getDraftResults|getMatchupScores [--period N]\n  demo --out <directory>\nCommon: --config config/basketball/banging-3s.json --data-root data/basketball --as-of <offset instant>\nrefresh analyzes saved evidence; it does not fetch live data. probe never imports or overwrites snapshots. No platform writer exists."); return;
+    console.log("Basketball read-only CLI (build first). Commands:\n  model-public-fetch [--configure-daily yes] [--weekly-input <weekly.json>]\n  model-fantrax-import --csv <official.csv> --metadata <verified-source.json>\n  model-import --input <exact-game-bundle.json>\n  model-fetch [--crosswalk <identity-map.json>] [--from YYYY-MM-DD --to YYYY-MM-DD]\n  model-refresh [--input <bundle.json>] [--recipe <recipe.json>]\n  model-predict --model <archived-run-directory> [--input <bundle.json>]\n  model-evaluate --input <bundle.json> --policy <evaluation-policy.json>\n  model-daily | model-status | model-data-status\n  weekly-forecast --predictions <archived-run-directory> --input <weekly-capture.json> --out <directory> [--game-crosswalk <mapping-audit.json>]\n  weekly-optimize --predictions <archived-run-directory> --input <weekly-capture.json> --out <directory> [--period <id>] [--opponent <teamId>] [--max-add-drops N]\n  weekly-forecast --board <approved-board.json> --input <weekly-capture.json> --out <directory>\n  import --bundle <capture.json>\n  pool-import --csv <official.csv> --metadata <source.json>\n  pool-report\n  history-import --csv <standard.csv> --metadata <source.json>\n  history-report\n  draft-forecast --out <directory> [--supplement <provider.json>]\n  draft-reconcile --board <frozen-board.json> --evidence <manifest.json> --out <directory> --as-of <offset instant>\n  draft-recommend --board <board.json> --state <local-session.json>\n  copilot --board <board.json> --state <session.json> [--mode mock|coach] [--copilot-data <dir>] [--port N]\n  doctor | report | refresh\n  strategies\n  strategy-set --profile balanced|bigs|guards [--overlay schedule-pressure|must-win|playoff-runway --period N]\n  probe --endpoint getLeagueInfo|getTeamRosters|getStandings|getDraftResults|getMatchupScores [--period N]\n  demo --out <directory>\nCommon: --config config/basketball/banging-3s.json --data-root data/basketball --as-of <offset instant>\nrefresh analyzes saved evidence; it does not fetch live data. probe never imports or overwrites snapshots. No platform writer exists."); return;
   }
   if(command==="draft-reconcile") {
     const config = await readConfig(resolve(value("--config", "config/basketball/banging-3s.json")!));
@@ -115,6 +118,16 @@ async function main(): Promise<void> {
   }
   const config = await readConfig(resolve(value("--config", "config/basketball/banging-3s.json")!));
   const root = resolve(value("--data-root", "data/basketball")!);
+  if(command.startsWith("model-")) {
+    const result=await modelCommand(command,{value,required},config,root,now);
+    console.log(JSON.stringify(result,null,2));return;
+  }
+  if(command==="weekly-forecast" && value("--predictions")) {
+    console.log(JSON.stringify(await probabilisticWeekly({value,required},config,now),null,2));return;
+  }
+  if(command==="weekly-optimize") {
+    console.log(JSON.stringify(await probabilisticWeeklyOptimize({value,required},config,now),null,2));return;
+  }
   if(command === "weekly-forecast") {
     const board=JSON.parse(await readFile(resolve(required("--board")),"utf8")) as DraftBoard;
     if(board.leagueId!==config.leagueId||board.teamId!==config.teamId||board.season!==config.rules.seasonLabel)throw new Error("Weekly board does not match configured scope");

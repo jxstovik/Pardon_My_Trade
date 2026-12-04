@@ -114,7 +114,8 @@ export function buildWeeklyReport(board: DraftBoard, inputValue: unknown, asOf: 
   if(unknownOwn.length) blockers.push("owned-player forecast/schedule coverage incomplete");
   if(input.players.some(p=>p.games?.some(g=>g.startAt===null))) blockers.push("schedule lacks verified game instants");
   if(input.players.some(p=>p.availability==="unknown")) blockers.push("health/role evidence incomplete");
-  const lineup=unknownOwn.length ? null : optimizeWeeklyLineup(roster);
+  const missingScheduleOwn=unknownOwn.filter(p=>p.reason==="schedule missing/incomplete, not zero games");
+  const lineup=missingScheduleOwn.length ? null : optimizeWeeklyLineup(roster);
   if(!lineup) blockers.push("no fully covered legal ten-player conditional lineup");
   const current=new Set(input.currentActiveIds);
   const currentRows=roster.filter(p=>current.has(p.id));

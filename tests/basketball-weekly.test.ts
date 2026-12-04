@@ -82,3 +82,16 @@ test("protected assets cannot appear as drops; waiver candidates are never execu
   const r=buildWeeklyReport(board,input,now);
   assert.ok(r.waiverResearch.every(p=>p.conditionalBestReplacement===null&&!p.executionEligible));
 });
+test("partial owned coverage with unmapped bench player still returns conditional lineup and incomplete-coverage blocker",()=>{
+  const {board,input}=fixture();
+  const payload={leagueId:board.leagueId,teamId:board.teamId,season:board.season,generatedAt:board.generatedAt,
+    statusObservations:board.statusObservations,rows:board.rows.filter(r=>r.fantraxId!=="p13"),reference:board.reference};
+  const partialBoard={revision:contentHash(payload),...payload} as unknown as DraftBoard;
+  const partialInput={...input,boardRevision:partialBoard.revision};
+  const r=buildWeeklyReport(partialBoard,partialInput,now);
+  assert.ok(r.lineup);
+  assert.equal(r.lineup.active.length,10);
+  assert.ok(r.waiverResearch.length>0);
+  assert.ok(r.blockers.includes("owned-player forecast/schedule coverage incomplete"));
+  assert.ok(r.excluded.some(e=>e.id==="p13"&&e.reason==="no modeled forecast"));
+});

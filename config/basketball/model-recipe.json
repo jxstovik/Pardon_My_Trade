@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "version": "hierarchical-state-space-v2-research",
+  "seed": 731,
+  "draws": 1000,
+  "iterations": 15000,
+  "learningRate": 0.01,
+  "stateScale": 0.15,
+  "priorScale": 0.7,
+  "inference": "advi",
+  "nutsTune": 1000,
+  "opponentAdjustment": true,
+  "maxRuntimeSeconds": 10800,
+  "forecastDays": 14,
+  "minibatchSize": 4096
+}
