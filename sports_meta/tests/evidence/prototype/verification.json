@@ -1,0 +1,22 @@
+{
+  "suite": "sports_meta/tests",
+  "result": "85 passed",
+  "elapsed_seconds": 4.12,
+  "verified_by": "independent Terra agent",
+  "live_flow": [
+    "bounded public schedule capture",
+    "frozen model forecast",
+    "hashed fresh quote import",
+    "paper reservation",
+    "idempotent proposal retry",
+    "paper account status"
+  ],
+  "forward_forecasts": 29,
+  "pending_paper_positions": 16,
+  "reserved_units": 95.03,
+  "starting_units": 1000,
+  "settled_positions": 0,
+  "live_wagers": 0,
+  "model_and_bankroll_sampled_peak_rss_bytes": 359387136,
+  "model_and_bankroll_seconds": 4.542
+}

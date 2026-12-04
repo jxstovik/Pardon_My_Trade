@@ -1,0 +1,4711 @@
+{
+  "availability_kind": "RETROSPECTIVE_ASSUMPTIONS",
+  "primary_probability": "p_meta",
+  "initial_bankroll_units": 1000,
+  "prediction_sha256": "9a1ccef348dc75f4b8724d7a4ce98f059fb43a50bd26e4f80d65ef8bb12ff5cd",
+  "periods": {
+    "2024": {
+      "scheduled_rows": 285,
+      "eligible_priced_predictions": 285,
+      "ties_retained_as_pushes": 0,
+      "brier_vs_market": {
+        "model": "p_meta",
+        "baseline": "p_market_power",
+        "rows": 285,
+        "weeks": 22,
+        "brier_difference": 0.0029687967268851104,
+        "weekly_cluster_interval_95": [
+          -0.0007777465952259347,
+          0.006987823102266802
+        ],
+        "resamples": 2000,
+        "interpretation": "negative favors model; retrospective assumptions remain"
+      },
+      "strategies": {
+        "cash:cost=0.00": {
+          "strategy": "cash",
+          "dataset_availability_kind": "retrospective_assumptions",
+          "initial_bankroll": 1000.0,
+          "ending_bankroll": 1000.0,
+          "profit": 0.0,
+          "roi": 0.0,
+          "turnover": 0,
+          "yield": null,
+          "max_drawdown": 0.0,
+          "log_growth": 0.0,
+          "bet_count": 0,
+          "wins": 0,
+          "losses": 0,
+          "pushes": 0,
+          "average_stake": 0.0,
+          "max_exposure_fraction": 0.0,
+          "sizing_note": "All strategies capped at 2% equity per bet and 20% outstanding.",
+          "ruin_threshold": 50.0,
+          "minimum_equity": 1000.0,
+          "ruined": false,
+          "pending_at_last_decision": 0,
+          "pending_after_settlement": 0,
+          "weekly_bootstrap": {
+            "resamples": 200,
+            "block_weeks": 1,
+            "roi_low": 0.0,
+            "roi_median": 0.0,
+            "roi_high": 0.0
+          },
+          "two_week_block_bootstrap": {
+            "resamples": 200,
+            "block_weeks": 2,
+            "roi_low": 0.0,
+            "roi_median": 0.0,
+            "roi_high": 0.0
+          }
+        },
+        "flat:cost=0.00": {
+          "strategy": "flat",
+          "dataset_availability_kind": "retrospective_assumptions",
+          "initial_bankroll": 1000.0,
+          "ending_bankroll": 783.4570450452758,
+          "profit": -216.54295495472422,
+          "roi": -0.21654295495472423,
+          "turnover": 1316.4985979782014,
+          "yield": -0.1644839996694852,
+          "max_drawdown": 0.30641569232245697,
+          "log_growth": -0.24403904313661426,
+          "bet_count": 139,
+          "wins": 40,
+          "losses": 99,
+          "pushes": 0,
+          "average_stake": 9.471212935094973,
+          "max_exposure_fraction": 0.11000000000000001,
+          "sizing_note": "All strategies capped at 2% equity per bet and 20% outstanding.",
+          "ruin_threshold": 50.0,
+          "minimum_equity": 774.1853341628773,
+          "ruined": false,
+          "pending_at_last_decision": 1,
+          "pending_after_settlement": 0,
+          "weekly_bootstrap": {
+            "method": "conditional resampling of fixed realized weekly profit; strategy is not rerun",
+            "resamples": 200,
+            "block_weeks": 1,
+            "roi_low": -0.467206625489634,
+            "roi_median": -0.2115398190659999,
+            "roi_high": 0.05884557626663873
+          },
+          "two_week_block_bootstrap": {
+            "method": "conditional resampling of fixed realized weekly profit; strategy is not rerun",
+            "resamples": 200,
+            "block_weeks": 2,
+            "roi_low": -0.5444381551420394,
+            "roi_median": -0.21044020059386642,
+            "roi_high": 0.11103830413352485
+          }
+        },
+        "full:cost=0.00": {
+          "strategy": "full",
+          "dataset_availability_kind": "retrospective_assumptions",
+          "initial_bankroll": 1000.0,
+          "ending_bankroll": 718.0105626683348,
+          "profit": -281.98943733166516,
+          "roi": -0.28198943733166515,
+          "turnover": 1831.6726757232327,
+          "yield": -0.15395187200700153,
+          "max_drawdown": 0.3976240723574645,
+          "log_growth": -0.3312709988048869,
+          "bet_count": 139,
+          "wins": 40,
+          "losses": 99,
+          "pushes": 0,
+          "average_stake": 13.177501264195918,
+          "max_exposure_fraction": 0.17125672715979534,
+          "sizing_note": "All strategies capped at 2% equity per bet and 20% outstanding.",
+          "ruin_threshold": 50.0,
+          "minimum_equity": 703.9319241846421,
+          "ruined": false,
+          "pending_at_last_decision": 1,
+          "pending_after_settlement": 0,
+          "weekly_bootstrap": {
+            "method": "conditional resampling of fixed realized weekly profit; strategy is not rerun",
+            "resamples": 200,
+            "block_weeks": 1,
+            "roi_low": -0.7523149247807566,
+            "roi_median": -0.2605986177894926,
+            "roi_high": 0.16845054902189013
+          },
+          "two_week_block_bootstrap": {
+            "method": "conditional resampling of fixed realized weekly profit; strategy is not rerun",
+            "resamples": 200,
+            "block_weeks": 2,
+            "roi_low": -0.853850447907926,
+            "roi_median": -0.2819506713872223,
+            "roi_high": 0.29537606828812024
+          }
+        },
+        "half:cost=0.00": {
+          "strategy": "half",
+          "dataset_availability_kind": "retrospective_assumptions",
+          "initial_bankroll": 1000.0,
+          "ending_bankroll": 772.0991589750813,
+          "profit": -227.9008410249187,
+          "roi": -0.2279008410249187,
+          "turnover": 1287.3496394910094,
+          "yield": -0.17703103650615526,
+          "max_drawdown": 0.3058349773523586,
+          "log_growth": -0.2586422929373796,
+          "bet_count": 139,
+          "wins": 40,
+          "losses": 99,
+          "pushes": 0,
+          "average_stake": 9.261508197777045,
+          "max_exposure_fraction": 0.11614284206692187,
+          "sizing_note": "All strategies capped at 2% equity per bet and 20% outstanding.",
+          "ruin_threshold": 50.0,
+          "minimum_equity": 761.6385546346982,
+          "ruined": false,
+          "pending_at_last_decision": 1,
+          "pending_after_settlement": 0,
+          "weekly_bootstrap": {
+            "method": "conditional resampling of fixed realized weekly profit; strategy is not rerun",
+            "resamples": 200,
+            "block_weeks": 1,
+            "roi_low": -0.5624305471987946,
+            "roi_median": -0.21260672677833958,
+            "roi_high": 0.1157000214020044
+          },
+          "two_week_block_bootstrap": {
+            "method": "conditional resampling of fixed realized weekly profit; strategy is not rerun",
+            "resamples": 200,
+            "block_weeks": 2,
+            "roi_low": -0.6377748170875904,
+            "roi_median": -0.21899953811561462,
+            "roi_high": 0.19278600659476694
+          }
+        },
+        "quarter:cost=0.00": {
+          "strategy": "quarter",
+          "dataset_availability_kind": "retrospective_assumptions",
+          "initial_bankroll": 1000.0,
+          "ending_bankroll": 857.1362677899695,
+          "profit": -142.86373221003055,
+          "roi": -0.14286373221003054,
+          "turnover": 722.4419681431139,
+          "yield": -0.1977511530472571,
+          "max_drawdown": 0.18406887649481196,
+          "log_growth": -0.15415836743517689,
+          "bet_count": 139,
+          "wins": 40,
+          "losses": 99,
+          "pushes": 0,
+          "average_stake": 5.1974242312454235,
+          "max_exposure_fraction": 0.06383967383539679,
+          "sizing_note": "All strategies capped at 2% equity per bet and 20% outstanding.",
+          "ruin_threshold": 50.0,
+          "minimum_equity": 851.2903116766254,
+          "ruined": false,
+          "pending_at_last_decision": 1,
+          "pending_after_settlement": 0,
+          "weekly_bootstrap": {
+            "method": "conditional resampling of fixed realized weekly profit; strategy is not rerun",
+            "resamples": 200,
+            "block_weeks": 1,
+            "roi_low": -0.338143582964573,
+            "roi_median": -0.12889531883152092,
+            "roi_high": 0.0417448960985661
+          },
+          "two_week_block_bootstrap": {
+            "method": "conditional resampling of fixed realized weekly profit; strategy is not rerun",
+            "resamples": 200,
+            "block_weeks": 2,
+            "roi_low": -0.36219128508908777,
+            "roi_median": -0.13528553593774936,
+            "roi_high": 0.07536588688738423
+          }
+        },
+        "cash:cost=0.01": {
+          "strategy": "cash",
+          "dataset_availability_kind": "retrospective_assumptions",
+          "initial_bankroll": 1000.0,
+          "ending_bankroll": 1000.0,
+          "profit": 0.0,
+          "roi": 0.0,
+          "turnover": 0,
+          "yield": null,
+          "max_drawdown": 0.0,
+          "log_growth": 0.0,
+          "bet_count": 0,
+          "wins": 0,
+          "losses": 0,
+          "pushes": 0,
+          "average_stake": 0.0,
+          "max_exposure_fraction": 0.0,
+          "sizing_note": "All strategies capped at 2% equity per bet and 20% outstanding.",
+          "ruin_threshold": 50.0,
+          "minimum_equity": 1000.0,
+          "ruined": false,
+          "pending_at_last_decision": 0,
+          "pending_after_settlement": 0,
+          "weekly_bootstrap": {
+            "resamples": 200,
+            "block_weeks": 1,
+            "roi_low": 0.0,
+            "roi_median": 0.0,
+            "roi_high": 0.0
+          },
+          "two_week_block_bootstrap": {
+            "resamples": 200,
+            "block_weeks": 2,
+            "roi_low": 0.0,
+            "roi_median": 0.0,
+            "roi_high": 0.0
+          }
+        },
+        "flat:cost=0.01": {
+          "strategy": "flat",
+          "dataset_availability_kind": "retrospective_assumptions",
+          "initial_bankroll": 1000.0,
+          "ending_bankroll": 816.8032355720976,
+          "profit": -183.1967644279024,
+          "roi": -0.1831967644279024,
+          "turnover": 1172.7084729287894,
+          "yield": -0.1562167995344796,
+          "max_drawdown": 0.2592673501628656,
+          "log_growth": -0.202357050861249,
+          "bet_count": 125,
+          "wins": 36,
+          "losses": 89,
+          "pushes": 0,
+          "average_stake": 9.381667783430315,
+          "max_exposure_fraction": 0.11000000000000003,
+          "sizing_note": "All strategies capped at 2% equity per bet and 20% outstanding.",
+          "ruin_threshold": 50.0,
+          "minimum_equity": 808.7961536509531,
+          "ruined": false,
+          "pending_at_last_decision": 1,
+          "pending_after_settlement": 0,
+          "weekly_bootstrap": {
+            "method": "conditional resampling of fixed realized weekly profit; strategy is not rerun",
+            "resamples": 200,
+            "block_weeks": 1,
+            "roi_low": -0.41430129596087945,
+            "roi_median": -0.1754977841419474,
+            "roi_high": 0.07629720147619205
+          },
+          "two_week_block_bootstrap": {
+            "method": "conditional resampling of fixed realized weekly profit; strategy is not rerun",
+            "resamples": 200,
+            "block_weeks": 2,
+            "roi_low": -0.45214045383503215,
+            "roi_median": -0.17952863039615385,
+            "roi_high": 0.11268684299143274
+          }
+        },
+        "full:cost=0.01": {
+          "strategy": "full",
+          "dataset_availability_kind": "retrospective_assumptions",
+          "initial_bankroll": 1000.0,
+          "ending_bankroll": 743.6976671691258,
+          "profit": -256.3023328308742,
+          "roi": -0.2563023328308742,
+          "turnover": 1630.0813183775217,
+          "yield": -0.1572328508653673,
+          "max_drawdown": 0.3673540166296093,
+          "log_growth": -0.2961206880680056,
+          "bet_count": 125,
+          "wins": 36,
+          "losses": 89,
+          "pushes": 0,
+          "average_stake": 13.040650547020174,
+          "max_exposure_fraction": 0.14922007397741374,
+          "sizing_note": "All strategies capped at 2% equity per bet and 20% outstanding.",
+          "ruin_threshold": 50.0,
+          "minimum_equity": 729.2583518034181,
+          "ruined": false,
+          "pending_at_last_decision": 1,
+          "pending_after_settlement": 0,
+          "weekly_bootstrap": {
+            "method": "conditional resampling of fixed realized weekly profit; strategy is not rerun",
+            "resamples": 200,
+            "block_weeks": 1,
+            "roi_low": -0.7191052265177059,
+            "roi_median": -0.23708188547083694,
+            "roi_high": 0.19104961983069282
+          },
+          "two_week_block_bootstrap": {
+            "method": "conditional resampling of fixed realized weekly profit; strategy is not rerun",
+            "resamples": 200,
+            "block_weeks": 2,
+            "roi_low": -0.7764660763297961,
+            "roi_median": -0.2595863296151049,
+            "roi_high": 0.32079401807574115
+          }
+        },
+        "half:cost=0.01": {
+          "strategy": "half",
+          "dataset_availability_kind": "retrospective_assumptions",
+          "initial_bankroll": 1000.0,
+          "ending_bankroll": 784.3224540260697,
+          "profit": -215.67754597393025,
+          "roi": -0.21567754597393024,
+          "turnover": 1117.6119538721166,
+          "yield": -0.19298070786258723,
+          "max_drawdown": 0.2842987226567153,
+          "log_growth": -0.24293504978907615,
+          "bet_count": 125,
+          "wins": 36,
+          "losses": 89,
+          "pushes": 0,
+          "average_stake": 8.940895630976932,
+          "max_exposure_fraction": 0.10310081596387212,
+          "sizing_note": "All strategies capped at 2% equity per bet and 20% outstanding.",
+          "ruin_threshold": 50.0,
+          "minimum_equity": 775.6616715944685,
+          "ruined": false,
+          "pending_at_last_decision": 1,
+          "pending_after_settlement": 0,
+          "weekly_bootstrap": {
+            "method": "conditional resampling of fixed realized weekly profit; strategy is not rerun",
+            "resamples": 200,
+            "block_weeks": 1,
+            "roi_low": -0.5290349441148466,
+            "roi_median": -0.19608694868774684,
+            "roi_high": 0.09659824902182267
+          },
+          "two_week_block_bootstrap": {
+            "method": "conditional resampling of fixed realized weekly profit; strategy is not rerun",
+            "resamples": 200,
+            "block_weeks": 2,
+            "roi_low": -0.5852860663744985,
+            "roi_median": -0.20175579193716936,
+            "roi_high": 0.16804344708069394
+          }
+        },
+        "quarter:cost=0.01": {
+          "strategy": "quarter",
+          "dataset_availability_kind": "retrospective_assumptions",
+          "initial_bankroll": 1000.0,
+          "ending_bankroll": 868.9920695343121,
+          "profit": -131.00793046568788,
+          "roi": -0.13100793046568787,
+          "turnover": 619.6962213570363,
+          "yield": -0.21140669565291415,
+          "max_drawdown": 0.16677226739346127,
+          "log_growth": -0.14042127972580684,
+          "bet_count": 125,
+          "wins": 36,
+          "losses": 89,
+          "pushes": 0,
+          "average_stake": 4.95756977085629,
+          "max_exposure_fraction": 0.05606564192655445,
+          "sizing_note": "All strategies capped at 2% equity per bet and 20% outstanding.",
+          "ruin_threshold": 50.0,
+          "minimum_equity": 864.1675645118461,
+          "ruined": false,
+          "pending_at_last_decision": 1,
+          "pending_after_settlement": 0,
+          "weekly_bootstrap": {
+            "method": "conditional resampling of fixed realized weekly profit; strategy is not rerun",
+            "resamples": 200,
+            "block_weeks": 1,
+            "roi_low": -0.30691929373266585,
+            "roi_median": -0.1209756115957421,
+            "roi_high": 0.03747755187840603
+          },
+          "two_week_block_bootstrap": {
+            "method": "conditional resampling of fixed realized weekly profit; strategy is not rerun",
+            "resamples": 200,
+            "block_weeks": 2,
+            "roi_low": -0.3283927103619509,
+            "roi_median": -0.12411927100243891,
+            "roi_high": 0.07519669382650448
+          }
+        },
+        "cash:cost=0.02": {
+          "strategy": "cash",
+          "dataset_availability_kind": "retrospective_assumptions",
+          "initial_bankroll": 1000.0,
+          "ending_bankroll": 1000.0,
+          "profit": 0.0,
+          "roi": 0.0,
+          "turnover": 0,
+          "yield": null,
+          "max_drawdown": 0.0,
+          "log_growth": 0.0,
+          "bet_count": 0,
+          "wins": 0,
+          "losses": 0,
+          "pushes": 0,
+          "average_stake": 0.0,
+          "max_exposure_fraction": 0.0,
+          "sizing_note": "All strategies capped at 2% equity per bet and 20% outstanding.",
+          "ruin_threshold": 50.0,
+          "minimum_equity": 1000.0,
+          "ruined": false,
+          "pending_at_last_decision": 0,
+          "pending_after_settlement": 0,
+          "weekly_bootstrap": {
+            "resamples": 200,
+            "block_weeks": 1,
+            "roi_low": 0.0,
+            "roi_median": 0.0,
+            "roi_high": 0.0
+          },
+          "two_week_block_bootstrap": {
+            "resamples": 200,
+            "block_weeks": 2,
+            "roi_low": 0.0,
+            "roi_median": 0.0,
+            "roi_high": 0.0
+          }
+        },
+        "flat:cost=0.02": {
+          "strategy": "flat",
+          "dataset_availability_kind": "retrospective_assumptions",
+          "initial_bankroll": 1000.0,
+          "ending_bankroll": 827.1737745261685,
+          "profit": -172.82622547383153,
+          "roi": -0.17282622547383153,
+          "turnover": 1071.3804895112412,
+          "yield": -0.1613117162070723,
+          "max_drawdown": 0.24864181055376158,
+          "log_growth": -0.18974047963992272,
+          "bet_count": 112,
+          "wins": 32,
+          "losses": 80,
+          "pushes": 0,
+          "average_stake": 9.565897227778938,
+          "max_exposure_fraction": 0.1,
+          "sizing_note": "All strategies capped at 2% equity per bet and 20% outstanding.",
+          "ruin_threshold": 50.0,
+          "minimum_equity": 819.1461423313215,
+          "ruined": false,
+          "pending_at_last_decision": 1,
+          "pending_after_settlement": 0,
+          "weekly_bootstrap": {
+            "method": "conditional resampling of fixed realized weekly profit; strategy is not rerun",
+            "resamples": 200,
+            "block_weeks": 1,
+            "roi_low": -0.4317923014513767,
+            "roi_median": -0.17002765537985637,
+            "roi_high": 0.09888559884889556
+          },
+          "two_week_block_bootstrap": {
+            "method": "conditional resampling of fixed realized weekly profit; strategy is not rerun",
+            "resamples": 200,
+            "block_weeks": 2,
+            "roi_low": -0.46066161176810994,
+            "roi_median": -0.1822451326798552,
+            "roi_high": 0.13731955227133338
+          }
+        },
+        "full:cost=0.02": {
+          "strategy": "full",
+          "dataset_availability_kind": "retrospective_assumptions",
+          "initial_bankroll": 1000.0,
+          "ending_bankroll": 765.7422626776421,
+          "profit": -234.2577373223579,
+          "roi": -0.2342577373223579,
+          "turnover": 1424.207459478452,
+          "yield": -0.16448287485317878,
+          "max_drawdown": 0.33228368875703557,
+          "log_growth": -0.2669096375610553,
+          "bet_count": 112,
+          "wins": 32,
+          "losses": 80,
+          "pushes": 0,
+          "average_stake": 12.716138031057607,
+          "max_exposure_fraction": 0.1278090999064283,
+          "sizing_note": "All strategies capped at 2% equity per bet and 20% outstanding.",
+          "ruin_threshold": 50.0,
+          "minimum_equity": 752.79864500988,
+          "ruined": false,
+          "pending_at_last_decision": 1,
+          "pending_after_settlement": 0,
+          "weekly_bootstrap": {
+            "method": "conditional resampling of fixed realized weekly profit; strategy is not rerun",
+            "resamples": 200,
+            "block_weeks": 1,
+            "roi_low": -0.6585768371418664,
+            "roi_median": -0.2063802479724169,
+            "roi_high": 0.15898449031922976
+          },
+          "two_week_block_bootstrap": {
+            "method": "conditional resampling of fixed realized weekly profit; strategy is not rerun",
+            "resamples": 200,
+            "block_weeks": 2,
+            "roi_low": -0.6971531692745396,
+            "roi_median": -0.23872811777304093,
+            "roi_high": 0.2538628225119012
+          }
+        },
+        "half:cost=0.02": {
+          "strategy": "half",
+          "dataset_availability_kind": "retrospective_assumptions",
+          "initial_bankroll": 1000.0,
+          "ending_bankroll": 801.4662792504834,
+          "profit": -198.53372074951665,
+          "roi": -0.19853372074951664,
+          "turnover": 959.8872070012106,
+          "yield": -0.20683026016125064,
+          "max_drawdown": 0.25808867600360036,
+          "log_growth": -0.22131237986938174,
+          "bet_count": 112,
+          "wins": 32,
+          "losses": 80,
+          "pushes": 0,
+          "average_stake": 8.570421491082238,
+          "max_exposure_fraction": 0.09002557574912272,
+          "sizing_note": "All strategies capped at 2% equity per bet and 20% outstanding.",
+          "ruin_threshold": 50.0,
+          "minimum_equity": 794.6348050111626,
+          "ruined": false,
+          "pending_at_last_decision": 1,
+          "pending_after_settlement": 0,
+          "weekly_bootstrap": {
+            "method": "conditional resampling of fixed realized weekly profit; strategy is not rerun",
+            "resamples": 200,
+            "block_weeks": 1,
+            "roi_low": -0.49414149609339797,
+            "roi_median": -0.17657488474745128,
+            "roi_high": 0.09018558914110715
+          },
+          "two_week_block_bootstrap": {
+            "method": "conditional resampling of fixed realized weekly profit; strategy is not rerun",
+            "resamples": 200,
+            "block_weeks": 2,
+            "roi_low": -0.5122745429697778,
+            "roi_median": -0.17949154787901267,
+            "roi_high": 0.13402471363309262
+          }
+        },
+        "quarter:cost=0.02": {
+          "strategy": "quarter",
+          "dataset_availability_kind": "retrospective_assumptions",
+          "initial_bankroll": 1000.0,
+          "ending_bankroll": 882.8157756968985,
+          "profit": -117.18422430310147,
+          "roi": -0.11718422430310148,
+          "turnover": 527.7699824223306,
+          "yield": -0.22203654661308236,
+          "max_drawdown": 0.14795054317607617,
+          "log_growth": -0.12463873469024014,
+          "bet_count": 112,
+          "wins": 32,
+          "losses": 80,
+          "pushes": 0,
+          "average_stake": 4.712231985913666,
+          "max_exposure_fraction": 0.048679388311824855,
+          "sizing_note": "All strategies capped at 2% equity per bet and 20% outstanding.",
+          "ruin_threshold": 50.0,
+          "minimum_equity": 879.0372347954435,
+          "ruined": false,
+          "pending_at_last_decision": 1,
+          "pending_after_settlement": 0,
+          "weekly_bootstrap": {
+            "method": "conditional resampling of fixed realized weekly profit; strategy is not rerun",
+            "resamples": 200,
+            "block_weeks": 1,
+            "roi_low": -0.274546488258607,
+            "roi_median": -0.11046518583807789,
+            "roi_high": 0.052881652148172864
+          },
+          "two_week_block_bootstrap": {
+            "method": "conditional resampling of fixed realized weekly profit; strategy is not rerun",
+            "resamples": 200,
+            "block_weeks": 2,
+            "roi_low": -0.28825259995753244,
+            "roi_median": -0.10975583782091802,
+            "roi_high": 0.06657565159408521
+          }
+        },
+        "quarter:probability_shrinkage=0.25": {
+          "strategy": "quarter",
+          "dataset_availability_kind": "retrospective_assumptions",
+          "initial_bankroll": 1000.0,
+          "ending_bankroll": 422.9233281213093,
+          "profit": -577.0766718786907,
+          "roi": -0.5770766718786907,
+          "turnover": 2634.0000293125972,
+          "yield": -0.21908757230701023,
+          "max_drawdown": 0.6945506053032473,
+          "log_growth": -0.8605643737613982,
+          "bet_count": 231,
+          "wins": 58,
+          "losses": 173,
+          "pushes": 0,
+          "average_stake": 11.402597529491763,
+          "max_exposure_fraction": 0.19923165231960463,
+          "sizing_note": "All strategies capped at 2% equity per bet and 20% outstanding.",
+          "ruin_threshold": 50.0,
+          "minimum_equity": 401.0897200729789,
+          "ruined": false,
+          "pending_at_last_decision": 1,
+          "pending_after_settlement": 0
+        }
+      }
+    },
+    "2025": {
+      "scheduled_rows": 285,
+      "eligible_priced_predictions": 285,
+      "ties_retained_as_pushes": 1,
+      "brier_vs_market": {
+        "model": "p_meta",
+        "baseline": "p_market_power",
+        "rows": 284,
+        "weeks": 22,
+        "brier_difference": 0.0003242210042939242,
+        "weekly_cluster_interval_95": [
+          -0.0013931579632616062,
+          0.0020341053668631297
+        ],
+        "resamples": 2000,
+        "interpretation": "negative favors model; retrospective assumptions remain"
+      },
+      "strategies": {
+        "cash:cost=0.00": {
+          "strategy": "cash",
+          "dataset_availability_kind": "retrospective_assumptions",
+          "initial_bankroll": 1000.0,
+          "ending_bankroll": 1000.0,
+          "profit": 0.0,
+          "roi": 0.0,
+          "turnover": 0,
+          "yield": null,
+          "max_drawdown": 0.0,
+          "log_growth": 0.0,
+          "bet_count": 0,
+          "wins": 0,
+          "losses": 0,
+          "pushes": 0,
+          "average_stake": 0.0,
+          "max_exposure_fraction": 0.0,
+          "sizing_note": "All strategies capped at 2% equity per bet and 20% outstanding.",
+          "ruin_threshold": 50.0,
+          "minimum_equity": 1000.0,
+          "ruined": false,
+          "pending_at_last_decision": 0,
+          "pending_after_settlement": 0,
+          "weekly_bootstrap": {
+            "resamples": 200,
+            "block_weeks": 1,
+            "roi_low": 0.0,
+            "roi_median": 0.0,
+            "roi_high": 0.0
+          },
+          "two_week_block_bootstrap": {
+            "resamples": 200,
+            "block_weeks": 2,
+            "roi_low": 0.0,
+            "roi_median": 0.0,
+            "roi_high": 0.0
+          }
+        },
+        "flat:cost=0.00": {
+          "strategy": "flat",
+          "dataset_availability_kind": "retrospective_assumptions",
+          "initial_bankroll": 1000.0,
+          "ending_bankroll": 961.8245448309044,
+          "profit": -38.175455169095585,
+          "roi": -0.03817545516909558,
+          "turnover": 1431.0378517053741,
+          "yield": -0.026676761291535178,
+          "max_drawdown": 0.11473103301880648,
+          "log_growth": -0.03892323078140948,
+          "bet_count": 149,
+          "wins": 49,
+          "losses": 99,
+          "pushes": 1,
+          "average_stake": 9.604280883928686,
+          "max_exposure_fraction": 0.09010101010101008,
+          "sizing_note": "All strategies capped at 2% equity per bet and 20% outstanding.",
+          "ruin_threshold": 50.0,
+          "minimum_equity": 889.2526773326091,
+          "ruined": false,
+          "pending_at_last_decision": 1,
+          "pending_after_settlement": 0,
+          "weekly_bootstrap": {
+            "method": "conditional resampling of fixed realized weekly profit; strategy is not rerun",
+            "resamples": 200,
+            "block_weeks": 1,
+            "roi_low": -0.31415947260659066,
+            "roi_median": -0.04224382632561434,
+            "roi_high": 0.2606204902571514
+          },
+          "two_week_block_bootstrap": {
+            "method": "conditional resampling of fixed realized weekly profit; strategy is not rerun",
+            "resamples": 200,
+            "block_weeks": 2,
+            "roi_low": -0.2885301800628901,
+            "roi_median": -0.03954592583016862,
+            "roi_high": 0.25292460682825807
+          }
+        },
+        "full:cost=0.00": {
+          "strategy": "full",
+          "dataset_availability_kind": "retrospective_assumptions",
+          "initial_bankroll": 1000.0,
+          "ending_bankroll": 877.2092439304154,
+          "profit": -122.79075606958463,
+          "roi": -0.12279075606958463,
+          "turnover": 1829.2760804601899,
+          "yield": -0.06712532754415847,
+          "max_drawdown": 0.2137153081001516,
+          "log_growth": -0.1310097244975587,
+          "bet_count": 149,
+          "wins": 49,
+          "losses": 99,
+          "pushes": 1,
+          "average_stake": 12.277020674229462,
+          "max_exposure_fraction": 0.14201879540521,
+          "sizing_note": "All strategies capped at 2% equity per bet and 20% outstanding.",
+          "ruin_threshold": 50.0,
+          "minimum_equity": 796.9103772917769,
+          "ruined": false,
+          "pending_at_last_decision": 1,
+          "pending_after_settlement": 0,
+          "weekly_bootstrap": {
+            "method": "conditional resampling of fixed realized weekly profit; strategy is not rerun",
+            "resamples": 200,
+            "block_weeks": 1,
+            "roi_low": -0.49989592760362894,
+            "roi_median": -0.1493773140774841,
+            "roi_high": 0.2159298753391926
+          },
+          "two_week_block_bootstrap": {
+            "method": "conditional resampling of fixed realized weekly profit; strategy is not rerun",
+            "resamples": 200,
+            "block_weeks": 2,
+            "roi_low": -0.49109407246640224,
+            "roi_median": -0.13859551953046972,
+            "roi_high": 0.21622231992549903
+          }
+        },
+        "half:cost=0.00": {
+          "strategy": "half",
+          "dataset_availability_kind": "retrospective_assumptions",
+          "initial_bankroll": 1000.0,
+          "ending_bankroll": 900.0515422082599,
+          "profit": -99.94845779174011,
+          "roi": -0.09994845779174011,
+          "turnover": 1277.2234933640057,
+          "yield": -0.07825447802286474,
+          "max_drawdown": 0.18338859375915856,
+          "log_growth": -0.105303248177351,
+          "bet_count": 149,
+          "wins": 49,
+          "losses": 99,
+          "pushes": 1,
+          "average_stake": 8.571969754120843,
+          "max_exposure_fraction": 0.10682861893715756,
+          "sizing_note": "All strategies capped at 2% equity per bet and 20% outstanding.",
+          "ruin_threshold": 50.0,
+          "minimum_equity": 822.129163345593,
+          "ruined": false,
+          "pending_at_last_decision": 1,
+          "pending_after_settlement": 0,
+          "weekly_bootstrap": {
+            "method": "conditional resampling of fixed realized weekly profit; strategy is not rerun",
+            "resamples": 200,
+            "block_weeks": 1,
+            "roi_low": -0.4255234526898788,
+            "roi_median": -0.12478129804500152,
+            "roi_high": 0.18031261735370568
+          },
+          "two_week_block_bootstrap": {
+            "method": "conditional resampling of fixed realized weekly profit; strategy is not rerun",
+            "resamples": 200,
+            "block_weeks": 2,
+            "roi_low": -0.40460588130725894,
+            "roi_median": -0.09797354407556327,
+            "roi_high": 0.17042958873341388
+          }
+        },
+        "quarter:cost=0.00": {
+          "strategy": "quarter",
+          "dataset_availability_kind": "retrospective_assumptions",
+          "initial_bankroll": 1000.0,
+          "ending_bankroll": 946.7337163254934,
+          "profit": -53.26628367450655,
+          "roi": -0.05326628367450655,
+          "turnover": 715.5916892764027,
+          "yield": -0.07443669968885294,
+          "max_drawdown": 0.1074752554326944,
+          "log_growth": -0.0547374118987215,
+          "bet_count": 149,
+          "wins": 49,
+          "losses": 99,
+          "pushes": 1,
+          "average_stake": 4.802628787089951,
+          "max_exposure_fraction": 0.058423390763624704,
+          "sizing_note": "All strategies capped at 2% equity per bet and 20% outstanding.",
+          "ruin_threshold": 50.0,
+          "minimum_equity": 895.5400923281047,
+          "ruined": false,
+          "pending_at_last_decision": 1,
+          "pending_after_settlement": 0,
+          "weekly_bootstrap": {
+            "method": "conditional resampling of fixed realized weekly profit; strategy is not rerun",
+            "resamples": 200,
+            "block_weeks": 1,
+            "roi_low": -0.25105816357879057,
+            "roi_median": -0.0668280923140256,
+            "roi_high": 0.14109631095821742
+          },
+          "two_week_block_bootstrap": {
+            "method": "conditional resampling of fixed realized weekly profit; strategy is not rerun",
+            "resamples": 200,
+            "block_weeks": 2,
+            "roi_low": -0.23787537235609696,
+            "roi_median": -0.051281649709779165,
+            "roi_high": 0.11349145233589739
+          }
+        },
+        "cash:cost=0.01": {
+          "strategy": "cash",
+          "dataset_availability_kind": "retrospective_assumptions",
+          "initial_bankroll": 1000.0,
+          "ending_bankroll": 1000.0,
+          "profit": 0.0,
+          "roi": 0.0,
+          "turnover": 0,
+          "yield": null,
+          "max_drawdown": 0.0,
+          "log_growth": 0.0,
+          "bet_count": 0,
+          "wins": 0,
+          "losses": 0,
+          "pushes": 0,
+          "average_stake": 0.0,
+          "max_exposure_fraction": 0.0,
+          "sizing_note": "All strategies capped at 2% equity per bet and 20% outstanding.",
+          "ruin_threshold": 50.0,
+          "minimum_equity": 1000.0,
+          "ruined": false,
+          "pending_at_last_decision": 0,
+          "pending_after_settlement": 0,
+          "weekly_bootstrap": {
+            "resamples": 200,
+            "block_weeks": 1,
+            "roi_low": 0.0,
+            "roi_median": 0.0,
+            "roi_high": 0.0
+          },
+          "two_week_block_bootstrap": {
+            "resamples": 200,
+            "block_weeks": 2,
+            "roi_low": 0.0,
+            "roi_median": 0.0,
+            "roi_high": 0.0
+          }
+        },
+        "flat:cost=0.01": {
+          "strategy": "flat",
+          "dataset_availability_kind": "retrospective_assumptions",
+          "initial_bankroll": 1000.0,
+          "ending_bankroll": 904.18911674665,
+          "profit": -95.81088325334997,
+          "roi": -0.09581088325334997,
+          "turnover": 1196.5107263887253,
+          "yield": -0.08007523972854273,
+          "max_drawdown": 0.1405872413960998,
+          "log_growth": -0.10071674052823229,
+          "bet_count": 130,
+          "wins": 40,
+          "losses": 89,
+          "pushes": 1,
+          "average_stake": 9.203928664528656,
+          "max_exposure_fraction": 0.09010101010101008,
+          "sizing_note": "All strategies capped at 2% equity per bet and 20% outstanding.",
+          "ruin_threshold": 50.0,
+          "minimum_equity": 863.1555011676204,
+          "ruined": false,
+          "pending_at_last_decision": 1,
+          "pending_after_settlement": 0,
+          "weekly_bootstrap": {
+            "method": "conditional resampling of fixed realized weekly profit; strategy is not rerun",
+            "resamples": 200,
+            "block_weeks": 1,
+            "roi_low": -0.32962741716326716,
+            "roi_median": -0.10423474007793779,
+            "roi_high": 0.10263500689105033
+          },
+          "two_week_block_bootstrap": {
+            "method": "conditional resampling of fixed realized weekly profit; strategy is not rerun",
+            "resamples": 200,
+            "block_weeks": 2,
+            "roi_low": -0.33151086337954866,
+            "roi_median": -0.10047397056685073,
+            "roi_high": 0.12284143443160332
+          }
+        },
+        "full:cost=0.01": {
+          "strategy": "full",
+          "dataset_availability_kind": "retrospective_assumptions",
+          "initial_bankroll": 1000.0,
+          "ending_bankroll": 861.0722754034426,
+          "profit": -138.92772459655737,
+          "roi": -0.13892772459655736,
+          "turnover": 1595.8135885223257,
+          "yield": -0.087057614746344,
+          "max_drawdown": 0.22561417809092135,
+          "log_growth": -0.14957683451946413,
+          "bet_count": 130,
+          "wins": 40,
+          "losses": 89,
+          "pushes": 1,
+          "average_stake": 12.27548914247943,
+          "max_exposure_fraction": 0.134311723050796,
+          "sizing_note": "All strategies capped at 2% equity per bet and 20% outstanding.",
+          "ruin_threshold": 50.0,
+          "minimum_equity": 781.9780046111125,
+          "ruined": false,
+          "pending_at_last_decision": 1,
+          "pending_after_settlement": 0,
+          "weekly_bootstrap": {
+            "method": "conditional resampling of fixed realized weekly profit; strategy is not rerun",
+            "resamples": 200,
+            "block_weeks": 1,
+            "roi_low": -0.511250645780765,
+            "roi_median": -0.16959097265325473,
+            "roi_high": 0.1953211051502738
+          },
+          "two_week_block_bootstrap": {
+            "method": "conditional resampling of fixed realized weekly profit; strategy is not rerun",
+            "resamples": 200,
+            "block_weeks": 2,
+            "roi_low": -0.49851569160703163,
+            "roi_median": -0.14981377859768705,
+            "roi_high": 0.1852670778215045
+          }
+        },
+        "half:cost=0.01": {
+          "strategy": "half",
+          "dataset_availability_kind": "retrospective_assumptions",
+          "initial_bankroll": 1000.0,
+          "ending_bankroll": 897.2775101753342,
+          "profit": -102.72248982466579,
+          "roi": -0.10272248982466578,
+          "turnover": 1098.9271666108668,
+          "yield": -0.09347524835650924,
+          "max_drawdown": 0.17879143479789503,
+          "log_growth": -0.10839008887795977,
+          "bet_count": 130,
+          "wins": 40,
+          "losses": 89,
+          "pushes": 1,
+          "average_stake": 8.453285897006667,
+          "max_exposure_fraction": 0.09655176545478147,
+          "sizing_note": "All strategies capped at 2% equity per bet and 20% outstanding.",
+          "ruin_threshold": 50.0,
+          "minimum_equity": 825.2341847880361,
+          "ruined": false,
+          "pending_at_last_decision": 1,
+          "pending_after_settlement": 0,
+          "weekly_bootstrap": {
+            "method": "conditional resampling of fixed realized weekly profit; strategy is not rerun",
+            "resamples": 200,
+            "block_weeks": 1,
+            "roi_low": -0.3998817743998673,
+            "roi_median": -0.12552526783822882,
+            "roi_high": 0.1644648622750981
+          },
+          "two_week_block_bootstrap": {
+            "method": "conditional resampling of fixed realized weekly profit; strategy is not rerun",
+            "resamples": 200,
+            "block_weeks": 2,
+            "roi_low": -0.38153903751630386,
+            "roi_median": -0.09911183209465674,
+            "roi_high": 0.15120682282861295
+          }
+        },
+        "quarter:cost=0.01": {
+          "strategy": "quarter",
+          "dataset_availability_kind": "retrospective_assumptions",
+          "initial_bankroll": 1000.0,
+          "ending_bankroll": 946.8377896705553,
+          "profit": -53.16221032944475,
+          "roi": -0.053162210329444744,
+          "turnover": 610.7666834774797,
+          "yield": -0.08704176532151162,
+          "max_drawdown": 0.10201989263009469,
+          "log_growth": -0.054627489094288675,
+          "bet_count": 130,
+          "wins": 40,
+          "losses": 89,
+          "pushes": 1,
+          "average_stake": 4.698205257519074,
+          "max_exposure_fraction": 0.050715017872246686,
+          "sizing_note": "All strategies capped at 2% equity per bet and 20% outstanding.",
+          "ruin_threshold": 50.0,
+          "minimum_equity": 900.1810867929071,
+          "ruined": false,
+          "pending_at_last_decision": 1,
+          "pending_after_settlement": 0,
+          "weekly_bootstrap": {
+            "method": "conditional resampling of fixed realized weekly profit; strategy is not rerun",
+            "resamples": 200,
+            "block_weeks": 1,
+            "roi_low": -0.23248118561797634,
+            "roi_median": -0.06755262274624096,
+            "roi_high": 0.13120041628176574
+          },
+          "two_week_block_bootstrap": {
+            "method": "conditional resampling of fixed realized weekly profit; strategy is not rerun",
+            "resamples": 200,
+            "block_weeks": 2,
+            "roi_low": -0.22343309002381712,
+            "roi_median": -0.05131073759214446,
+            "roi_high": 0.10925274903079174
+          }
+        },
+        "cash:cost=0.02": {
+          "strategy": "cash",
+          "dataset_availability_kind": "retrospective_assumptions",
+          "initial_bankroll": 1000.0,
+          "ending_bankroll": 1000.0,
+          "profit": 0.0,
+          "roi": 0.0,
+          "turnover": 0,
+          "yield": null,
+          "max_drawdown": 0.0,
+          "log_growth": 0.0,
+          "bet_count": 0,
+          "wins": 0,
+          "losses": 0,
+          "pushes": 0,
+          "average_stake": 0.0,
+          "max_exposure_fraction": 0.0,
+          "sizing_note": "All strategies capped at 2% equity per bet and 20% outstanding.",
+          "ruin_threshold": 50.0,
+          "minimum_equity": 1000.0,
+          "ruined": false,
+          "pending_at_last_decision": 0,
+          "pending_after_settlement": 0,
+          "weekly_bootstrap": {
+            "resamples": 200,
+            "block_weeks": 1,
+            "roi_low": 0.0,
+            "roi_median": 0.0,
+            "roi_high": 0.0
+          },
+          "two_week_block_bootstrap": {
+            "resamples": 200,
+            "block_weeks": 2,
+            "roi_low": 0.0,
+            "roi_median": 0.0,
+            "roi_high": 0.0
+          }
+        },
+        "flat:cost=0.02": {
+          "strategy": "flat",
+          "dataset_availability_kind": "retrospective_assumptions",
+          "initial_bankroll": 1000.0,
+          "ending_bankroll": 855.92994580755,
+          "profit": -144.07005419245002,
+          "roi": -0.14407005419245,
+          "turnover": 1041.4621189240393,
+          "yield": -0.13833441617760656,
+          "max_drawdown": 0.17933409398954223,
+          "log_growth": -0.15556674519926095,
+          "bet_count": 115,
+          "wins": 33,
+          "losses": 81,
+          "pushes": 1,
+          "average_stake": 9.056192338469907,
+          "max_exposure_fraction": 0.0801010101010101,
+          "sizing_note": "All strategies capped at 2% equity per bet and 20% outstanding.",
+          "ruin_threshold": 50.0,
+          "minimum_equity": 824.120909474762,
+          "ruined": false,
+          "pending_at_last_decision": 1,
+          "pending_after_settlement": 0,
+          "weekly_bootstrap": {
+            "method": "conditional resampling of fixed realized weekly profit; strategy is not rerun",
+            "resamples": 200,
+            "block_weeks": 1,
+            "roi_low": -0.3468203242813605,
+            "roi_median": -0.1560904530316598,
+            "roi_high": 0.03496844829879273
+          },
+          "two_week_block_bootstrap": {
+            "method": "conditional resampling of fixed realized weekly profit; strategy is not rerun",
+            "resamples": 200,
+            "block_weeks": 2,
+            "roi_low": -0.33122778571293093,
+            "roi_median": -0.1459203835269814,
+            "roi_high": 0.03297813299136307
+          }
+        },
+        "full:cost=0.02": {
+          "strategy": "full",
+          "dataset_availability_kind": "retrospective_assumptions",
+          "initial_bankroll": 1000.0,
+          "ending_bankroll": 870.1482635390624,
+          "profit": -129.85173646093756,
+          "roi": -0.12985173646093756,
+          "turnover": 1415.44492828752,
+          "yield": -0.0917391654495799,
+          "max_drawdown": 0.21179149868284797,
+          "log_growth": -0.13909166399199038,
+          "bet_count": 115,
+          "wins": 33,
+          "losses": 81,
+          "pushes": 1,
+          "average_stake": 12.308216767717566,
+          "max_exposure_fraction": 0.126204626813441,
+          "sizing_note": "All strategies capped at 2% equity per bet and 20% outstanding.",
+          "ruin_threshold": 50.0,
+          "minimum_equity": 793.0497331298068,
+          "ruined": false,
+          "pending_at_last_decision": 1,
+          "pending_after_settlement": 0,
+          "weekly_bootstrap": {
+            "method": "conditional resampling of fixed realized weekly profit; strategy is not rerun",
+            "resamples": 200,
+            "block_weeks": 1,
+            "roi_low": -0.493822986024461,
+            "roi_median": -0.15149679276069758,
+            "roi_high": 0.20323715404780937
+          },
+          "two_week_block_bootstrap": {
+            "method": "conditional resampling of fixed realized weekly profit; strategy is not rerun",
+            "resamples": 200,
+            "block_weeks": 2,
+            "roi_low": -0.48104511821408946,
+            "roi_median": -0.1337419034214719,
+            "roi_high": 0.19177697780581301
+          }
+        },
+        "half:cost=0.02": {
+          "strategy": "half",
+          "dataset_availability_kind": "retrospective_assumptions",
+          "initial_bankroll": 1000.0,
+          "ending_bankroll": 911.3026402127999,
+          "profit": -88.69735978720007,
+          "roi": -0.08869735978720007,
+          "turnover": 953.086454339818,
+          "yield": -0.09306328862751362,
+          "max_drawdown": 0.1588038294933942,
+          "log_growth": -0.09288023029035401,
+          "bet_count": 115,
+          "wins": 33,
+          "losses": 81,
+          "pushes": 1,
+          "average_stake": 8.287708298607113,
+          "max_exposure_fraction": 0.08583131295051985,
+          "sizing_note": "All strategies capped at 2% equity per bet and 20% outstanding.",
+          "ruin_threshold": 50.0,
+          "minimum_equity": 843.7795134003544,
+          "ruined": false,
+          "pending_at_last_decision": 1,
+          "pending_after_settlement": 0,
+          "weekly_bootstrap": {
+            "method": "conditional resampling of fixed realized weekly profit; strategy is not rerun",
+            "resamples": 200,
+            "block_weeks": 1,
+            "roi_low": -0.37011976424419823,
+            "roi_median": -0.10637706372148859,
+            "roi_high": 0.17545760539712646
+          },
+          "two_week_block_bootstrap": {
+            "method": "conditional resampling of fixed realized weekly profit; strategy is not rerun",
+            "resamples": 200,
+            "block_weeks": 2,
+            "roi_low": -0.34949110617365364,
+            "roi_median": -0.08157605743447616,
+            "roi_high": 0.14301757544594046
+          }
+        },
+        "quarter:cost=0.02": {
+          "strategy": "quarter",
+          "dataset_availability_kind": "retrospective_assumptions",
+          "initial_bankroll": 1000.0,
+          "ending_bankroll": 954.7740505845954,
+          "profit": -45.22594941540456,
+          "roi": -0.04522594941540456,
+          "turnover": 521.1507858100762,
+          "yield": -0.08678092914146794,
+          "max_drawdown": 0.08913165623987362,
+          "log_growth": -0.04628056274121118,
+          "bet_count": 115,
+          "wins": 33,
+          "losses": 81,
+          "pushes": 1,
+          "average_stake": 4.531745963565879,
+          "max_exposure_fraction": 0.04347452465035994,
+          "sizing_note": "All strategies capped at 2% equity per bet and 20% outstanding.",
+          "ruin_threshold": 50.0,
+          "minimum_equity": 912.2669980488022,
+          "ruined": false,
+          "pending_at_last_decision": 1,
+          "pending_after_settlement": 0,
+          "weekly_bootstrap": {
+            "method": "conditional resampling of fixed realized weekly profit; strategy is not rerun",
+            "resamples": 200,
+            "block_weeks": 1,
+            "roi_low": -0.20927096335305453,
+            "roi_median": -0.056846923996717647,
+            "roi_high": 0.1252584595836569
+          },
+          "two_week_block_bootstrap": {
+            "method": "conditional resampling of fixed realized weekly profit; strategy is not rerun",
+            "resamples": 200,
+            "block_weeks": 2,
+            "roi_low": -0.19812968595668373,
+            "roi_median": -0.04302153085616247,
+            "roi_high": 0.10848207522952741
+          }
+        },
+        "quarter:probability_shrinkage=0.25": {
+          "strategy": "quarter",
+          "dataset_availability_kind": "retrospective_assumptions",
+          "initial_bankroll": 1000.0,
+          "ending_bankroll": 683.8422466062567,
+          "profit": -316.1577533937433,
+          "roi": -0.3161577533937433,
+          "turnover": 2771.5963022686037,
+          "yield": -0.11407063616550586,
+          "max_drawdown": 0.3181503136525462,
+          "log_growth": -0.3800280215761929,
+          "bet_count": 234,
+          "wins": 73,
+          "losses": 160,
+          "pushes": 1,
+          "average_stake": 11.84442864217352,
+          "max_exposure_fraction": 0.2,
+          "sizing_note": "All strategies capped at 2% equity per bet and 20% outstanding.",
+          "ruin_threshold": 50.0,
+          "minimum_equity": 681.8496863474538,
+          "ruined": false,
+          "pending_at_last_decision": 1,
+          "pending_after_settlement": 0
+        }
+      }
+    },
+    "combined": {
+      "scheduled_rows": 570,
+      "eligible_priced_predictions": 570,
+      "ties_retained_as_pushes": 1,
+      "brier_vs_market": {
+        "model": "p_meta",
+        "baseline": "p_market_power",
+        "rows": 569,
+        "weeks": 44,
+        "brier_difference": 0.0016488327458378405,
+        "weekly_cluster_interval_95": [
+          -0.0004810354790916123,
+          0.0038610717046880334
+        ],
+        "resamples": 2000,
+        "interpretation": "negative favors model; retrospective assumptions remain"
+      },
+      "strategies": {
+        "cash:cost=0.00": {
+          "strategy": "cash",
+          "dataset_availability_kind": "retrospective_assumptions",
+          "initial_bankroll": 1000.0,
+          "ending_bankroll": 1000.0,
+          "profit": 0.0,
+          "roi": 0.0,
+          "turnover": 0,
+          "yield": null,
+          "max_drawdown": 0.0,
+          "log_growth": 0.0,
+          "bet_count": 0,
+          "wins": 0,
+          "losses": 0,
+          "pushes": 0,
+          "average_stake": 0.0,
+          "max_exposure_fraction": 0.0,
+          "sizing_note": "All strategies capped at 2% equity per bet and 20% outstanding.",
+          "ruin_threshold": 50.0,
+          "minimum_equity": 1000.0,
+          "ruined": false,
+          "pending_at_last_decision": 0,
+          "pending_after_settlement": 0,
+          "weekly_bootstrap": {
+            "resamples": 200,
+            "block_weeks": 1,
+            "roi_low": 0.0,
+            "roi_median": 0.0,
+            "roi_high": 0.0
+          },
+          "two_week_block_bootstrap": {
+            "resamples": 200,
+            "block_weeks": 2,
+            "roi_low": 0.0,
+            "roi_median": 0.0,
+            "roi_high": 0.0
+          }
+        },
+        "flat:cost=0.00": {
+          "strategy": "flat",
+          "dataset_availability_kind": "retrospective_assumptions",
+          "initial_bankroll": 1000.0,
+          "ending_bankroll": 753.5482157452379,
+          "profit": -246.45178425476206,
+          "roi": -0.24645178425476205,
+          "turnover": 2437.655284623233,
+          "yield": -0.10110198345491411,
+          "max_drawdown": 0.37584178589970263,
+          "log_growth": -0.2829622739180236,
+          "bet_count": 288,
+          "wins": 89,
+          "losses": 198,
+          "pushes": 1,
+          "average_stake": 8.464080849386226,
+          "max_exposure_fraction": 0.11000000000000001,
+          "sizing_note": "All strategies capped at 2% equity per bet and 20% outstanding.",
+          "ruin_threshold": 50.0,
+          "minimum_equity": 696.6912748816059,
+          "ruined": false,
+          "pending_at_last_decision": 1,
+          "pending_after_settlement": 0,
+          "weekly_bootstrap": {
+            "method": "conditional resampling of fixed realized weekly profit; strategy is not rerun",
+            "resamples": 200,
+            "block_weeks": 1,
+            "roi_low": -0.6125943888229768,
+            "roi_median": -0.23126648466414768,
+            "roi_high": 0.08835346330089089
+          },
+          "two_week_block_bootstrap": {
+            "method": "conditional resampling of fixed realized weekly profit; strategy is not rerun",
+            "resamples": 200,
+            "block_weeks": 2,
+            "roi_low": -0.6343816391670885,
+            "roi_median": -0.2242709117202834,
+            "roi_high": 0.11042519224672892
+          }
+        },
+        "full:cost=0.00": {
+          "strategy": "full",
+          "dataset_availability_kind": "retrospective_assumptions",
+          "initial_bankroll": 1000.0,
+          "ending_bankroll": 629.8455028123426,
+          "profit": -370.1544971876574,
+          "roi": -0.3701544971876574,
+          "turnover": 3145.1122235301796,
+          "yield": -0.11769198390389503,
+          "max_drawdown": 0.5103595796755213,
+          "log_growth": -0.46228072330244474,
+          "bet_count": 288,
+          "wins": 89,
+          "losses": 198,
+          "pushes": 1,
+          "average_stake": 10.920528553924235,
+          "max_exposure_fraction": 0.17125672715979534,
+          "sizing_note": "All strategies capped at 2% equity per bet and 20% outstanding.",
+          "ruin_threshold": 50.0,
+          "minimum_equity": 572.1900683955035,
+          "ruined": false,
+          "pending_at_last_decision": 1,
+          "pending_after_settlement": 0,
+          "weekly_bootstrap": {
+            "method": "conditional resampling of fixed realized weekly profit; strategy is not rerun",
+            "resamples": 200,
+            "block_weeks": 1,
+            "roi_low": -0.8932938482221777,
+            "roi_median": -0.3232312093213972,
+            "roi_high": 0.1464742385936467
+          },
+          "two_week_block_bootstrap": {
+            "method": "conditional resampling of fixed realized weekly profit; strategy is not rerun",
+            "resamples": 200,
+            "block_weeks": 2,
+            "roi_low": -0.9128187137908068,
+            "roi_median": -0.3325032954754791,
+            "roi_high": 0.15805608425592974
+          }
+        },
+        "half:cost=0.00": {
+          "strategy": "half",
+          "dataset_availability_kind": "retrospective_assumptions",
+          "initial_bankroll": 1000.0,
+          "ending_bankroll": 694.9290387732218,
+          "profit": -305.0709612267782,
+          "roi": -0.3050709612267782,
+          "turnover": 2273.492824540573,
+          "yield": -0.13418602334424648,
+          "max_drawdown": 0.42146859365695927,
+          "log_growth": -0.36394554111473143,
+          "bet_count": 288,
+          "wins": 89,
+          "losses": 198,
+          "pushes": 1,
+          "average_stake": 7.894072307432546,
+          "max_exposure_fraction": 0.11614284206692187,
+          "sizing_note": "All strategies capped at 2% equity per bet and 20% outstanding.",
+          "ruin_threshold": 50.0,
+          "minimum_equity": 634.7652355880192,
+          "ruined": false,
+          "pending_at_last_decision": 1,
+          "pending_after_settlement": 0,
+          "weekly_bootstrap": {
+            "method": "conditional resampling of fixed realized weekly profit; strategy is not rerun",
+            "resamples": 200,
+            "block_weeks": 1,
+            "roi_low": -0.7353916287939251,
+            "roi_median": -0.26181109276699194,
+            "roi_high": 0.11689239976106773
+          },
+          "two_week_block_bootstrap": {
+            "method": "conditional resampling of fixed realized weekly profit; strategy is not rerun",
+            "resamples": 200,
+            "block_weeks": 2,
+            "roi_low": -0.7281637335317498,
+            "roi_median": -0.2761979566350057,
+            "roi_high": 0.08522409248299084
+          }
+        },
+        "quarter:cost=0.00": {
+          "strategy": "quarter",
+          "dataset_availability_kind": "retrospective_assumptions",
+          "initial_bankroll": 1000.0,
+          "ending_bankroll": 811.4798042021611,
+          "profit": -188.52019579783894,
+          "roi": -0.18852019579783894,
+          "turnover": 1335.8015579510088,
+          "yield": -0.14112889349149346,
+          "max_drawdown": 0.2642831311326692,
+          "log_growth": -0.20889577933389844,
+          "bet_count": 288,
+          "wins": 89,
+          "losses": 198,
+          "pushes": 1,
+          "average_stake": 4.638199853996558,
+          "max_exposure_fraction": 0.06383967383539679,
+          "sizing_note": "All strategies capped at 2% equity per bet and 20% outstanding.",
+          "ruin_threshold": 50.0,
+          "minimum_equity": 767.599892394396,
+          "ruined": false,
+          "pending_at_last_decision": 1,
+          "pending_after_settlement": 0,
+          "weekly_bootstrap": {
+            "method": "conditional resampling of fixed realized weekly profit; strategy is not rerun",
+            "resamples": 200,
+            "block_weeks": 1,
+            "roi_low": -0.4470531207619206,
+            "roi_median": -0.16421996436242853,
+            "roi_high": 0.06549153354296493
+          },
+          "two_week_block_bootstrap": {
+            "method": "conditional resampling of fixed realized weekly profit; strategy is not rerun",
+            "resamples": 200,
+            "block_weeks": 2,
+            "roi_low": -0.4374818881937081,
+            "roi_median": -0.16901561037765697,
+            "roi_high": 0.06485841653926078
+          }
+        },
+        "cash:cost=0.01": {
+          "strategy": "cash",
+          "dataset_availability_kind": "retrospective_assumptions",
+          "initial_bankroll": 1000.0,
+          "ending_bankroll": 1000.0,
+          "profit": 0.0,
+          "roi": 0.0,
+          "turnover": 0,
+          "yield": null,
+          "max_drawdown": 0.0,
+          "log_growth": 0.0,
+          "bet_count": 0,
+          "wins": 0,
+          "losses": 0,
+          "pushes": 0,
+          "average_stake": 0.0,
+          "max_exposure_fraction": 0.0,
+          "sizing_note": "All strategies capped at 2% equity per bet and 20% outstanding.",
+          "ruin_threshold": 50.0,
+          "minimum_equity": 1000.0,
+          "ruined": false,
+          "pending_at_last_decision": 0,
+          "pending_after_settlement": 0,
+          "weekly_bootstrap": {
+            "resamples": 200,
+            "block_weeks": 1,
+            "roi_low": 0.0,
+            "roi_median": 0.0,
+            "roi_high": 0.0
+          },
+          "two_week_block_bootstrap": {
+            "resamples": 200,
+            "block_weeks": 2,
+            "roi_low": 0.0,
+            "roi_median": 0.0,
+            "roi_high": 0.0
+          }
+        },
+        "flat:cost=0.01": {
+          "strategy": "flat",
+          "dataset_availability_kind": "retrospective_assumptions",
+          "initial_bankroll": 1000.0,
+          "ending_bankroll": 738.5445961277412,
+          "profit": -261.4554038722588,
+          "roi": -0.2614554038722588,
+          "turnover": 2150.0223056398213,
+          "yield": -0.12160590296501726,
+          "max_drawdown": 0.3543028005287546,
+          "log_growth": -0.30307379138948065,
+          "bet_count": 255,
+          "wins": 76,
+          "losses": 178,
+          "pushes": 1,
+          "average_stake": 8.431460022116946,
+          "max_exposure_fraction": 0.11000000000000003,
+          "sizing_note": "All strategies capped at 2% equity per bet and 20% outstanding.",
+          "ruin_threshold": 50.0,
+          "minimum_equity": 705.0282061555682,
+          "ruined": false,
+          "pending_at_last_decision": 1,
+          "pending_after_settlement": 0,
+          "weekly_bootstrap": {
+            "method": "conditional resampling of fixed realized weekly profit; strategy is not rerun",
+            "resamples": 200,
+            "block_weeks": 1,
+            "roi_low": -0.574807253032526,
+            "roi_median": -0.229804641012449,
+            "roi_high": 0.04465811694897001
+          },
+          "two_week_block_bootstrap": {
+            "method": "conditional resampling of fixed realized weekly profit; strategy is not rerun",
+            "resamples": 200,
+            "block_weeks": 2,
+            "roi_low": -0.6066312228214554,
+            "roi_median": -0.23496300727228447,
+            "roi_high": 0.08740613076909765
+          }
+        },
+        "full:cost=0.01": {
+          "strategy": "full",
+          "dataset_availability_kind": "retrospective_assumptions",
+          "initial_bankroll": 1000.0,
+          "ending_bankroll": 640.3774424815513,
+          "profit": -359.62255751844873,
+          "roi": -0.35962255751844874,
+          "turnover": 2816.884161398367,
+          "yield": -0.12766678958495892,
+          "max_drawdown": 0.49548939447350276,
+          "log_growth": -0.4456975225874698,
+          "bet_count": 255,
+          "wins": 76,
+          "losses": 178,
+          "pushes": 1,
+          "average_stake": 11.0466045545034,
+          "max_exposure_fraction": 0.14922007397741374,
+          "sizing_note": "All strategies capped at 2% equity per bet and 20% outstanding.",
+          "ruin_threshold": 50.0,
+          "minimum_equity": 581.5552178068523,
+          "ruined": false,
+          "pending_at_last_decision": 1,
+          "pending_after_settlement": 0,
+          "weekly_bootstrap": {
+            "method": "conditional resampling of fixed realized weekly profit; strategy is not rerun",
+            "resamples": 200,
+            "block_weeks": 1,
+            "roi_low": -0.8891569942510386,
+            "roi_median": -0.3221285678487119,
+            "roi_high": 0.16392531816287326
+          },
+          "two_week_block_bootstrap": {
+            "method": "conditional resampling of fixed realized weekly profit; strategy is not rerun",
+            "resamples": 200,
+            "block_weeks": 2,
+            "roi_low": -0.8813340431075471,
+            "roi_median": -0.3271071826401658,
+            "roi_high": 0.16464209106283517
+          }
+        },
+        "half:cost=0.01": {
+          "strategy": "half",
+          "dataset_availability_kind": "retrospective_assumptions",
+          "initial_bankroll": 1000.0,
+          "ending_bankroll": 703.7548987231198,
+          "profit": -296.2451012768802,
+          "roi": -0.2962451012768802,
+          "turnover": 1979.5252059842674,
+          "yield": -0.14965462444292546,
+          "max_drawdown": 0.4027841587372949,
+          "log_growth": -0.35132513866703596,
+          "bet_count": 255,
+          "wins": 76,
+          "losses": 178,
+          "pushes": 1,
+          "average_stake": 7.762843945036343,
+          "max_exposure_fraction": 0.10310081596387212,
+          "sizing_note": "All strategies capped at 2% equity per bet and 20% outstanding.",
+          "ruin_threshold": 50.0,
+          "minimum_equity": 647.2497009591555,
+          "ruined": false,
+          "pending_at_last_decision": 1,
+          "pending_after_settlement": 0,
+          "weekly_bootstrap": {
+            "method": "conditional resampling of fixed realized weekly profit; strategy is not rerun",
+            "resamples": 200,
+            "block_weeks": 1,
+            "roi_low": -0.7076202190956428,
+            "roi_median": -0.24556881607329506,
+            "roi_high": 0.09889984693568867
+          },
+          "two_week_block_bootstrap": {
+            "method": "conditional resampling of fixed realized weekly profit; strategy is not rerun",
+            "resamples": 200,
+            "block_weeks": 2,
+            "roi_low": -0.6568501088631093,
+            "roi_median": -0.2656569931255155,
+            "roi_high": 0.08316624293018855
+          }
+        },
+        "quarter:cost=0.01": {
+          "strategy": "quarter",
+          "dataset_availability_kind": "retrospective_assumptions",
+          "initial_bankroll": 1000.0,
+          "ending_bankroll": 822.794530359109,
+          "profit": -177.205469640891,
+          "roi": -0.177205469640891,
+          "turnover": 1150.447625634739,
+          "yield": -0.15403175745885958,
+          "max_drawdown": 0.2457567160033256,
+          "log_growth": -0.19504876882009609,
+          "bet_count": 255,
+          "wins": 76,
+          "losses": 178,
+          "pushes": 1,
+          "average_stake": 4.511559316214663,
+          "max_exposure_fraction": 0.05606564192655445,
+          "sizing_note": "All strategies capped at 2% equity per bet and 20% outstanding.",
+          "ruin_threshold": 50.0,
+          "minimum_equity": 782.2502255678136,
+          "ruined": false,
+          "pending_at_last_decision": 1,
+          "pending_after_settlement": 0,
+          "weekly_bootstrap": {
+            "method": "conditional resampling of fixed realized weekly profit; strategy is not rerun",
+            "resamples": 200,
+            "block_weeks": 1,
+            "roi_low": -0.4032991919032229,
+            "roi_median": -0.15367945369246022,
+            "roi_high": 0.054080237584188985
+          },
+          "two_week_block_bootstrap": {
+            "method": "conditional resampling of fixed realized weekly profit; strategy is not rerun",
+            "resamples": 200,
+            "block_weeks": 2,
+            "roi_low": -0.3892229565047905,
+            "roi_median": -0.16192169053692337,
+            "roi_high": 0.05579942849721149
+          }
+        },
+        "cash:cost=0.02": {
+          "strategy": "cash",
+          "dataset_availability_kind": "retrospective_assumptions",
+          "initial_bankroll": 1000.0,
+          "ending_bankroll": 1000.0,
+          "profit": 0.0,
+          "roi": 0.0,
+          "turnover": 0,
+          "yield": null,
+          "max_drawdown": 0.0,
+          "log_growth": 0.0,
+          "bet_count": 0,
+          "wins": 0,
+          "losses": 0,
+          "pushes": 0,
+          "average_stake": 0.0,
+          "max_exposure_fraction": 0.0,
+          "sizing_note": "All strategies capped at 2% equity per bet and 20% outstanding.",
+          "ruin_threshold": 50.0,
+          "minimum_equity": 1000.0,
+          "ruined": false,
+          "pending_at_last_decision": 0,
+          "pending_after_settlement": 0,
+          "weekly_bootstrap": {
+            "resamples": 200,
+            "block_weeks": 1,
+            "roi_low": 0.0,
+            "roi_median": 0.0,
+            "roi_high": 0.0
+          },
+          "two_week_block_bootstrap": {
+            "resamples": 200,
+            "block_weeks": 2,
+            "roi_low": 0.0,
+            "roi_median": 0.0,
+            "roi_high": 0.0
+          }
+        },
+        "flat:cost=0.02": {
+          "strategy": "flat",
+          "dataset_availability_kind": "retrospective_assumptions",
+          "initial_bankroll": 1000.0,
+          "ending_bankroll": 708.0028040036098,
+          "profit": -291.99719599639025,
+          "roi": -0.29199719599639024,
+          "turnover": 1932.8506414476597,
+          "yield": -0.15107074997667239,
+          "max_drawdown": 0.3747217476268639,
+          "log_growth": -0.345307224839184,
+          "bet_count": 227,
+          "wins": 65,
+          "losses": 161,
+          "pushes": 1,
+          "average_stake": 8.514760535011716,
+          "max_exposure_fraction": 0.1,
+          "sizing_note": "All strategies capped at 2% equity per bet and 20% outstanding.",
+          "ruin_threshold": 50.0,
+          "minimum_equity": 681.6912033561773,
+          "ruined": false,
+          "pending_at_last_decision": 1,
+          "pending_after_settlement": 0,
+          "weekly_bootstrap": {
+            "method": "conditional resampling of fixed realized weekly profit; strategy is not rerun",
+            "resamples": 200,
+            "block_weeks": 1,
+            "roi_low": -0.5923642282643784,
+            "roi_median": -0.26772973244296994,
+            "roi_high": 0.00868892512417883
+          },
+          "two_week_block_bootstrap": {
+            "method": "conditional resampling of fixed realized weekly profit; strategy is not rerun",
+            "resamples": 200,
+            "block_weeks": 2,
+            "roi_low": -0.6246611122106609,
+            "roi_median": -0.24879286296633935,
+            "roi_high": 0.00659337625178546
+          }
+        },
+        "full:cost=0.02": {
+          "strategy": "full",
+          "dataset_availability_kind": "retrospective_assumptions",
+          "initial_bankroll": 1000.0,
+          "ending_bankroll": 666.3093001874215,
+          "profit": -333.6906998125785,
+          "roi": -0.3336906998125785,
+          "turnover": 2508.0734615609294,
+          "yield": -0.1330466212121642,
+          "max_drawdown": 0.46136298175769036,
+          "log_growth": -0.4060013015530478,
+          "bet_count": 227,
+          "wins": 65,
+          "losses": 161,
+          "pushes": 1,
+          "average_stake": 11.048781768990878,
+          "max_exposure_fraction": 0.1278090999064283,
+          "sizing_note": "All strategies capped at 2% equity per bet and 20% outstanding.",
+          "ruin_threshold": 50.0,
+          "minimum_equity": 607.2716970627175,
+          "ruined": false,
+          "pending_at_last_decision": 1,
+          "pending_after_settlement": 0,
+          "weekly_bootstrap": {
+            "method": "conditional resampling of fixed realized weekly profit; strategy is not rerun",
+            "resamples": 200,
+            "block_weeks": 1,
+            "roi_low": -0.8379433157174458,
+            "roi_median": -0.29068350443250923,
+            "roi_high": 0.17354400456930233
+          },
+          "two_week_block_bootstrap": {
+            "method": "conditional resampling of fixed realized weekly profit; strategy is not rerun",
+            "resamples": 200,
+            "block_weeks": 2,
+            "roi_low": -0.7701164868513365,
+            "roi_median": -0.31641267210740653,
+            "roi_high": 0.1648616456619158
+          }
+        },
+        "half:cost=0.02": {
+          "strategy": "half",
+          "dataset_availability_kind": "retrospective_assumptions",
+          "initial_bankroll": 1000.0,
+          "ending_bankroll": 730.3783363224949,
+          "profit": -269.6216636775051,
+          "roi": -0.2696216636775051,
+          "turnover": 1723.7538613649801,
+          "yield": -0.156415408093126,
+          "max_drawdown": 0.36860862065677547,
+          "log_growth": -0.3141926101597355,
+          "bet_count": 227,
+          "wins": 65,
+          "losses": 161,
+          "pushes": 1,
+          "average_stake": 7.593629345220177,
+          "max_exposure_fraction": 0.09002557574912272,
+          "sizing_note": "All strategies capped at 2% equity per bet and 20% outstanding.",
+          "ruin_threshold": 50.0,
+          "minimum_equity": 676.2608271127656,
+          "ruined": false,
+          "pending_at_last_decision": 1,
+          "pending_after_settlement": 0,
+          "weekly_bootstrap": {
+            "method": "conditional resampling of fixed realized weekly profit; strategy is not rerun",
+            "resamples": 200,
+            "block_weeks": 1,
+            "roi_low": -0.6352456549605512,
+            "roi_median": -0.2332697824556918,
+            "roi_high": 0.11046735043930385
+          },
+          "two_week_block_bootstrap": {
+            "method": "conditional resampling of fixed realized weekly profit; strategy is not rerun",
+            "resamples": 200,
+            "block_weeks": 2,
+            "roi_low": -0.6003438082366829,
+            "roi_median": -0.24308684080021042,
+            "roi_high": 0.10527492245278668
+          }
+        },
+        "quarter:cost=0.02": {
+          "strategy": "quarter",
+          "dataset_availability_kind": "retrospective_assumptions",
+          "initial_bankroll": 1000.0,
+          "ending_bankroll": 842.8895940821088,
+          "profit": -157.11040591789117,
+          "roi": -0.15711040591789116,
+          "turnover": 987.8501176523012,
+          "yield": -0.15904275670005047,
+          "max_drawdown": 0.2193621909751277,
+          "log_growth": -0.170919297431452,
+          "bet_count": 227,
+          "wins": 65,
+          "losses": 161,
+          "pushes": 1,
+          "average_stake": 4.35176263282952,
+          "max_exposure_fraction": 0.048679388311824855,
+          "sizing_note": "All strategies capped at 2% equity per bet and 20% outstanding.",
+          "ruin_threshold": 50.0,
+          "minimum_equity": 805.363697525134,
+          "ruined": false,
+          "pending_at_last_decision": 1,
+          "pending_after_settlement": 0,
+          "weekly_bootstrap": {
+            "method": "conditional resampling of fixed realized weekly profit; strategy is not rerun",
+            "resamples": 200,
+            "block_weeks": 1,
+            "roi_low": -0.3547064109595951,
+            "roi_median": -0.14020830310869103,
+            "roi_high": 0.048662145231095986
+          },
+          "two_week_block_bootstrap": {
+            "method": "conditional resampling of fixed realized weekly profit; strategy is not rerun",
+            "resamples": 200,
+            "block_weeks": 2,
+            "roi_low": -0.3513167707233913,
+            "roi_median": -0.14791253487344014,
+            "roi_high": 0.07007462017585268
+          }
+        },
+        "quarter:probability_shrinkage=0.25": {
+          "strategy": "quarter",
+          "dataset_availability_kind": "retrospective_assumptions",
+          "initial_bankroll": 1000.0,
+          "ending_bankroll": 289.2128388446718,
+          "profit": -710.7871611553282,
+          "roi": -0.7107871611553283,
+          "turnover": 3806.1727616767507,
+          "yield": -0.18674590084613024,
+          "max_drawdown": 0.7803920671996321,
+          "log_growth": -1.240592395337589,
+          "bet_count": 465,
+          "wins": 131,
+          "losses": 333,
+          "pushes": 1,
+          "average_stake": 8.185317767046776,
+          "max_exposure_fraction": 0.2,
+          "sizing_note": "All strategies capped at 2% equity per bet and 20% outstanding.",
+          "ruin_threshold": 50.0,
+          "minimum_equity": 288.37013862853644,
+          "ruined": false,
+          "pending_at_last_decision": 1,
+          "pending_after_settlement": 0
+        }
+      }
+    }
+  },
+  "promotion": "not_authorized",
+  "limitations": [
+    "Archived quote publication times and historical revisions are unverified.",
+    "Retrospective decision is kickoff minus1h; result availability kickoff plus52h.",
+    "Initial protocol described minus5min/plus48h; implementation used minus1h/plus52h before the first holdout run. No subsequent holdout tuning.",
+    "Primary meta-model was named in the root protocol before results; alternatives are diagnostics.",
+    "All Kelly variants share a 2% per-bet and 20% outstanding cap; these are capped variants, not unconstrained Kelly.",
+    "Weekly PnL bootstrap is conditional resampling of this path, not a rerun of the sizing policy or a proven profit confidence interval.",
+    "Paper outcomes do not include limits, execution rejection, taxes, or live price movement."
+  ],
+  "model_metrics": {
+    "2023": {
+      "p_home_constant": {
+        "rows": 285,
+        "brier": 0.24582758900698867,
+        "log_loss": 0.6847797553629024,
+        "auc": 0.5,
+        "accuracy": 0.5649122807017544,
+        "calibration_bins": [
+          {
+            "lower": 0.0,
+            "upper": 0.1,
+            "count": 0,
+            "mean_probability": null,
+            "observed_frequency": null
+          },
+          {
+            "lower": 0.1,
+            "upper": 0.2,
+            "count": 0,
+            "mean_probability": null,
+            "observed_frequency": null
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.3,
+            "count": 0,
+            "mean_probability": null,
+            "observed_frequency": null
+          },
+          {
+            "lower": 0.3,
+            "upper": 0.4,
+            "count": 0,
+            "mean_probability": null,
+            "observed_frequency": null
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.5,
+            "count": 0,
+            "mean_probability": null,
+            "observed_frequency": null
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.6,
+            "count": 285,
+            "mean_probability": 0.5584940883634102,
+            "observed_frequency": 0.5649122807017544
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "count": 0,
+            "mean_probability": null,
+            "observed_frequency": null
+          },
+          {
+            "lower": 0.7,
+            "upper": 0.8,
+            "count": 0,
+            "mean_probability": null,
+            "observed_frequency": null
+          },
+          {
+            "lower": 0.8,
+            "upper": 0.9,
+            "count": 0,
+            "mean_probability": null,
+            "observed_frequency": null
+          },
+          {
+            "lower": 0.9,
+            "upper": 1.0,
+            "count": 0,
+            "mean_probability": null,
+            "observed_frequency": null
+          }
+        ]
+      },
+      "p_logistic_raw": {
+        "rows": 285,
+        "brier": 0.2281461095409122,
+        "log_loss": 0.6480728382855859,
+        "auc": 0.6597375275495894,
+        "accuracy": 0.6350877192982456,
+        "calibration_bins": [
+          {
+            "lower": 0.0,
+            "upper": 0.1,
+            "count": 0,
+            "mean_probability": null,
+            "observed_frequency": null
+          },
+          {
+            "lower": 0.1,
+            "upper": 0.2,
+            "count": 3,
+            "mean_probability": 0.1564606466748449,
+            "observed_frequency": 0.3333333333333333
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.3,
+            "count": 13,
+            "mean_probability": 0.25060737917043535,
+            "observed_frequency": 0.3076923076923077
+          },
+          {
+            "lower": 0.3,
+            "upper": 0.4,
+            "count": 33,
+            "mean_probability": 0.36104868642677884,
+            "observed_frequency": 0.48484848484848486
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.5,
+            "count": 45,
+            "mean_probability": 0.4549762978015842,
+            "observed_frequency": 0.35555555555555557
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.6,
+            "count": 60,
+            "mean_probability": 0.54944610895338,
+            "observed_frequency": 0.5166666666666667
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "count": 69,
+            "mean_probability": 0.6505494775833088,
+            "observed_frequency": 0.7246376811594203
+          },
+          {
+            "lower": 0.7,
+            "upper": 0.8,
+            "count": 45,
+            "mean_probability": 0.7452191476074644,
+            "observed_frequency": 0.6222222222222222
+          },
+          {
+            "lower": 0.8,
+            "upper": 0.9,
+            "count": 17,
+            "mean_probability": 0.8386754689536893,
+            "observed_frequency": 0.8823529411764706
+          },
+          {
+            "lower": 0.9,
+            "upper": 1.0,
+            "count": 0,
+            "mean_probability": null,
+            "observed_frequency": null
+          }
+        ]
+      },
+      "p_lightgbm_raw": {
+        "rows": 285,
+        "brier": 0.2359093449453937,
+        "log_loss": 0.6675550764490907,
+        "auc": 0.6407032658785814,
+        "accuracy": 0.6175438596491228,
+        "calibration_bins": [
+          {
+            "lower": 0.0,
+            "upper": 0.1,
+            "count": 0,
+            "mean_probability": null,
+            "observed_frequency": null
+          },
+          {
+            "lower": 0.1,
+            "upper": 0.2,
+            "count": 7,
+            "mean_probability": 0.164506839750551,
+            "observed_frequency": 0.42857142857142855
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.3,
+            "count": 12,
+            "mean_probability": 0.2533553380269129,
+            "observed_frequency": 0.3333333333333333
+          },
+          {
+            "lower": 0.3,
+            "upper": 0.4,
+            "count": 23,
+            "mean_probability": 0.34969042193255684,
+            "observed_frequency": 0.5217391304347826
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.5,
+            "count": 47,
+            "mean_probability": 0.4474749544971838,
+            "observed_frequency": 0.3829787234042553
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.6,
+            "count": 65,
+            "mean_probability": 0.544691645159173,
+            "observed_frequency": 0.49230769230769234
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "count": 68,
+            "mean_probability": 0.6541634052641087,
+            "observed_frequency": 0.6911764705882353
+          },
+          {
+            "lower": 0.7,
+            "upper": 0.8,
+            "count": 38,
+            "mean_probability": 0.7469510740707466,
+            "observed_frequency": 0.7368421052631579
+          },
+          {
+            "lower": 0.8,
+            "upper": 0.9,
+            "count": 23,
+            "mean_probability": 0.845034089155078,
+            "observed_frequency": 0.6521739130434783
+          },
+          {
+            "lower": 0.9,
+            "upper": 1.0,
+            "count": 2,
+            "mean_probability": 0.9042947183541001,
+            "observed_frequency": 1.0
+          }
+        ]
+      },
+      "p_logistic": {
+        "rows": 285,
+        "brier": 0.2276505175588748,
+        "log_loss": 0.6466012216085951,
+        "auc": 0.6597375275495894,
+        "accuracy": 0.6210526315789474,
+        "calibration_bins": [
+          {
+            "lower": 0.0,
+            "upper": 0.1,
+            "count": 0,
+            "mean_probability": null,
+            "observed_frequency": null
+          },
+          {
+            "lower": 0.1,
+            "upper": 0.2,
+            "count": 2,
+            "mean_probability": 0.18759222333182646,
+            "observed_frequency": 0.5
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.3,
+            "count": 7,
+            "mean_probability": 0.25363664470135183,
+            "observed_frequency": 0.2857142857142857
+          },
+          {
+            "lower": 0.3,
+            "upper": 0.4,
+            "count": 27,
+            "mean_probability": 0.3635273924755391,
+            "observed_frequency": 0.4074074074074074
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.5,
+            "count": 50,
+            "mean_probability": 0.45103113235410064,
+            "observed_frequency": 0.42
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.6,
+            "count": 71,
+            "mean_probability": 0.5489471449692962,
+            "observed_frequency": 0.5070422535211268
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "count": 79,
+            "mean_probability": 0.6486287712801847,
+            "observed_frequency": 0.6962025316455697
+          },
+          {
+            "lower": 0.7,
+            "upper": 0.8,
+            "count": 40,
+            "mean_probability": 0.7439490101275034,
+            "observed_frequency": 0.65
+          },
+          {
+            "lower": 0.8,
+            "upper": 0.9,
+            "count": 9,
+            "mean_probability": 0.8242530536713168,
+            "observed_frequency": 1.0
+          },
+          {
+            "lower": 0.9,
+            "upper": 1.0,
+            "count": 0,
+            "mean_probability": null,
+            "observed_frequency": null
+          }
+        ]
+      },
+      "p_lightgbm": {
+        "rows": 285,
+        "brier": 0.2333350271114405,
+        "log_loss": 0.6593181348588973,
+        "auc": 0.6407032658785814,
+        "accuracy": 0.6105263157894737,
+        "calibration_bins": [
+          {
+            "lower": 0.0,
+            "upper": 0.1,
+            "count": 0,
+            "mean_probability": null,
+            "observed_frequency": null
+          },
+          {
+            "lower": 0.1,
+            "upper": 0.2,
+            "count": 0,
+            "mean_probability": null,
+            "observed_frequency": null
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.3,
+            "count": 8,
+            "mean_probability": 0.25530405113450805,
+            "observed_frequency": 0.375
+          },
+          {
+            "lower": 0.3,
+            "upper": 0.4,
+            "count": 21,
+            "mean_probability": 0.35699282755181533,
+            "observed_frequency": 0.5238095238095238
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.5,
+            "count": 52,
+            "mean_probability": 0.4599255734254228,
+            "observed_frequency": 0.38461538461538464
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.6,
+            "count": 83,
+            "mean_probability": 0.5499318834027238,
+            "observed_frequency": 0.4819277108433735
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "count": 76,
+            "mean_probability": 0.6427414668333317,
+            "observed_frequency": 0.6973684210526315
+          },
+          {
+            "lower": 0.7,
+            "upper": 0.8,
+            "count": 35,
+            "mean_probability": 0.7388678146670948,
+            "observed_frequency": 0.7142857142857143
+          },
+          {
+            "lower": 0.8,
+            "upper": 0.9,
+            "count": 10,
+            "mean_probability": 0.8206569411843592,
+            "observed_frequency": 0.9
+          },
+          {
+            "lower": 0.9,
+            "upper": 1.0,
+            "count": 0,
+            "mean_probability": null,
+            "observed_frequency": null
+          }
+        ]
+      },
+      "p_market_power": {
+        "rows": 285,
+        "brier": 0.21890354754717975,
+        "log_loss": 0.6278008058881364,
+        "auc": 0.691469645361651,
+        "accuracy": 0.6701754385964912,
+        "calibration_bins": [
+          {
+            "lower": 0.0,
+            "upper": 0.1,
+            "count": 1,
+            "mean_probability": 0.0980336245754476,
+            "observed_frequency": 0.0
+          },
+          {
+            "lower": 0.1,
+            "upper": 0.2,
+            "count": 12,
+            "mean_probability": 0.16320625206392206,
+            "observed_frequency": 0.16666666666666666
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.3,
+            "count": 11,
+            "mean_probability": 0.2603196014486871,
+            "observed_frequency": 0.5454545454545454
+          },
+          {
+            "lower": 0.3,
+            "upper": 0.4,
+            "count": 30,
+            "mean_probability": 0.3563462122767095,
+            "observed_frequency": 0.23333333333333334
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.5,
+            "count": 54,
+            "mean_probability": 0.4384415807491146,
+            "observed_frequency": 0.4444444444444444
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.6,
+            "count": 54,
+            "mean_probability": 0.5621242251205923,
+            "observed_frequency": 0.6296296296296297
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "count": 57,
+            "mean_probability": 0.6472480417754256,
+            "observed_frequency": 0.6666666666666666
+          },
+          {
+            "lower": 0.7,
+            "upper": 0.8,
+            "count": 36,
+            "mean_probability": 0.7495036158312762,
+            "observed_frequency": 0.6666666666666666
+          },
+          {
+            "lower": 0.8,
+            "upper": 0.9,
+            "count": 24,
+            "mean_probability": 0.8410354240835195,
+            "observed_frequency": 0.8333333333333334
+          },
+          {
+            "lower": 0.9,
+            "upper": 1.0,
+            "count": 6,
+            "mean_probability": 0.9149637706789672,
+            "observed_frequency": 1.0
+          }
+        ]
+      },
+      "p_market_shin": {
+        "rows": 285,
+        "brier": 0.21877357058586971,
+        "log_loss": 0.6273953273898284,
+        "auc": 0.691469645361651,
+        "accuracy": 0.6701754385964912,
+        "calibration_bins": [
+          {
+            "lower": 0.0,
+            "upper": 0.1,
+            "count": 0,
+            "mean_probability": null,
+            "observed_frequency": null
+          },
+          {
+            "lower": 0.1,
+            "upper": 0.2,
+            "count": 12,
+            "mean_probability": 0.16311626778705346,
+            "observed_frequency": 0.16666666666666666
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.3,
+            "count": 11,
+            "mean_probability": 0.2564180964891894,
+            "observed_frequency": 0.5454545454545454
+          },
+          {
+            "lower": 0.3,
+            "upper": 0.4,
+            "count": 31,
+            "mean_probability": 0.3574610737865092,
+            "observed_frequency": 0.22580645161290322
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.5,
+            "count": 54,
+            "mean_probability": 0.43967988717084006,
+            "observed_frequency": 0.4444444444444444
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.6,
+            "count": 54,
+            "mean_probability": 0.5608665808669543,
+            "observed_frequency": 0.6296296296296297
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "count": 60,
+            "mean_probability": 0.6469328139843145,
+            "observed_frequency": 0.65
+          },
+          {
+            "lower": 0.7,
+            "upper": 0.8,
+            "count": 39,
+            "mean_probability": 0.7556438338750083,
+            "observed_frequency": 0.7435897435897436
+          },
+          {
+            "lower": 0.8,
+            "upper": 0.9,
+            "count": 21,
+            "mean_probability": 0.8526560799416287,
+            "observed_frequency": 0.8095238095238095
+          },
+          {
+            "lower": 0.9,
+            "upper": 1.0,
+            "count": 3,
+            "mean_probability": 0.9136786416198183,
+            "observed_frequency": 1.0
+          }
+        ]
+      },
+      "matched_market_rows": {
+        "p_home_constant": {
+          "rows": 285,
+          "brier": 0.24582758900698867,
+          "log_loss": 0.6847797553629024,
+          "auc": 0.5,
+          "accuracy": 0.5649122807017544,
+          "calibration_bins": [
+            {
+              "lower": 0.0,
+              "upper": 0.1,
+              "count": 0,
+              "mean_probability": null,
+              "observed_frequency": null
+            },
+            {
+              "lower": 0.1,
+              "upper": 0.2,
+              "count": 0,
+              "mean_probability": null,
+              "observed_frequency": null
+            },
+            {
+              "lower": 0.2,
+              "upper": 0.3,
+              "count": 0,
+              "mean_probability": null,
+              "observed_frequency": null
+            },
+            {
+              "lower": 0.3,
+              "upper": 0.4,
+              "count": 0,
+              "mean_probability": null,
+              "observed_frequency": null
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.5,
+              "count": 0,
+              "mean_probability": null,
+              "observed_frequency": null
+            },
+            {
+              "lower": 0.5,
+              "upper": 0.6,
+              "count": 285,
+              "mean_probability": 0.5584940883634102,
+              "observed_frequency": 0.5649122807017544
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "count": 0,
+              "mean_probability": null,
+              "observed_frequency": null
+            },
+            {
+              "lower": 0.7,
+              "upper": 0.8,
+              "count": 0,
+              "mean_probability": null,
+              "observed_frequency": null
+            },
+            {
+              "lower": 0.8,
+              "upper": 0.9,
+              "count": 0,
+              "mean_probability": null,
+              "observed_frequency": null
+            },
+            {
+              "lower": 0.9,
+              "upper": 1.0,
+              "count": 0,
+              "mean_probability": null,
+              "observed_frequency": null
+            }
+          ]
+        },
+        "p_logistic": {
+          "rows": 285,
+          "brier": 0.2276505175588748,
+          "log_loss": 0.6466012216085951,
+          "auc": 0.6597375275495894,
+          "accuracy": 0.6210526315789474,
+          "calibration_bins": [
+            {
+              "lower": 0.0,
+              "upper": 0.1,
+              "count": 0,
+              "mean_probability": null,
+              "observed_frequency": null
+            },
+            {
+              "lower": 0.1,
+              "upper": 0.2,
+              "count": 2,
+              "mean_probability": 0.18759222333182646,
+              "observed_frequency": 0.5
+            },
+            {
+              "lower": 0.2,
+              "upper": 0.3,
+              "count": 7,
+              "mean_probability": 0.25363664470135183,
+              "observed_frequency": 0.2857142857142857
+            },
+            {
+              "lower": 0.3,
+              "upper": 0.4,
+              "count": 27,
+              "mean_probability": 0.3635273924755391,
+              "observed_frequency": 0.4074074074074074
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.5,
+              "count": 50,
+              "mean_probability": 0.45103113235410064,
+              "observed_frequency": 0.42
+            },
+            {
+              "lower": 0.5,
+              "upper": 0.6,
+              "count": 71,
+              "mean_probability": 0.5489471449692962,
+              "observed_frequency": 0.5070422535211268
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "count": 79,
+              "mean_probability": 0.6486287712801847,
+              "observed_frequency": 0.6962025316455697
+            },
+            {
+              "lower": 0.7,
+              "upper": 0.8,
+              "count": 40,
+              "mean_probability": 0.7439490101275034,
+              "observed_frequency": 0.65
+            },
+            {
+              "lower": 0.8,
+              "upper": 0.9,
+              "count": 9,
+              "mean_probability": 0.8242530536713168,
+              "observed_frequency": 1.0
+            },
+            {
+              "lower": 0.9,
+              "upper": 1.0,
+              "count": 0,
+              "mean_probability": null,
+              "observed_frequency": null
+            }
+          ]
+        },
+        "p_lightgbm": {
+          "rows": 285,
+          "brier": 0.2333350271114405,
+          "log_loss": 0.6593181348588973,
+          "auc": 0.6407032658785814,
+          "accuracy": 0.6105263157894737,
+          "calibration_bins": [
+            {
+              "lower": 0.0,
+              "upper": 0.1,
+              "count": 0,
+              "mean_probability": null,
+              "observed_frequency": null
+            },
+            {
+              "lower": 0.1,
+              "upper": 0.2,
+              "count": 0,
+              "mean_probability": null,
+              "observed_frequency": null
+            },
+            {
+              "lower": 0.2,
+              "upper": 0.3,
+              "count": 8,
+              "mean_probability": 0.25530405113450805,
+              "observed_frequency": 0.375
+            },
+            {
+              "lower": 0.3,
+              "upper": 0.4,
+              "count": 21,
+              "mean_probability": 0.35699282755181533,
+              "observed_frequency": 0.5238095238095238
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.5,
+              "count": 52,
+              "mean_probability": 0.4599255734254228,
+              "observed_frequency": 0.38461538461538464
+            },
+            {
+              "lower": 0.5,
+              "upper": 0.6,
+              "count": 83,
+              "mean_probability": 0.5499318834027238,
+              "observed_frequency": 0.4819277108433735
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "count": 76,
+              "mean_probability": 0.6427414668333317,
+              "observed_frequency": 0.6973684210526315
+            },
+            {
+              "lower": 0.7,
+              "upper": 0.8,
+              "count": 35,
+              "mean_probability": 0.7388678146670948,
+              "observed_frequency": 0.7142857142857143
+            },
+            {
+              "lower": 0.8,
+              "upper": 0.9,
+              "count": 10,
+              "mean_probability": 0.8206569411843592,
+              "observed_frequency": 0.9
+            },
+            {
+              "lower": 0.9,
+              "upper": 1.0,
+              "count": 0,
+              "mean_probability": null,
+              "observed_frequency": null
+            }
+          ]
+        },
+        "p_market_power": {
+          "rows": 285,
+          "brier": 0.21890354754717975,
+          "log_loss": 0.6278008058881364,
+          "auc": 0.691469645361651,
+          "accuracy": 0.6701754385964912,
+          "calibration_bins": [
+            {
+              "lower": 0.0,
+              "upper": 0.1,
+              "count": 1,
+              "mean_probability": 0.0980336245754476,
+              "observed_frequency": 0.0
+            },
+            {
+              "lower": 0.1,
+              "upper": 0.2,
+              "count": 12,
+              "mean_probability": 0.16320625206392206,
+              "observed_frequency": 0.16666666666666666
+            },
+            {
+              "lower": 0.2,
+              "upper": 0.3,
+              "count": 11,
+              "mean_probability": 0.2603196014486871,
+              "observed_frequency": 0.5454545454545454
+            },
+            {
+              "lower": 0.3,
+              "upper": 0.4,
+              "count": 30,
+              "mean_probability": 0.3563462122767095,
+              "observed_frequency": 0.23333333333333334
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.5,
+              "count": 54,
+              "mean_probability": 0.4384415807491146,
+              "observed_frequency": 0.4444444444444444
+            },
+            {
+              "lower": 0.5,
+              "upper": 0.6,
+              "count": 54,
+              "mean_probability": 0.5621242251205923,
+              "observed_frequency": 0.6296296296296297
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "count": 57,
+              "mean_probability": 0.6472480417754256,
+              "observed_frequency": 0.6666666666666666
+            },
+            {
+              "lower": 0.7,
+              "upper": 0.8,
+              "count": 36,
+              "mean_probability": 0.7495036158312762,
+              "observed_frequency": 0.6666666666666666
+            },
+            {
+              "lower": 0.8,
+              "upper": 0.9,
+              "count": 24,
+              "mean_probability": 0.8410354240835195,
+              "observed_frequency": 0.8333333333333334
+            },
+            {
+              "lower": 0.9,
+              "upper": 1.0,
+              "count": 6,
+              "mean_probability": 0.9149637706789672,
+              "observed_frequency": 1.0
+            }
+          ]
+        }
+      }
+    },
+    "2024": {
+      "p_home_constant": {
+        "rows": 285,
+        "brier": 0.24788001316009067,
+        "log_loss": 0.6889034856043469,
+        "auc": 0.5,
+        "accuracy": 0.5473684210526316,
+        "calibration_bins": [
+          {
+            "lower": 0.0,
+            "upper": 0.1,
+            "count": 0,
+            "mean_probability": null,
+            "observed_frequency": null
+          },
+          {
+            "lower": 0.1,
+            "upper": 0.2,
+            "count": 0,
+            "mean_probability": null,
+            "observed_frequency": null
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.3,
+            "count": 0,
+            "mean_probability": null,
+            "observed_frequency": null
+          },
+          {
+            "lower": 0.3,
+            "upper": 0.4,
+            "count": 0,
+            "mean_probability": null,
+            "observed_frequency": null
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.5,
+            "count": 0,
+            "mean_probability": null,
+            "observed_frequency": null
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.6,
+            "count": 285,
+            "mean_probability": 0.5584940883634102,
+            "observed_frequency": 0.5473684210526316
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "count": 0,
+            "mean_probability": null,
+            "observed_frequency": null
+          },
+          {
+            "lower": 0.7,
+            "upper": 0.8,
+            "count": 0,
+            "mean_probability": null,
+            "observed_frequency": null
+          },
+          {
+            "lower": 0.8,
+            "upper": 0.9,
+            "count": 0,
+            "mean_probability": null,
+            "observed_frequency": null
+          },
+          {
+            "lower": 0.9,
+            "upper": 1.0,
+            "count": 0,
+            "mean_probability": null,
+            "observed_frequency": null
+          }
+        ]
+      },
+      "p_logistic_raw": {
+        "rows": 285,
+        "brier": 0.21561468178995338,
+        "log_loss": 0.6210239170131818,
+        "auc": 0.7157125819916519,
+        "accuracy": 0.6701754385964912,
+        "calibration_bins": [
+          {
+            "lower": 0.0,
+            "upper": 0.1,
+            "count": 0,
+            "mean_probability": null,
+            "observed_frequency": null
+          },
+          {
+            "lower": 0.1,
+            "upper": 0.2,
+            "count": 4,
+            "mean_probability": 0.15793243277086555,
+            "observed_frequency": 0.25
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.3,
+            "count": 11,
+            "mean_probability": 0.2646508125132384,
+            "observed_frequency": 0.36363636363636365
+          },
+          {
+            "lower": 0.3,
+            "upper": 0.4,
+            "count": 43,
+            "mean_probability": 0.3503923911906883,
+            "observed_frequency": 0.3953488372093023
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.5,
+            "count": 53,
+            "mean_probability": 0.4528657997958353,
+            "observed_frequency": 0.3018867924528302
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.6,
+            "count": 50,
+            "mean_probability": 0.5539949407679459,
+            "observed_frequency": 0.54
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "count": 57,
+            "mean_probability": 0.6453693372249106,
+            "observed_frequency": 0.6666666666666666
+          },
+          {
+            "lower": 0.7,
+            "upper": 0.8,
+            "count": 42,
+            "mean_probability": 0.7407597949572929,
+            "observed_frequency": 0.7142857142857143
+          },
+          {
+            "lower": 0.8,
+            "upper": 0.9,
+            "count": 23,
+            "mean_probability": 0.8394918889283467,
+            "observed_frequency": 0.9130434782608695
+          },
+          {
+            "lower": 0.9,
+            "upper": 1.0,
+            "count": 2,
+            "mean_probability": 0.9147857037099616,
+            "observed_frequency": 1.0
+          }
+        ]
+      },
+      "p_lightgbm_raw": {
+        "rows": 285,
+        "brier": 0.21778738358738425,
+        "log_loss": 0.6277875838240438,
+        "auc": 0.7061717352415028,
+        "accuracy": 0.6701754385964912,
+        "calibration_bins": [
+          {
+            "lower": 0.0,
+            "upper": 0.1,
+            "count": 0,
+            "mean_probability": null,
+            "observed_frequency": null
+          },
+          {
+            "lower": 0.1,
+            "upper": 0.2,
+            "count": 1,
+            "mean_probability": 0.19849166154102948,
+            "observed_frequency": 1.0
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.3,
+            "count": 23,
+            "mean_probability": 0.2584756209759881,
+            "observed_frequency": 0.2608695652173913
+          },
+          {
+            "lower": 0.3,
+            "upper": 0.4,
+            "count": 42,
+            "mean_probability": 0.36244519798595737,
+            "observed_frequency": 0.3333333333333333
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.5,
+            "count": 45,
+            "mean_probability": 0.4469734650573176,
+            "observed_frequency": 0.37777777777777777
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.6,
+            "count": 52,
+            "mean_probability": 0.5524752055069713,
+            "observed_frequency": 0.5192307692307693
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "count": 53,
+            "mean_probability": 0.6426171222601204,
+            "observed_frequency": 0.7358490566037735
+          },
+          {
+            "lower": 0.7,
+            "upper": 0.8,
+            "count": 35,
+            "mean_probability": 0.7449639582918439,
+            "observed_frequency": 0.7142857142857143
+          },
+          {
+            "lower": 0.8,
+            "upper": 0.9,
+            "count": 29,
+            "mean_probability": 0.8473225057368086,
+            "observed_frequency": 0.7931034482758621
+          },
+          {
+            "lower": 0.9,
+            "upper": 1.0,
+            "count": 5,
+            "mean_probability": 0.9119788918013685,
+            "observed_frequency": 0.8
+          }
+        ]
+      },
+      "p_logistic": {
+        "rows": 285,
+        "brier": 0.21684434449251566,
+        "log_loss": 0.6234138265553162,
+        "auc": 0.7157125819916519,
+        "accuracy": 0.6701754385964912,
+        "calibration_bins": [
+          {
+            "lower": 0.0,
+            "upper": 0.1,
+            "count": 0,
+            "mean_probability": null,
+            "observed_frequency": null
+          },
+          {
+            "lower": 0.1,
+            "upper": 0.2,
+            "count": 2,
+            "mean_probability": 0.1714761140654083,
+            "observed_frequency": 0.5
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.3,
+            "count": 7,
+            "mean_probability": 0.2649998000630473,
+            "observed_frequency": 0.2857142857142857
+          },
+          {
+            "lower": 0.3,
+            "upper": 0.4,
+            "count": 34,
+            "mean_probability": 0.35980628408635074,
+            "observed_frequency": 0.38235294117647056
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.5,
+            "count": 62,
+            "mean_probability": 0.4529620511568383,
+            "observed_frequency": 0.3064516129032258
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.6,
+            "count": 58,
+            "mean_probability": 0.551955065105858,
+            "observed_frequency": 0.5344827586206896
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "count": 69,
+            "mean_probability": 0.6466010666571047,
+            "observed_frequency": 0.6811594202898551
+          },
+          {
+            "lower": 0.7,
+            "upper": 0.8,
+            "count": 38,
+            "mean_probability": 0.7431230780512588,
+            "observed_frequency": 0.7894736842105263
+          },
+          {
+            "lower": 0.8,
+            "upper": 0.9,
+            "count": 15,
+            "mean_probability": 0.8372123070479333,
+            "observed_frequency": 0.8666666666666667
+          },
+          {
+            "lower": 0.9,
+            "upper": 1.0,
+            "count": 0,
+            "mean_probability": null,
+            "observed_frequency": null
+          }
+        ]
+      },
+      "p_lightgbm": {
+        "rows": 285,
+        "brier": 0.21961548578309076,
+        "log_loss": 0.6302650920205498,
+        "auc": 0.7061717352415028,
+        "accuracy": 0.6631578947368421,
+        "calibration_bins": [
+          {
+            "lower": 0.0,
+            "upper": 0.1,
+            "count": 0,
+            "mean_probability": null,
+            "observed_frequency": null
+          },
+          {
+            "lower": 0.1,
+            "upper": 0.2,
+            "count": 0,
+            "mean_probability": null,
+            "observed_frequency": null
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.3,
+            "count": 3,
+            "mean_probability": 0.2906217611018176,
+            "observed_frequency": 0.3333333333333333
+          },
+          {
+            "lower": 0.3,
+            "upper": 0.4,
+            "count": 32,
+            "mean_probability": 0.35586358848490407,
+            "observed_frequency": 0.3125
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.5,
+            "count": 68,
+            "mean_probability": 0.4504278910431973,
+            "observed_frequency": 0.35294117647058826
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.6,
+            "count": 74,
+            "mean_probability": 0.5564156182249979,
+            "observed_frequency": 0.5540540540540541
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "count": 60,
+            "mean_probability": 0.6457081174402971,
+            "observed_frequency": 0.7166666666666667
+          },
+          {
+            "lower": 0.7,
+            "upper": 0.8,
+            "count": 33,
+            "mean_probability": 0.7478305751585675,
+            "observed_frequency": 0.7272727272727273
+          },
+          {
+            "lower": 0.8,
+            "upper": 0.9,
+            "count": 15,
+            "mean_probability": 0.8276618790501671,
+            "observed_frequency": 0.8666666666666667
+          },
+          {
+            "lower": 0.9,
+            "upper": 1.0,
+            "count": 0,
+            "mean_probability": null,
+            "observed_frequency": null
+          }
+        ]
+      },
+      "p_meta": {
+        "rows": 285,
+        "brier": 0.20299598967946178,
+        "log_loss": 0.5934664320964999,
+        "auc": 0.7542735042735043,
+        "accuracy": 0.712280701754386,
+        "calibration_bins": [
+          {
+            "lower": 0.0,
+            "upper": 0.1,
+            "count": 1,
+            "mean_probability": 0.0954080315325182,
+            "observed_frequency": 0.0
+          },
+          {
+            "lower": 0.1,
+            "upper": 0.2,
+            "count": 1,
+            "mean_probability": 0.17883144841255588,
+            "observed_frequency": 0.0
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.3,
+            "count": 11,
+            "mean_probability": 0.26925533634654036,
+            "observed_frequency": 0.18181818181818182
+          },
+          {
+            "lower": 0.3,
+            "upper": 0.4,
+            "count": 41,
+            "mean_probability": 0.35121486539369917,
+            "observed_frequency": 0.2682926829268293
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.5,
+            "count": 49,
+            "mean_probability": 0.44437241087358237,
+            "observed_frequency": 0.30612244897959184
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.6,
+            "count": 63,
+            "mean_probability": 0.5572928277169223,
+            "observed_frequency": 0.5873015873015873
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "count": 58,
+            "mean_probability": 0.6521962990662691,
+            "observed_frequency": 0.7413793103448276
+          },
+          {
+            "lower": 0.7,
+            "upper": 0.8,
+            "count": 50,
+            "mean_probability": 0.7482434067914983,
+            "observed_frequency": 0.76
+          },
+          {
+            "lower": 0.8,
+            "upper": 0.9,
+            "count": 10,
+            "mean_probability": 0.8506291563190788,
+            "observed_frequency": 0.9
+          },
+          {
+            "lower": 0.9,
+            "upper": 1.0,
+            "count": 1,
+            "mean_probability": 0.9282858556924012,
+            "observed_frequency": 1.0
+          }
+        ]
+      },
+      "p_market_power": {
+        "rows": 285,
+        "brier": 0.2000271929525767,
+        "log_loss": 0.5867321436731934,
+        "auc": 0.7567580997813557,
+        "accuracy": 0.7087719298245614,
+        "calibration_bins": [
+          {
+            "lower": 0.0,
+            "upper": 0.1,
+            "count": 1,
+            "mean_probability": 0.061086221034362835,
+            "observed_frequency": 0.0
+          },
+          {
+            "lower": 0.1,
+            "upper": 0.2,
+            "count": 2,
+            "mean_probability": 0.16855969746052818,
+            "observed_frequency": 0.0
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.3,
+            "count": 26,
+            "mean_probability": 0.25458418651307135,
+            "observed_frequency": 0.23076923076923078
+          },
+          {
+            "lower": 0.3,
+            "upper": 0.4,
+            "count": 43,
+            "mean_probability": 0.35210405348537965,
+            "observed_frequency": 0.23255813953488372
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.5,
+            "count": 42,
+            "mean_probability": 0.44741459897965463,
+            "observed_frequency": 0.42857142857142855
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.6,
+            "count": 54,
+            "mean_probability": 0.5626020096572413,
+            "observed_frequency": 0.5740740740740741
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "count": 44,
+            "mean_probability": 0.6512717019114063,
+            "observed_frequency": 0.7954545454545454
+          },
+          {
+            "lower": 0.7,
+            "upper": 0.8,
+            "count": 50,
+            "mean_probability": 0.7482797362343366,
+            "observed_frequency": 0.72
+          },
+          {
+            "lower": 0.8,
+            "upper": 0.9,
+            "count": 20,
+            "mean_probability": 0.8444397485626205,
+            "observed_frequency": 0.85
+          },
+          {
+            "lower": 0.9,
+            "upper": 1.0,
+            "count": 3,
+            "mean_probability": 0.9201488476062029,
+            "observed_frequency": 1.0
+          }
+        ]
+      },
+      "p_market_shin": {
+        "rows": 285,
+        "brier": 0.20032287934237689,
+        "log_loss": 0.5875356043222358,
+        "auc": 0.7567580997813557,
+        "accuracy": 0.7087719298245614,
+        "calibration_bins": [
+          {
+            "lower": 0.0,
+            "upper": 0.1,
+            "count": 1,
+            "mean_probability": 0.07177033492819088,
+            "observed_frequency": 0.0
+          },
+          {
+            "lower": 0.1,
+            "upper": 0.2,
+            "count": 1,
+            "mean_probability": 0.14583333333332787,
+            "observed_frequency": 0.0
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.3,
+            "count": 25,
+            "mean_probability": 0.25437848167968874,
+            "observed_frequency": 0.2
+          },
+          {
+            "lower": 0.3,
+            "upper": 0.4,
+            "count": 45,
+            "mean_probability": 0.3527416759051526,
+            "observed_frequency": 0.24444444444444444
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.5,
+            "count": 42,
+            "mean_probability": 0.44848243222382694,
+            "observed_frequency": 0.42857142857142855
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.6,
+            "count": 54,
+            "mean_probability": 0.5613421173919092,
+            "observed_frequency": 0.5740740740740741
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "count": 47,
+            "mean_probability": 0.651394964006244,
+            "observed_frequency": 0.8085106382978723
+          },
+          {
+            "lower": 0.7,
+            "upper": 0.8,
+            "count": 48,
+            "mean_probability": 0.7468437715789124,
+            "observed_frequency": 0.6875
+          },
+          {
+            "lower": 0.8,
+            "upper": 0.9,
+            "count": 21,
+            "mean_probability": 0.8437112315774926,
+            "observed_frequency": 0.9047619047619048
+          },
+          {
+            "lower": 0.9,
+            "upper": 1.0,
+            "count": 1,
+            "mean_probability": 0.9415384615384615,
+            "observed_frequency": 1.0
+          }
+        ]
+      },
+      "matched_market_rows": {
+        "p_home_constant": {
+          "rows": 285,
+          "brier": 0.24788001316009067,
+          "log_loss": 0.6889034856043469,
+          "auc": 0.5,
+          "accuracy": 0.5473684210526316,
+          "calibration_bins": [
+            {
+              "lower": 0.0,
+              "upper": 0.1,
+              "count": 0,
+              "mean_probability": null,
+              "observed_frequency": null
+            },
+            {
+              "lower": 0.1,
+              "upper": 0.2,
+              "count": 0,
+              "mean_probability": null,
+              "observed_frequency": null
+            },
+            {
+              "lower": 0.2,
+              "upper": 0.3,
+              "count": 0,
+              "mean_probability": null,
+              "observed_frequency": null
+            },
+            {
+              "lower": 0.3,
+              "upper": 0.4,
+              "count": 0,
+              "mean_probability": null,
+              "observed_frequency": null
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.5,
+              "count": 0,
+              "mean_probability": null,
+              "observed_frequency": null
+            },
+            {
+              "lower": 0.5,
+              "upper": 0.6,
+              "count": 285,
+              "mean_probability": 0.5584940883634102,
+              "observed_frequency": 0.5473684210526316
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "count": 0,
+              "mean_probability": null,
+              "observed_frequency": null
+            },
+            {
+              "lower": 0.7,
+              "upper": 0.8,
+              "count": 0,
+              "mean_probability": null,
+              "observed_frequency": null
+            },
+            {
+              "lower": 0.8,
+              "upper": 0.9,
+              "count": 0,
+              "mean_probability": null,
+              "observed_frequency": null
+            },
+            {
+              "lower": 0.9,
+              "upper": 1.0,
+              "count": 0,
+              "mean_probability": null,
+              "observed_frequency": null
+            }
+          ]
+        },
+        "p_logistic": {
+          "rows": 285,
+          "brier": 0.21684434449251566,
+          "log_loss": 0.6234138265553162,
+          "auc": 0.7157125819916519,
+          "accuracy": 0.6701754385964912,
+          "calibration_bins": [
+            {
+              "lower": 0.0,
+              "upper": 0.1,
+              "count": 0,
+              "mean_probability": null,
+              "observed_frequency": null
+            },
+            {
+              "lower": 0.1,
+              "upper": 0.2,
+              "count": 2,
+              "mean_probability": 0.1714761140654083,
+              "observed_frequency": 0.5
+            },
+            {
+              "lower": 0.2,
+              "upper": 0.3,
+              "count": 7,
+              "mean_probability": 0.2649998000630473,
+              "observed_frequency": 0.2857142857142857
+            },
+            {
+              "lower": 0.3,
+              "upper": 0.4,
+              "count": 34,
+              "mean_probability": 0.35980628408635074,
+              "observed_frequency": 0.38235294117647056
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.5,
+              "count": 62,
+              "mean_probability": 0.4529620511568383,
+              "observed_frequency": 0.3064516129032258
+            },
+            {
+              "lower": 0.5,
+              "upper": 0.6,
+              "count": 58,
+              "mean_probability": 0.551955065105858,
+              "observed_frequency": 0.5344827586206896
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "count": 69,
+              "mean_probability": 0.6466010666571047,
+              "observed_frequency": 0.6811594202898551
+            },
+            {
+              "lower": 0.7,
+              "upper": 0.8,
+              "count": 38,
+              "mean_probability": 0.7431230780512588,
+              "observed_frequency": 0.7894736842105263
+            },
+            {
+              "lower": 0.8,
+              "upper": 0.9,
+              "count": 15,
+              "mean_probability": 0.8372123070479333,
+              "observed_frequency": 0.8666666666666667
+            },
+            {
+              "lower": 0.9,
+              "upper": 1.0,
+              "count": 0,
+              "mean_probability": null,
+              "observed_frequency": null
+            }
+          ]
+        },
+        "p_lightgbm": {
+          "rows": 285,
+          "brier": 0.21961548578309076,
+          "log_loss": 0.6302650920205498,
+          "auc": 0.7061717352415028,
+          "accuracy": 0.6631578947368421,
+          "calibration_bins": [
+            {
+              "lower": 0.0,
+              "upper": 0.1,
+              "count": 0,
+              "mean_probability": null,
+              "observed_frequency": null
+            },
+            {
+              "lower": 0.1,
+              "upper": 0.2,
+              "count": 0,
+              "mean_probability": null,
+              "observed_frequency": null
+            },
+            {
+              "lower": 0.2,
+              "upper": 0.3,
+              "count": 3,
+              "mean_probability": 0.2906217611018176,
+              "observed_frequency": 0.3333333333333333
+            },
+            {
+              "lower": 0.3,
+              "upper": 0.4,
+              "count": 32,
+              "mean_probability": 0.35586358848490407,
+              "observed_frequency": 0.3125
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.5,
+              "count": 68,
+              "mean_probability": 0.4504278910431973,
+              "observed_frequency": 0.35294117647058826
+            },
+            {
+              "lower": 0.5,
+              "upper": 0.6,
+              "count": 74,
+              "mean_probability": 0.5564156182249979,
+              "observed_frequency": 0.5540540540540541
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "count": 60,
+              "mean_probability": 0.6457081174402971,
+              "observed_frequency": 0.7166666666666667
+            },
+            {
+              "lower": 0.7,
+              "upper": 0.8,
+              "count": 33,
+              "mean_probability": 0.7478305751585675,
+              "observed_frequency": 0.7272727272727273
+            },
+            {
+              "lower": 0.8,
+              "upper": 0.9,
+              "count": 15,
+              "mean_probability": 0.8276618790501671,
+              "observed_frequency": 0.8666666666666667
+            },
+            {
+              "lower": 0.9,
+              "upper": 1.0,
+              "count": 0,
+              "mean_probability": null,
+              "observed_frequency": null
+            }
+          ]
+        },
+        "p_market_power": {
+          "rows": 285,
+          "brier": 0.2000271929525767,
+          "log_loss": 0.5867321436731934,
+          "auc": 0.7567580997813557,
+          "accuracy": 0.7087719298245614,
+          "calibration_bins": [
+            {
+              "lower": 0.0,
+              "upper": 0.1,
+              "count": 1,
+              "mean_probability": 0.061086221034362835,
+              "observed_frequency": 0.0
+            },
+            {
+              "lower": 0.1,
+              "upper": 0.2,
+              "count": 2,
+              "mean_probability": 0.16855969746052818,
+              "observed_frequency": 0.0
+            },
+            {
+              "lower": 0.2,
+              "upper": 0.3,
+              "count": 26,
+              "mean_probability": 0.25458418651307135,
+              "observed_frequency": 0.23076923076923078
+            },
+            {
+              "lower": 0.3,
+              "upper": 0.4,
+              "count": 43,
+              "mean_probability": 0.35210405348537965,
+              "observed_frequency": 0.23255813953488372
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.5,
+              "count": 42,
+              "mean_probability": 0.44741459897965463,
+              "observed_frequency": 0.42857142857142855
+            },
+            {
+              "lower": 0.5,
+              "upper": 0.6,
+              "count": 54,
+              "mean_probability": 0.5626020096572413,
+              "observed_frequency": 0.5740740740740741
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "count": 44,
+              "mean_probability": 0.6512717019114063,
+              "observed_frequency": 0.7954545454545454
+            },
+            {
+              "lower": 0.7,
+              "upper": 0.8,
+              "count": 50,
+              "mean_probability": 0.7482797362343366,
+              "observed_frequency": 0.72
+            },
+            {
+              "lower": 0.8,
+              "upper": 0.9,
+              "count": 20,
+              "mean_probability": 0.8444397485626205,
+              "observed_frequency": 0.85
+            },
+            {
+              "lower": 0.9,
+              "upper": 1.0,
+              "count": 3,
+              "mean_probability": 0.9201488476062029,
+              "observed_frequency": 1.0
+            }
+          ]
+        }
+      }
+    },
+    "2025": {
+      "p_home_constant": {
+        "rows": 284,
+        "brier": 0.2493022563760432,
+        "log_loss": 0.6917610564195449,
+        "auc": 0.5,
+        "accuracy": 0.5352112676056338,
+        "calibration_bins": [
+          {
+            "lower": 0.0,
+            "upper": 0.1,
+            "count": 0,
+            "mean_probability": null,
+            "observed_frequency": null
+          },
+          {
+            "lower": 0.1,
+            "upper": 0.2,
+            "count": 0,
+            "mean_probability": null,
+            "observed_frequency": null
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.3,
+            "count": 0,
+            "mean_probability": null,
+            "observed_frequency": null
+          },
+          {
+            "lower": 0.3,
+            "upper": 0.4,
+            "count": 0,
+            "mean_probability": null,
+            "observed_frequency": null
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.5,
+            "count": 0,
+            "mean_probability": null,
+            "observed_frequency": null
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.6,
+            "count": 284,
+            "mean_probability": 0.5584940883634101,
+            "observed_frequency": 0.5352112676056338
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "count": 0,
+            "mean_probability": null,
+            "observed_frequency": null
+          },
+          {
+            "lower": 0.7,
+            "upper": 0.8,
+            "count": 0,
+            "mean_probability": null,
+            "observed_frequency": null
+          },
+          {
+            "lower": 0.8,
+            "upper": 0.9,
+            "count": 0,
+            "mean_probability": null,
+            "observed_frequency": null
+          },
+          {
+            "lower": 0.9,
+            "upper": 1.0,
+            "count": 0,
+            "mean_probability": null,
+            "observed_frequency": null
+          }
+        ]
+      },
+      "p_logistic_raw": {
+        "rows": 284,
+        "brier": 0.21762160222686502,
+        "log_loss": 0.6231110090104155,
+        "auc": 0.7049441786283891,
+        "accuracy": 0.6514084507042254,
+        "calibration_bins": [
+          {
+            "lower": 0.0,
+            "upper": 0.1,
+            "count": 0,
+            "mean_probability": null,
+            "observed_frequency": null
+          },
+          {
+            "lower": 0.1,
+            "upper": 0.2,
+            "count": 3,
+            "mean_probability": 0.1806678784513169,
+            "observed_frequency": 0.3333333333333333
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.3,
+            "count": 25,
+            "mean_probability": 0.25878957269943687,
+            "observed_frequency": 0.24
+          },
+          {
+            "lower": 0.3,
+            "upper": 0.4,
+            "count": 34,
+            "mean_probability": 0.3479076847165075,
+            "observed_frequency": 0.38235294117647056
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.5,
+            "count": 45,
+            "mean_probability": 0.4494013766271161,
+            "observed_frequency": 0.37777777777777777
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.6,
+            "count": 59,
+            "mean_probability": 0.5469082238178217,
+            "observed_frequency": 0.5423728813559322
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "count": 53,
+            "mean_probability": 0.6474559537785952,
+            "observed_frequency": 0.5660377358490566
+          },
+          {
+            "lower": 0.7,
+            "upper": 0.8,
+            "count": 37,
+            "mean_probability": 0.7541798008722185,
+            "observed_frequency": 0.7837837837837838
+          },
+          {
+            "lower": 0.8,
+            "upper": 0.9,
+            "count": 27,
+            "mean_probability": 0.8376159357827433,
+            "observed_frequency": 0.8518518518518519
+          },
+          {
+            "lower": 0.9,
+            "upper": 1.0,
+            "count": 1,
+            "mean_probability": 0.9019304540435709,
+            "observed_frequency": 1.0
+          }
+        ]
+      },
+      "p_lightgbm_raw": {
+        "rows": 284,
+        "brier": 0.22179583821902718,
+        "log_loss": 0.6338060013209846,
+        "auc": 0.6944278309409888,
+        "accuracy": 0.6549295774647887,
+        "calibration_bins": [
+          {
+            "lower": 0.0,
+            "upper": 0.1,
+            "count": 0,
+            "mean_probability": null,
+            "observed_frequency": null
+          },
+          {
+            "lower": 0.1,
+            "upper": 0.2,
+            "count": 2,
+            "mean_probability": 0.1594192031581112,
+            "observed_frequency": 0.5
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.3,
+            "count": 27,
+            "mean_probability": 0.2596377273712634,
+            "observed_frequency": 0.2962962962962963
+          },
+          {
+            "lower": 0.3,
+            "upper": 0.4,
+            "count": 32,
+            "mean_probability": 0.3579676375194084,
+            "observed_frequency": 0.34375
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.5,
+            "count": 53,
+            "mean_probability": 0.45243057881440635,
+            "observed_frequency": 0.37735849056603776
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.6,
+            "count": 51,
+            "mean_probability": 0.5452792905472684,
+            "observed_frequency": 0.6078431372549019
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "count": 46,
+            "mean_probability": 0.6487477873959074,
+            "observed_frequency": 0.5434782608695652
+          },
+          {
+            "lower": 0.7,
+            "upper": 0.8,
+            "count": 36,
+            "mean_probability": 0.7500044519123503,
+            "observed_frequency": 0.6944444444444444
+          },
+          {
+            "lower": 0.8,
+            "upper": 0.9,
+            "count": 30,
+            "mean_probability": 0.8477060986638018,
+            "observed_frequency": 0.8
+          },
+          {
+            "lower": 0.9,
+            "upper": 1.0,
+            "count": 7,
+            "mean_probability": 0.9124734521783502,
+            "observed_frequency": 1.0
+          }
+        ]
+      },
+      "p_logistic": {
+        "rows": 284,
+        "brier": 0.21815176380610765,
+        "log_loss": 0.6247925567504762,
+        "auc": 0.7049441786283891,
+        "accuracy": 0.647887323943662,
+        "calibration_bins": [
+          {
+            "lower": 0.0,
+            "upper": 0.1,
+            "count": 0,
+            "mean_probability": null,
+            "observed_frequency": null
+          },
+          {
+            "lower": 0.1,
+            "upper": 0.2,
+            "count": 0,
+            "mean_probability": null,
+            "observed_frequency": null
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.3,
+            "count": 14,
+            "mean_probability": 0.2636792776573701,
+            "observed_frequency": 0.21428571428571427
+          },
+          {
+            "lower": 0.3,
+            "upper": 0.4,
+            "count": 38,
+            "mean_probability": 0.3491080390368351,
+            "observed_frequency": 0.3684210526315789
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.5,
+            "count": 50,
+            "mean_probability": 0.45290082488433997,
+            "observed_frequency": 0.36
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.6,
+            "count": 71,
+            "mean_probability": 0.5514836643966596,
+            "observed_frequency": 0.5070422535211268
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "count": 52,
+            "mean_probability": 0.6476861040850577,
+            "observed_frequency": 0.6153846153846154
+          },
+          {
+            "lower": 0.7,
+            "upper": 0.8,
+            "count": 44,
+            "mean_probability": 0.7486277210812274,
+            "observed_frequency": 0.7954545454545454
+          },
+          {
+            "lower": 0.8,
+            "upper": 0.9,
+            "count": 15,
+            "mean_probability": 0.8347875379870899,
+            "observed_frequency": 0.9333333333333333
+          },
+          {
+            "lower": 0.9,
+            "upper": 1.0,
+            "count": 0,
+            "mean_probability": null,
+            "observed_frequency": null
+          }
+        ]
+      },
+      "p_lightgbm": {
+        "rows": 284,
+        "brier": 0.22206198507283087,
+        "log_loss": 0.6339712785987733,
+        "auc": 0.6944278309409888,
+        "accuracy": 0.6408450704225352,
+        "calibration_bins": [
+          {
+            "lower": 0.0,
+            "upper": 0.1,
+            "count": 0,
+            "mean_probability": null,
+            "observed_frequency": null
+          },
+          {
+            "lower": 0.1,
+            "upper": 0.2,
+            "count": 0,
+            "mean_probability": null,
+            "observed_frequency": null
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.3,
+            "count": 5,
+            "mean_probability": 0.2729231539833641,
+            "observed_frequency": 0.2
+          },
+          {
+            "lower": 0.3,
+            "upper": 0.4,
+            "count": 33,
+            "mean_probability": 0.3519490861514955,
+            "observed_frequency": 0.3333333333333333
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.5,
+            "count": 62,
+            "mean_probability": 0.45484721840735426,
+            "observed_frequency": 0.3709677419354839
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.6,
+            "count": 76,
+            "mean_probability": 0.5475508438983361,
+            "observed_frequency": 0.5394736842105263
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "count": 54,
+            "mean_probability": 0.6494422774018966,
+            "observed_frequency": 0.5925925925925926
+          },
+          {
+            "lower": 0.7,
+            "upper": 0.8,
+            "count": 35,
+            "mean_probability": 0.744611273941821,
+            "observed_frequency": 0.8
+          },
+          {
+            "lower": 0.8,
+            "upper": 0.9,
+            "count": 19,
+            "mean_probability": 0.8270345557897331,
+            "observed_frequency": 0.8421052631578947
+          },
+          {
+            "lower": 0.9,
+            "upper": 1.0,
+            "count": 0,
+            "mean_probability": null,
+            "observed_frequency": null
+          }
+        ]
+      },
+      "p_meta": {
+        "rows": 284,
+        "brier": 0.21148074264807398,
+        "log_loss": 0.6082234474565846,
+        "auc": 0.7226375598086124,
+        "accuracy": 0.6514084507042254,
+        "calibration_bins": [
+          {
+            "lower": 0.0,
+            "upper": 0.1,
+            "count": 0,
+            "mean_probability": null,
+            "observed_frequency": null
+          },
+          {
+            "lower": 0.1,
+            "upper": 0.2,
+            "count": 5,
+            "mean_probability": 0.1640725867652872,
+            "observed_frequency": 0.0
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.3,
+            "count": 23,
+            "mean_probability": 0.2465541255156551,
+            "observed_frequency": 0.2608695652173913
+          },
+          {
+            "lower": 0.3,
+            "upper": 0.4,
+            "count": 38,
+            "mean_probability": 0.35883743357137743,
+            "observed_frequency": 0.3684210526315789
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.5,
+            "count": 47,
+            "mean_probability": 0.45381960890213896,
+            "observed_frequency": 0.425531914893617
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.6,
+            "count": 50,
+            "mean_probability": 0.5553971862236653,
+            "observed_frequency": 0.52
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "count": 58,
+            "mean_probability": 0.649276680973626,
+            "observed_frequency": 0.603448275862069
+          },
+          {
+            "lower": 0.7,
+            "upper": 0.8,
+            "count": 36,
+            "mean_probability": 0.7500497405987587,
+            "observed_frequency": 0.7222222222222222
+          },
+          {
+            "lower": 0.8,
+            "upper": 0.9,
+            "count": 24,
+            "mean_probability": 0.8538860987256399,
+            "observed_frequency": 0.9166666666666666
+          },
+          {
+            "lower": 0.9,
+            "upper": 1.0,
+            "count": 3,
+            "mean_probability": 0.905066476069542,
+            "observed_frequency": 1.0
+          }
+        ]
+      },
+      "p_market_power": {
+        "rows": 284,
+        "brier": 0.21115652164378002,
+        "log_loss": 0.606837980619281,
+        "auc": 0.7227372408293461,
+        "accuracy": 0.6584507042253521,
+        "calibration_bins": [
+          {
+            "lower": 0.0,
+            "upper": 0.1,
+            "count": 1,
+            "mean_probability": 0.09414311271834581,
+            "observed_frequency": 0.0
+          },
+          {
+            "lower": 0.1,
+            "upper": 0.2,
+            "count": 16,
+            "mean_probability": 0.17093465410254802,
+            "observed_frequency": 0.1875
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.3,
+            "count": 21,
+            "mean_probability": 0.2518882477119333,
+            "observed_frequency": 0.23809523809523808
+          },
+          {
+            "lower": 0.3,
+            "upper": 0.4,
+            "count": 38,
+            "mean_probability": 0.3471924306128941,
+            "observed_frequency": 0.42105263157894735
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.5,
+            "count": 43,
+            "mean_probability": 0.44245935121886687,
+            "observed_frequency": 0.4186046511627907
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.6,
+            "count": 45,
+            "mean_probability": 0.5548292634408915,
+            "observed_frequency": 0.5555555555555556
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "count": 44,
+            "mean_probability": 0.6453078586847384,
+            "observed_frequency": 0.6136363636363636
+          },
+          {
+            "lower": 0.7,
+            "upper": 0.8,
+            "count": 40,
+            "mean_probability": 0.7485115919731044,
+            "observed_frequency": 0.65
+          },
+          {
+            "lower": 0.8,
+            "upper": 0.9,
+            "count": 27,
+            "mean_probability": 0.8562166828902078,
+            "observed_frequency": 0.8518518518518519
+          },
+          {
+            "lower": 0.9,
+            "upper": 1.0,
+            "count": 9,
+            "mean_probability": 0.9175605459304234,
+            "observed_frequency": 1.0
+          }
+        ]
+      },
+      "p_market_shin": {
+        "rows": 284,
+        "brier": 0.211039919244867,
+        "log_loss": 0.6068405795302595,
+        "auc": 0.7227372408293461,
+        "accuracy": 0.6584507042253521,
+        "calibration_bins": [
+          {
+            "lower": 0.0,
+            "upper": 0.1,
+            "count": 0,
+            "mean_probability": null,
+            "observed_frequency": null
+          },
+          {
+            "lower": 0.1,
+            "upper": 0.2,
+            "count": 12,
+            "mean_probability": 0.1618708718903927,
+            "observed_frequency": 0.16666666666666666
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.3,
+            "count": 24,
+            "mean_probability": 0.24230098816070975,
+            "observed_frequency": 0.20833333333333334
+          },
+          {
+            "lower": 0.3,
+            "upper": 0.4,
+            "count": 40,
+            "mean_probability": 0.34788156881405163,
+            "observed_frequency": 0.425
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.5,
+            "count": 43,
+            "mean_probability": 0.4436296778261879,
+            "observed_frequency": 0.4186046511627907
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.6,
+            "count": 45,
+            "mean_probability": 0.553711966490806,
+            "observed_frequency": 0.5555555555555556
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "count": 47,
+            "mean_probability": 0.6459223825929913,
+            "observed_frequency": 0.574468085106383
+          },
+          {
+            "lower": 0.7,
+            "upper": 0.8,
+            "count": 41,
+            "mean_probability": 0.751581338098809,
+            "observed_frequency": 0.6829268292682927
+          },
+          {
+            "lower": 0.8,
+            "upper": 0.9,
+            "count": 26,
+            "mean_probability": 0.860841708391412,
+            "observed_frequency": 0.9230769230769231
+          },
+          {
+            "lower": 0.9,
+            "upper": 1.0,
+            "count": 6,
+            "mean_probability": 0.914604049695332,
+            "observed_frequency": 1.0
+          }
+        ]
+      },
+      "matched_market_rows": {
+        "p_home_constant": {
+          "rows": 284,
+          "brier": 0.2493022563760432,
+          "log_loss": 0.6917610564195449,
+          "auc": 0.5,
+          "accuracy": 0.5352112676056338,
+          "calibration_bins": [
+            {
+              "lower": 0.0,
+              "upper": 0.1,
+              "count": 0,
+              "mean_probability": null,
+              "observed_frequency": null
+            },
+            {
+              "lower": 0.1,
+              "upper": 0.2,
+              "count": 0,
+              "mean_probability": null,
+              "observed_frequency": null
+            },
+            {
+              "lower": 0.2,
+              "upper": 0.3,
+              "count": 0,
+              "mean_probability": null,
+              "observed_frequency": null
+            },
+            {
+              "lower": 0.3,
+              "upper": 0.4,
+              "count": 0,
+              "mean_probability": null,
+              "observed_frequency": null
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.5,
+              "count": 0,
+              "mean_probability": null,
+              "observed_frequency": null
+            },
+            {
+              "lower": 0.5,
+              "upper": 0.6,
+              "count": 284,
+              "mean_probability": 0.5584940883634101,
+              "observed_frequency": 0.5352112676056338
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "count": 0,
+              "mean_probability": null,
+              "observed_frequency": null
+            },
+            {
+              "lower": 0.7,
+              "upper": 0.8,
+              "count": 0,
+              "mean_probability": null,
+              "observed_frequency": null
+            },
+            {
+              "lower": 0.8,
+              "upper": 0.9,
+              "count": 0,
+              "mean_probability": null,
+              "observed_frequency": null
+            },
+            {
+              "lower": 0.9,
+              "upper": 1.0,
+              "count": 0,
+              "mean_probability": null,
+              "observed_frequency": null
+            }
+          ]
+        },
+        "p_logistic": {
+          "rows": 284,
+          "brier": 0.21815176380610765,
+          "log_loss": 0.6247925567504762,
+          "auc": 0.7049441786283891,
+          "accuracy": 0.647887323943662,
+          "calibration_bins": [
+            {
+              "lower": 0.0,
+              "upper": 0.1,
+              "count": 0,
+              "mean_probability": null,
+              "observed_frequency": null
+            },
+            {
+              "lower": 0.1,
+              "upper": 0.2,
+              "count": 0,
+              "mean_probability": null,
+              "observed_frequency": null
+            },
+            {
+              "lower": 0.2,
+              "upper": 0.3,
+              "count": 14,
+              "mean_probability": 0.2636792776573701,
+              "observed_frequency": 0.21428571428571427
+            },
+            {
+              "lower": 0.3,
+              "upper": 0.4,
+              "count": 38,
+              "mean_probability": 0.3491080390368351,
+              "observed_frequency": 0.3684210526315789
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.5,
+              "count": 50,
+              "mean_probability": 0.45290082488433997,
+              "observed_frequency": 0.36
+            },
+            {
+              "lower": 0.5,
+              "upper": 0.6,
+              "count": 71,
+              "mean_probability": 0.5514836643966596,
+              "observed_frequency": 0.5070422535211268
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "count": 52,
+              "mean_probability": 0.6476861040850577,
+              "observed_frequency": 0.6153846153846154
+            },
+            {
+              "lower": 0.7,
+              "upper": 0.8,
+              "count": 44,
+              "mean_probability": 0.7486277210812274,
+              "observed_frequency": 0.7954545454545454
+            },
+            {
+              "lower": 0.8,
+              "upper": 0.9,
+              "count": 15,
+              "mean_probability": 0.8347875379870899,
+              "observed_frequency": 0.9333333333333333
+            },
+            {
+              "lower": 0.9,
+              "upper": 1.0,
+              "count": 0,
+              "mean_probability": null,
+              "observed_frequency": null
+            }
+          ]
+        },
+        "p_lightgbm": {
+          "rows": 284,
+          "brier": 0.22206198507283087,
+          "log_loss": 0.6339712785987733,
+          "auc": 0.6944278309409888,
+          "accuracy": 0.6408450704225352,
+          "calibration_bins": [
+            {
+              "lower": 0.0,
+              "upper": 0.1,
+              "count": 0,
+              "mean_probability": null,
+              "observed_frequency": null
+            },
+            {
+              "lower": 0.1,
+              "upper": 0.2,
+              "count": 0,
+              "mean_probability": null,
+              "observed_frequency": null
+            },
+            {
+              "lower": 0.2,
+              "upper": 0.3,
+              "count": 5,
+              "mean_probability": 0.2729231539833641,
+              "observed_frequency": 0.2
+            },
+            {
+              "lower": 0.3,
+              "upper": 0.4,
+              "count": 33,
+              "mean_probability": 0.3519490861514955,
+              "observed_frequency": 0.3333333333333333
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.5,
+              "count": 62,
+              "mean_probability": 0.45484721840735426,
+              "observed_frequency": 0.3709677419354839
+            },
+            {
+              "lower": 0.5,
+              "upper": 0.6,
+              "count": 76,
+              "mean_probability": 0.5475508438983361,
+              "observed_frequency": 0.5394736842105263
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "count": 54,
+              "mean_probability": 0.6494422774018966,
+              "observed_frequency": 0.5925925925925926
+            },
+            {
+              "lower": 0.7,
+              "upper": 0.8,
+              "count": 35,
+              "mean_probability": 0.744611273941821,
+              "observed_frequency": 0.8
+            },
+            {
+              "lower": 0.8,
+              "upper": 0.9,
+              "count": 19,
+              "mean_probability": 0.8270345557897331,
+              "observed_frequency": 0.8421052631578947
+            },
+            {
+              "lower": 0.9,
+              "upper": 1.0,
+              "count": 0,
+              "mean_probability": null,
+              "observed_frequency": null
+            }
+          ]
+        },
+        "p_market_power": {
+          "rows": 284,
+          "brier": 0.21115652164378002,
+          "log_loss": 0.606837980619281,
+          "auc": 0.7227372408293461,
+          "accuracy": 0.6584507042253521,
+          "calibration_bins": [
+            {
+              "lower": 0.0,
+              "upper": 0.1,
+              "count": 1,
+              "mean_probability": 0.09414311271834581,
+              "observed_frequency": 0.0
+            },
+            {
+              "lower": 0.1,
+              "upper": 0.2,
+              "count": 16,
+              "mean_probability": 0.17093465410254802,
+              "observed_frequency": 0.1875
+            },
+            {
+              "lower": 0.2,
+              "upper": 0.3,
+              "count": 21,
+              "mean_probability": 0.2518882477119333,
+              "observed_frequency": 0.23809523809523808
+            },
+            {
+              "lower": 0.3,
+              "upper": 0.4,
+              "count": 38,
+              "mean_probability": 0.3471924306128941,
+              "observed_frequency": 0.42105263157894735
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.5,
+              "count": 43,
+              "mean_probability": 0.44245935121886687,
+              "observed_frequency": 0.4186046511627907
+            },
+            {
+              "lower": 0.5,
+              "upper": 0.6,
+              "count": 45,
+              "mean_probability": 0.5548292634408915,
+              "observed_frequency": 0.5555555555555556
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "count": 44,
+              "mean_probability": 0.6453078586847384,
+              "observed_frequency": 0.6136363636363636
+            },
+            {
+              "lower": 0.7,
+              "upper": 0.8,
+              "count": 40,
+              "mean_probability": 0.7485115919731044,
+              "observed_frequency": 0.65
+            },
+            {
+              "lower": 0.8,
+              "upper": 0.9,
+              "count": 27,
+              "mean_probability": 0.8562166828902078,
+              "observed_frequency": 0.8518518518518519
+            },
+            {
+              "lower": 0.9,
+              "upper": 1.0,
+              "count": 9,
+              "mean_probability": 0.9175605459304234,
+              "observed_frequency": 1.0
+            }
+          ]
+        }
+      }
+    }
+  }
+}

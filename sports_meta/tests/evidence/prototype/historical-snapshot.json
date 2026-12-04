@@ -1,0 +1,28 @@
+{
+  "source": "nflreadpy.load_schedules",
+  "version": "0.1.5",
+  "observed_at": "2026-11-17T15:57:34.353542+00:00",
+  "seasons": [
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+  ],
+  "rows": 4635,
+  "sha256": "f3f54aafa3d94bb07f8b5c1feb37274951a0dc1bcc5ac5fa921b9b4cb807ad59",
+  "historical_availability": "unknown; retrospective evaluation assumptions only",
+  "dictionary": "https://nflreadr.nflverse.com/articles/dictionary_schedules.html"
+}

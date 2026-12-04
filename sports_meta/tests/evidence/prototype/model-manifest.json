@@ -1,0 +1,73 @@
+{
+  "status": "research_only_forward_paper_advisory",
+  "availability": "RETROSPECTIVE_ASSUMPTIONS",
+  "source_sha256": "f3f54aafa3d94bb07f8b5c1feb37274951a0dc1bcc5ac5fa921b9b4cb807ad59",
+  "model_sha256": "b68defed6ff926e280e36a18113b8bc166e0c29aa906101d2c314da5d7a37299",
+  "generated_at": "2026-11-17T20:51:13.383925+00:00",
+  "features": [
+    "elo_diff",
+    "home_recent_for",
+    "away_recent_for",
+    "home_recent_against",
+    "away_recent_against",
+    "for_diff",
+    "against_diff",
+    "home_rest",
+    "away_rest",
+    "rest_diff",
+    "home_games_known",
+    "away_games_known",
+    "home_indicator"
+  ],
+  "configuration": {
+    "training_seasons": [
+      2010,
+      2021
+    ],
+    "calibration_season": 2022,
+    "validation_season": 2023,
+    "holdout_seasons": [
+      2024,
+      2025
+    ],
+    "primary_model": "p_meta",
+    "elo_k": 20,
+    "elo_home_advantage": 65,
+    "trailing_games": 5,
+    "score_availability_hours_after_kickoff": 52,
+    "decision_hours_before_kickoff": 1,
+    "model_selection": "fixed_before_holdout"
+  },
+  "train_cutoff": "2022-02-16T03:30:00+00:00",
+  "calibration_cutoff": "2023-02-15T03:30:00+00:00",
+  "meta_cutoff": "2024-02-14T03:30:00+00:00",
+  "train_rows": 3214,
+  "calibration_rows": 282,
+  "meta_rows": 285,
+  "excluded_ties": {
+    "2010": 0,
+    "2011": 0,
+    "2012": 1,
+    "2013": 1,
+    "2014": 1,
+    "2015": 0,
+    "2016": 2,
+    "2017": 0,
+    "2018": 2,
+    "2019": 1,
+    "2020": 1,
+    "2021": 1,
+    "2022": 2,
+    "2023": 0,
+    "2024": 0,
+    "2025": 1
+  },
+  "primary_model": "p_meta",
+  "promotion": "not_authorized",
+  "assumptions": [
+    "Archived final-score revisions are unknown; assumed usable kickoff+52h (4h game duration plus48h reporting lag).",
+    "Archived moneylines have no quote timestamps; assumed available at kickoff-1h only for retrospective market comparison.",
+    "No holdout tuning: fixed base2010-2021, calibration2022, market meta2023; holdout2024 and2025 reported separately.",
+    "Base training labels/features are odds-free; historical scores may reflect later corrections."
+  ]
+}

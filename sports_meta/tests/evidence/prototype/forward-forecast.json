@@ -1,0 +1,17 @@
+{
+  "forecast_path": "data/sports-meta-prototype/forward-20261117/forecast.parquet",
+  "forecast_sha256": "2ddedb7010a1be37ee5f21ba00d00741ba8d745efc556381704afc2311978c87",
+  "rows": 29,
+  "generated_at": "2026-11-17T20:53:47.364244+00:00",
+  "information_cutoff": "2026-11-17T20:53:46.636805+00:00",
+  "artifact_id": "b68defed6ff926e280e36a18113b8bc166e0c29aa906101d2c314da5d7a37299",
+  "source_sha256": "e16d2723c8fb13f7053495dffba9e050cc723a2452e43de030b5183cb2f9166a",
+  "quote_original_observed_at": "2026-11-17T20:53:13.115456+00:00",
+  "paper_quotes": 29,
+  "paper_predictions": 29,
+  "paper_snapshot": "data/sports-meta-prototype/forward-20261117/forecast.paper.json",
+  "paper_sha256": "1840ccc2a945f512771680390aee4ef1e0e6c1fbc3d3a5d05087ef3dcb8bfaeb",
+  "quote_freshness": "within300seconds",
+  "status": "paper_advisory_only",
+  "promotion": "not_authorized"
+}
